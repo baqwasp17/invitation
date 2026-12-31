@@ -8,6 +8,9 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
+  <!-- Pure JS QR Code Generator (no CORS image taint) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -832,6 +835,74 @@
             ↻ Refresh Preview
           </button>
         </div>
+
+        <!-- QR Code & JSON Export -->
+        <details class="rounded-xl bg-studio-input/65 border border-studio-gold/25 overflow-hidden">
+          <summary class="px-3.5 py-2.5 text-xs font-heading uppercase tracking-widest text-studio-lightgold cursor-pointer select-none hover:bg-studio-gold/10 flex items-center justify-between">
+            <span>📱 QR Code &amp; JSON Export</span>
+            <span class="text-[10px] text-studio-gold font-sans normal-case">Scan / Save / Short Slug</span>
+          </summary>
+
+          <div class="p-3.5 space-y-4 border-t border-studio-gold/20">
+            <!-- QR Code Generator -->
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-heading text-[10px] uppercase tracking-[0.2em] text-studio-gold">Downloadable QR Code</span>
+                <select id="f-qrSource" class="bg-studio-bg border border-studio-gold/30 rounded-md px-2 py-0.5 text-[11px] text-studio-lightgold focus:outline-none focus:border-studio-gold">
+                  <option value="auto" selected>Auto (Short Link or Compressed)</option>
+                  <option value="slug">Pretty Slug Link (?i=...)</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col items-center gap-2.5">
+                <canvas id="qr-canvas" width="440" height="520" class="w-56 max-w-full rounded-xl shadow-xl border border-studio-gold/40 bg-white"></canvas>
+                <p id="qr-meta" class="text-[10px] text-studio-cream/65 text-center"></p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="inline-flex items-center gap-1.5 text-[11px] text-studio-cream/85 cursor-pointer">
+                  <input id="t-qrStyled" type="checkbox" checked class="accent-[#D4AF37]" /> Styled invitation card
+                </label>
+                <button id="btn-download-qr" type="button" class="btn-gold text-[11px] px-4 py-1.5 rounded-full cursor-pointer">
+                  ↓ Download QR PNG
+                </button>
+              </div>
+            </div>
+
+            <!-- JSON Backup & Short Slug (invites.json) -->
+            <div class="pt-3.5 border-t border-studio-gold/20 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-heading text-[10px] uppercase tracking-[0.2em] text-studio-gold">JSON Export &amp; Short Slug</span>
+                <button id="btn-download-json" type="button" class="btn-outline text-[11px] px-3 py-1 rounded-full cursor-pointer">
+                  ↓ Download .json
+                </button>
+              </div>
+
+              <p class="text-[11px] text-studio-cream/65 leading-relaxed">
+                Download a <code class="text-studio-lightgold">.json</code> backup to re-edit later — or if you host this repo, add the entry below into <code class="text-studio-lightgold">invites.json</code> for a clean <code class="text-studio-lightgold">?i=slug</code> link.
+              </p>
+
+              <div class="grid grid-cols-1 gap-2">
+                <div>
+                  <label class="text-[10px] uppercase tracking-wider text-studio-cream/65 block mb-1" for="f-inviteSlug">Custom Short Slug</label>
+                  <input id="f-inviteSlug" type="text" class="field-input !py-1.5 !text-xs font-mono" placeholder="groom-weds-bride" />
+                </div>
+                <div class="flex items-center gap-2">
+                  <input id="slug-url-preview" type="text" readonly class="field-input !py-1.5 font-mono !text-[11px] text-studio-lightgold select-all" />
+                  <button id="btn-copy-slug-url" type="button" class="btn-outline text-[11px] px-3 py-1.5 rounded-full shrink-0 cursor-pointer">
+                    Copy URL
+                  </button>
+                </div>
+                <div class="space-y-1.5">
+                  <textarea id="slug-json-snippet" readonly rows="2" class="field-input font-mono !text-[10px] select-all"></textarea>
+                  <button id="btn-copy-slug-json" type="button" class="btn-outline w-full text-[11px] py-1.5 rounded-full cursor-pointer">
+                    Copy invites.json Entry
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
       </div>
 
       <!-- Live Embedded Preview -->
@@ -852,15 +923,22 @@
     </aside>
   </main>
 
-  <!-- ==================== IMPORT EXISTING URL MODAL ==================== -->
+  <!-- ==================== IMPORT EXISTING URL / JSON MODAL ==================== -->
   <div id="import-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="gold-card rounded-2xl max-w-lg w-full p-6 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-heading text-base text-studio-lightgold">Import Existing Invitation URL</h3>
+        <h3 class="font-heading text-base text-studio-lightgold">Import Invitation URL or JSON</h3>
         <button id="btn-import-close" type="button" class="text-studio-cream/70 hover:text-white text-lg cursor-pointer">✕</button>
       </div>
-      <p class="text-xs text-studio-cream/75">Paste any previously generated wedding invitation URL (positional Base64 <code class="text-studio-lightgold">?p=...</code>, <code class="text-studio-lightgold">?data=...</code>, or readable params) to load all its fields back into this form.</p>
-      <textarea id="import-url-input" rows="4" class="field-input font-mono text-xs" placeholder="Paste your invitation link here..."></textarea>
+      <p class="text-xs text-studio-cream/75">Paste any previously generated invitation URL (<code class="text-studio-lightgold">?z=...</code>, <code class="text-studio-lightgold">?p=...</code>, or readable params), paste raw JSON, or upload a downloaded <code class="text-studio-lightgold">.json</code> backup file.</p>
+      <div class="flex items-center gap-2">
+        <label class="btn-outline text-xs px-3.5 py-1.5 rounded-full cursor-pointer inline-block">
+          📁 Choose .json File
+          <input id="import-file-input" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+        <span id="import-file-name" class="text-[11px] text-studio-cream/60 truncate"></span>
+      </div>
+      <textarea id="import-url-input" rows="4" class="field-input font-mono text-xs" placeholder="Paste your invitation link or JSON backup here..."></textarea>
       <div class="flex justify-end gap-2">
         <button id="btn-import-cancel" type="button" class="btn-outline text-xs px-4 py-2 rounded-full cursor-pointer">Cancel</button>
         <button id="btn-import-apply" type="button" class="btn-gold text-xs px-5 py-2 rounded-full cursor-pointer">Load into Form</button>
@@ -1923,11 +2001,218 @@
         btn.disabled = false;
         btn.textContent = "⚡ Shorten URL";
         showToast(`Shortened via ${provider.label}!`);
+        renderQrCode(cfg);
       } catch (err) {
         btn.disabled = false;
         btn.textContent = "⚡ Shorten URL";
         setShortenStatus(`${provider.label} failed (${err ? err.message : "network error"}). Try switching to another provider in the dropdown above.`, true);
       }
+    }
+
+    // ==================== QR CODE & JSON SLUG EXPORT ====================
+    const QR_THEMES = {
+      burgundy: { bg: "#3A0303", border: "#D4AF37", title: "#F3E5AB", sub: "#FAF3E0" },
+      emerald:  { bg: "#05221A", border: "#D4AF37", title: "#F5E6B8", sub: "#E4F0E8" },
+      sapphire: { bg: "#08132B", border: "#E2C275", title: "#F7EBC6", sub: "#DCE6F7" },
+      ivory:    { bg: "#FFFBF4", border: "#A67020", title: "#761C2A", sub: "#401218" },
+      haldi:    { bg: "#FFFCEE", border: "#C26A0A", title: "#9A3E0C", sub: "#4A2408" }
+    };
+
+    let lastCompressedPayload = "";
+    let slugManuallyEdited = false;
+
+    function sanitizeSlug(raw) {
+      return String(raw || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "") || "wedding-invite";
+    }
+
+    function getSuggestedSlug(cfg) {
+      const g = (cfg.groomFirst || (cfg.groom || "").split(/\s+/)[0] || "groom");
+      const b = (cfg.brideFirst || (cfg.bride || "").split(/\s+/)[0] || "bride");
+      return sanitizeSlug(`${g}-weds-${b}`);
+    }
+
+    function getActiveSlug(cfg) {
+      const input = document.getElementById("f-inviteSlug");
+      if (!slugManuallyEdited) {
+        input.value = getSuggestedSlug(cfg);
+      }
+      return sanitizeSlug(input.value || getSuggestedSlug(cfg));
+    }
+
+    function getPrettySlugUrl(cfg) {
+      const slug = getActiveSlug(cfg);
+      const base = getShareBaseUrl(false);
+      return `${base}?i=${encodeURIComponent(slug)}`;
+    }
+
+    function updateSlugExports(cfg, compressedToken) {
+      lastCompressedPayload = compressedToken || "";
+      const slug = getActiveSlug(cfg);
+      const prettyUrl = getPrettySlugUrl(cfg);
+      document.getElementById("slug-url-preview").value = prettyUrl;
+      document.getElementById("slug-json-snippet").value = `"${slug}": "${compressedToken}"`;
+    }
+
+    function renderQrCode(cfg) {
+      const canvas = document.getElementById("qr-canvas");
+      const meta = document.getElementById("qr-meta");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      if (typeof qrcode !== "function") {
+        meta.textContent = "QR generator library unavailable offline.";
+        return;
+      }
+
+      const sourceMode = document.getElementById("f-qrSource").value;
+      const styled = document.getElementById("t-qrStyled").checked;
+      let targetUrl = "";
+      let sourceLabel = "";
+
+      if (sourceMode === "slug") {
+        targetUrl = getPrettySlugUrl(cfg);
+        sourceLabel = "Pretty Slug URL (?i=...)";
+      } else if (currentShortUrl) {
+        targetUrl = currentShortUrl;
+        sourceLabel = "Short Link";
+      } else {
+        targetUrl = document.getElementById("generated-url").value;
+        sourceLabel = "Compressed Link";
+      }
+
+      if (!targetUrl) return;
+
+      try {
+        const ecLevel = targetUrl.length > 900 ? "L" : "M";
+        const qr = qrcode(0, ecLevel);
+        qr.addData(targetUrl);
+        qr.make();
+
+        const count = qr.getModuleCount();
+        const themePal = QR_THEMES[cfg.theme] || QR_THEMES.burgundy;
+
+        if (!styled) {
+          const quiet = 4;
+          const totalModules = count + quiet * 2;
+          const cellSize = Math.max(4, Math.floor(480 / totalModules));
+          const size = totalModules * cellSize;
+          canvas.width = size;
+          canvas.height = size;
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(0, 0, size, size);
+          ctx.fillStyle = "#111111";
+          for (let r = 0; r < count; r++) {
+            for (let c = 0; c < count; c++) {
+              if (qr.isDark(r, c)) {
+                ctx.fillRect((c + quiet) * cellSize, (r + quiet) * cellSize, cellSize, cellSize);
+              }
+            }
+          }
+        } else {
+          const cardW = 600;
+          const cardH = 720;
+          canvas.width = cardW;
+          canvas.height = cardH;
+
+          // Card background & ornamental double border
+          ctx.fillStyle = themePal.bg;
+          ctx.fillRect(0, 0, cardW, cardH);
+
+          ctx.strokeStyle = themePal.border;
+          ctx.lineWidth = 4;
+          ctx.strokeRect(18, 18, cardW - 36, cardH - 36);
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect(28, 28, cardW - 56, cardH - 56);
+
+          // Top Subtitle & Couple Names
+          const groomName = cfg.groomFirst || (cfg.groom || "Groom").split(/\s+/)[0];
+          const brideName = cfg.brideFirst || (cfg.bride || "Bride").split(/\s+/)[0];
+          ctx.textAlign = "center";
+          ctx.fillStyle = themePal.border;
+          ctx.font = '600 16px "Cinzel", Georgia, serif';
+          ctx.fillText("WEDDING INVITATION", cardW / 2, 74);
+
+          ctx.fillStyle = themePal.title;
+          ctx.font = '600 34px "Cinzel", Georgia, serif';
+          ctx.fillText(`${groomName} & ${brideName}`, cardW / 2, 122);
+
+          // Crisp White QR Box with Generous Quiet Zone
+          const boxSize = 440;
+          const boxX = (cardW - boxSize) / 2;
+          const boxY = 152;
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(boxX, boxY, boxSize, boxSize);
+          ctx.strokeStyle = themePal.border;
+          ctx.lineWidth = 2;
+          ctx.strokeRect(boxX, boxY, boxSize, boxSize);
+
+          const quiet = 3;
+          const totalModules = count + quiet * 2;
+          const cellSize = Math.floor((boxSize - 16) / totalModules);
+          const actualQrSize = totalModules * cellSize;
+          const qrOffsetX = boxX + Math.floor((boxSize - actualQrSize) / 2);
+          const qrOffsetY = boxY + Math.floor((boxSize - actualQrSize) / 2);
+
+          ctx.fillStyle = "#111111";
+          for (let r = 0; r < count; r++) {
+            for (let c = 0; c < count; c++) {
+              if (qr.isDark(r, c)) {
+                ctx.fillRect(
+                  qrOffsetX + (c + quiet) * cellSize,
+                  qrOffsetY + (r + quiet) * cellSize,
+                  cellSize,
+                  cellSize
+                );
+              }
+            }
+          }
+
+          // Footer Callout
+          ctx.fillStyle = themePal.sub;
+          ctx.font = 'italic 22px "Cormorant Garamond", Georgia, serif';
+          ctx.fillText("Scan with your camera to open the invitation", cardW / 2, 636);
+
+          if (cfg.displayDate || cfg.date) {
+            ctx.fillStyle = themePal.border;
+            ctx.font = '600 15px "Cinzel", Georgia, serif';
+            const dateLabel = cfg.displayDate || cfg.date.slice(0, 10);
+            ctx.fillText(dateLabel, cardW / 2, 668);
+          }
+        }
+
+        meta.textContent = `QR encodes: ${sourceLabel} (${targetUrl.length} chars${targetUrl.length > 500 ? " — tip: shorten URL first for a cleaner QR" : ""})`;
+      } catch (err) {
+        meta.textContent = `URL too long for QR (${targetUrl.length} chars) — shorten the URL first or use a ?i=slug link.`;
+      }
+    }
+
+    function downloadQrPng() {
+      const canvas = document.getElementById("qr-canvas");
+      const cfg = collectConfig();
+      const slug = getActiveSlug(cfg);
+      const a = document.createElement("a");
+      a.download = `${slug}-qr.png`;
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+      showToast("QR PNG downloaded!");
+    }
+
+    function downloadJsonBackup() {
+      const cfg = collectConfig();
+      const slug = getActiveSlug(cfg);
+      const tuple = encodePositionalPayload(cfg, cfg.visibility);
+      const readableObj = expandPositionalPayload(tuple);
+      const blob = new Blob([JSON.stringify(readableObj, null, 2)], { type: "application/json" });
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.download = `${slug}-invitation.json`;
+      a.href = blobUrl;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+      showToast("JSON backup downloaded!");
     }
 
     let updateSeq = 0;
@@ -1940,10 +2225,12 @@
       const errors = validateConfig(cfg);
       const skipCurtain = document.getElementById("t-previewSkipCurtain").checked;
 
-      const [url, localFullUrl, previewUrl] = await Promise.all([
+      const tuple = encodePositionalPayload(cfg, cfg.visibility);
+      const [url, localFullUrl, previewUrl, compressedObj] = await Promise.all([
         buildInvitationUrl(cfg),
         buildInvitationUrl(cfg, { forceLocal: true }),
-        buildInvitationUrl(cfg, { skipCurtain, forceLocal: true })
+        buildInvitationUrl(cfg, { skipCurtain, forceLocal: true }),
+        compressToParam(tuple)
       ]);
       if (seq !== updateSeq) return;
 
@@ -1961,6 +2248,9 @@
 
       const waMsg = `You are cordially invited to the wedding celebration of ${cfg.groom || "the couple"} & ${cfg.bride || ""}! View your invitation here:\n${url}`;
       document.getElementById("btn-whatsapp").href = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
+
+      updateSlugExports(cfg, compressedObj.value);
+      renderQrCode(cfg);
 
       clearTimeout(previewTimer);
       const applyPreview = () => {
@@ -2014,29 +2304,40 @@
       updateOutputs(true);
     }
 
-    // ==================== IMPORT EXISTING URL ====================
-    async function importFromUrlString(rawUrl) {
+    // ==================== IMPORT EXISTING URL OR JSON ====================
+    async function importFromUrlString(rawInput) {
       try {
-        const parsed = new URL(rawUrl.trim());
-        const params = parsed.searchParams;
+        const trimmedInput = String(rawInput || "").trim();
+        if (!trimmedInput) throw new Error("Empty input");
 
-        // Decode Compressed Positional (?z=...), Positional Base64 (?p=...), or legacy JSON (?data=...)
+        let params = new URLSearchParams();
         let dataObj = {};
-        const rawZ = params.get("z");
-        const rawData = params.get("p") || params.get("data");
-        if (rawZ) {
-          const decodedJson = await decompressDeflateBase64(rawZ.trim());
+
+        // Support pasting raw JSON object or positional array directly
+        if (trimmedInput.startsWith("{") || trimmedInput.startsWith("[")) {
+          const decodedJson = JSON.parse(trimmedInput);
           dataObj = Array.isArray(decodedJson) ? (expandPositionalPayload(decodedJson) || {}) : (decodedJson || {});
-        } else if (rawData) {
-          const trimmed = rawData.trim();
-          let decodedJson = null;
-          if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
-            decodedJson = JSON.parse(trimmed);
-          } else {
-            const bytes = base64UrlToBytes(trimmed);
-            decodedJson = JSON.parse(new TextDecoder().decode(bytes));
+        } else {
+          const parsed = new URL(trimmedInput);
+          params = parsed.searchParams;
+
+          // Decode Compressed Positional (?z=...), Positional Base64 (?p=...), or legacy JSON (?data=...)
+          const rawZ = params.get("z");
+          const rawData = params.get("p") || params.get("data");
+          if (rawZ) {
+            const decodedJson = await decompressDeflateBase64(rawZ.trim());
+            dataObj = Array.isArray(decodedJson) ? (expandPositionalPayload(decodedJson) || {}) : (decodedJson || {});
+          } else if (rawData) {
+            const trimmed = rawData.trim();
+            let decodedJson = null;
+            if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+              decodedJson = JSON.parse(trimmed);
+            } else {
+              const bytes = base64UrlToBytes(trimmed);
+              decodedJson = JSON.parse(new TextDecoder().decode(bytes));
+            }
+            dataObj = Array.isArray(decodedJson) ? (expandPositionalPayload(decodedJson) || {}) : (decodedJson || {});
           }
-          dataObj = Array.isArray(decodedJson) ? (expandPositionalPayload(decodedJson) || {}) : (decodedJson || {});
         }
         const couple = dataObj.couple || {};
         const isFalse = (v) => ["false", "0", "no", "off", "hide", "none"].includes(String(v ?? "").trim().toLowerCase());
@@ -2347,13 +2648,51 @@
         window.open(document.getElementById("btn-open-main").href, "_blank", "noopener,noreferrer");
       });
 
+      // QR Code & JSON Slug Export controls
+      document.getElementById("f-qrSource").addEventListener("change", () => renderQrCode(collectConfig()));
+      document.getElementById("t-qrStyled").addEventListener("change", () => renderQrCode(collectConfig()));
+      document.getElementById("btn-download-qr").addEventListener("click", downloadQrPng);
+      document.getElementById("btn-download-json").addEventListener("click", downloadJsonBackup);
+
+      document.getElementById("f-inviteSlug").addEventListener("input", () => {
+        slugManuallyEdited = true;
+        const cfg = collectConfig();
+        updateSlugExports(cfg, lastCompressedPayload);
+        if (document.getElementById("f-qrSource").value === "slug") {
+          renderQrCode(cfg);
+        }
+      });
+
+      const copyTextValue = async (elId, msg) => {
+        const el = document.getElementById(elId);
+        try {
+          await navigator.clipboard.writeText(el.value);
+        } catch (err) {
+          el.select();
+          document.execCommand("copy");
+        }
+        showToast(msg);
+      };
+
+      document.getElementById("btn-copy-slug-url").addEventListener("click", () => copyTextValue("slug-url-preview", "Pretty Slug URL Copied!"));
+      document.getElementById("btn-copy-slug-json").addEventListener("click", () => copyTextValue("slug-json-snippet", "invites.json Entry Copied!"));
+
       // Import modal controls
       const modal = document.getElementById("import-modal");
       const closeImport = () => modal.classList.add("hidden");
       document.getElementById("btn-import-open").addEventListener("click", () => {
         document.getElementById("import-url-input").value = "";
+        document.getElementById("import-file-input").value = "";
+        document.getElementById("import-file-name").textContent = "";
         modal.classList.remove("hidden");
         document.getElementById("import-url-input").focus();
+      });
+      document.getElementById("import-file-input").addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        document.getElementById("import-file-name").textContent = file.name;
+        const text = await file.text();
+        document.getElementById("import-url-input").value = text;
       });
       document.getElementById("btn-import-close").addEventListener("click", closeImport);
       document.getElementById("btn-import-cancel").addEventListener("click", closeImport);

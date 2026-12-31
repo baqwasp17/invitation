@@ -1652,10 +1652,48 @@
         .filter(Boolean);
     }
 
+    async function loadInviteFromSlug(rawSlug) {
+      const slug = String(rawSlug || "").trim();
+      if (!slug || slug.startsWith("_")) return null;
+      try {
+        const res = await fetch("invites.json", { cache: "no-store" });
+        if (!res.ok) return null;
+        const map = await res.json();
+        if (!map || typeof map !== "object") return null;
+
+        let entry = map[slug];
+        if (entry === undefined) {
+          const lower = slug.toLowerCase();
+          const matchedKey = Object.keys(map).find(k => !k.startsWith("_") && k.toLowerCase() === lower);
+          if (matchedKey) entry = map[matchedKey];
+        }
+        if (entry === undefined || entry === null) return null;
+
+        if (Array.isArray(entry)) return expandPositionalPayload(entry);
+        if (typeof entry === "object") return entry;
+        if (typeof entry === "string") {
+          const s = entry.trim();
+          if (/^https?:\/\//i.test(s)) {
+            const u = new URL(s);
+            if (u.searchParams.get("z")) return await decompressDeflateBase64(u.searchParams.get("z"));
+            return tryParseJsonPayload(u.searchParams.get("p") || u.searchParams.get("data"));
+          }
+          if (s.startsWith("z:")) return await decompressDeflateBase64(s.slice(2));
+          if (s.startsWith("p:")) return tryParseJsonPayload(s.slice(2));
+          return (await decompressDeflateBase64(s)) || tryParseJsonPayload(s);
+        }
+      } catch (e) {
+        return null;
+      }
+      return null;
+    }
+
     async function parseWeddingConfigFromURL() {
       const params = new URLSearchParams(window.location.search);
+      const slug = params.get("i") || params.get("id");
       const compressedRaw = params.get("z");
-      const dataObj = (compressedRaw ? await decompressDeflateBase64(compressedRaw) : null)
+      const dataObj = (slug ? await loadInviteFromSlug(slug) : null)
+        || (compressedRaw ? await decompressDeflateBase64(compressedRaw) : null)
         || tryParseJsonPayload(params.get("p") || params.get("data"))
         || {};
       const coupleData = (dataObj.couple && typeof dataObj.couple === "object") ? dataObj.couple : {};
