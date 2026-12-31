@@ -689,7 +689,8 @@
             <div>
               <label class="field-label" for="f-urlMode">Share Link Format</label>
               <select id="f-urlMode" class="field-input">
-                <option value="positional" selected>Positional Base64 (?p=... — compact &amp; encoded)</option>
+                <option value="compressed" selected>Compressed Positional (?z=... — shortest)</option>
+                <option value="positional">Positional Base64 (?p=... — uncompressed)</option>
                 <option value="readable">Readable Query Params (?groom=...&amp;theme=...)</option>
               </select>
             </div>
@@ -1129,12 +1130,45 @@
       setTimeout(() => toast.classList.add("opacity-0", "pointer-events-none"), 2600);
     }
 
-    function toUrlSafeBase64(obj) {
-      const json = JSON.stringify(obj);
-      const bytes = new TextEncoder().encode(json);
+    function bytesToBase64Url(bytes) {
       let binary = "";
-      for (const b of bytes) binary += String.fromCharCode(b);
+      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
       return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function base64UrlToBytes(b64) {
+      const base64 = b64.replace(/-/g, "+").replace(/_/g, "/");
+      const bin = atob(base64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    function toUrlSafeBase64(obj) {
+      const bytes = new TextEncoder().encode(JSON.stringify(obj));
+      return bytesToBase64Url(bytes);
+    }
+
+    async function compressToParam(obj) {
+      const bytes = new TextEncoder().encode(JSON.stringify(obj));
+      if (typeof CompressionStream === "undefined") {
+        return { param: "p", value: bytesToBase64Url(bytes) };
+      }
+      const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+      const buf = await new Response(stream).arrayBuffer();
+      const compressed = bytesToBase64Url(new Uint8Array(buf));
+      const raw = bytesToBase64Url(bytes);
+      // Only use compressed if it is actually smaller
+      return compressed.length < raw.length
+        ? { param: "z", value: compressed }
+        : { param: "p", value: raw };
+    }
+
+    async function decompressDeflateBase64(b64) {
+      const bytes = base64UrlToBytes(b64);
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      const buf = await new Response(stream).arrayBuffer();
+      return JSON.parse(new TextDecoder().decode(buf));
     }
 
     // ==================== RENDER DYNAMIC LIST EDITORS ====================
@@ -1526,12 +1560,12 @@
         ? cfg.wishes.map(w => [w.name, w.status, w.guests, w.message])
         : [];
 
-      const textsRaw = POSITIONAL_TEXT_KEYS.map(k => {
-        if (!(k in cfg.texts)) return null;
+      const textsPos = [];
+      POSITIONAL_TEXT_KEYS.forEach((k, idx) => {
+        if (!(k in cfg.texts)) return;
         const val = cfg.texts[k];
-        return val.toLowerCase() === "false" ? 0 : val;
+        textsPos.push([idx, val.toLowerCase() === "false" ? 0 : val]);
       });
-      const textsPos = trimTrailing(textsRaw, x => x === null);
 
       const themeIdx = Math.max(0, POSITIONAL_THEMES.indexOf(cfg.theme));
 
@@ -1643,28 +1677,40 @@
 
       if (Array.isArray(arr[23])) {
         const texts = {};
-        arr[23].forEach((val, idx) => {
-          const key = POSITIONAL_TEXT_KEYS[idx];
-          if (!key || val === null || val === undefined) return;
-          texts[key] = val === 0 ? false : String(val);
-        });
+        if (arr[23].length > 0 && Array.isArray(arr[23][0])) {
+          arr[23].forEach(([idx, val]) => {
+            const key = POSITIONAL_TEXT_KEYS[idx];
+            if (!key || val === null || val === undefined) return;
+            texts[key] = val === 0 ? false : String(val);
+          });
+        } else {
+          arr[23].forEach((val, idx) => {
+            const key = POSITIONAL_TEXT_KEYS[idx];
+            if (!key || val === null || val === undefined) return;
+            texts[key] = val === 0 ? false : String(val);
+          });
+        }
         obj.texts = texts;
       }
 
       return obj;
     }
 
-    function buildInvitationUrl(cfg, opts = {}) {
+    async function buildInvitationUrl(cfg, opts = {}) {
       const mode = opts.forceMode || document.getElementById("f-urlMode").value;
       const baseUrl = getShareBaseUrl(Boolean(opts.forceLocal));
       const v = { ...cfg.visibility };
       if (opts.skipCurtain) v.curtain = false;
 
+      if (mode === "compressed") {
+        const tuple = encodePositionalPayload(cfg, v);
+        const { param, value } = await compressToParam(tuple);
+        return `${baseUrl}?${param}=${value}`;
+      }
+
       if (mode === "positional" || mode === "base64") {
         const tuple = encodePositionalPayload(cfg, v);
-        const params = new URLSearchParams();
-        params.set("p", toUrlSafeBase64(tuple));
-        return `${baseUrl}?${params.toString()}`;
+        return `${baseUrl}?p=${toUrlSafeBase64(tuple)}`;
       }
 
       // Readable Query Params mode (only emits non-default flags & non-empty fields)
@@ -1822,7 +1868,7 @@
 
     async function shortenCurrentUrl() {
       const cfg = collectConfig();
-      const longUrl = buildInvitationUrl(cfg);
+      const longUrl = await buildInvitationUrl(cfg);
       const btn = document.getElementById("btn-shorten");
 
       if (!isPublicHttpUrl(longUrl)) {
@@ -1884,12 +1930,22 @@
       }
     }
 
-    function updateOutputs(immediatePreview = false) {
+    let updateSeq = 0;
+
+    async function updateOutputs(immediatePreview = false) {
+      const seq = ++updateSeq;
       syncSectionVisuals();
       clearShortUrlState();
       const cfg = collectConfig();
       const errors = validateConfig(cfg);
-      const url = buildInvitationUrl(cfg);
+      const skipCurtain = document.getElementById("t-previewSkipCurtain").checked;
+
+      const [url, localFullUrl, previewUrl] = await Promise.all([
+        buildInvitationUrl(cfg),
+        buildInvitationUrl(cfg, { forceLocal: true }),
+        buildInvitationUrl(cfg, { skipCurtain, forceLocal: true })
+      ]);
+      if (seq !== updateSeq) return;
 
       const banner = document.getElementById("validation-banner");
       if (errors.length > 0) {
@@ -1901,13 +1957,10 @@
 
       document.getElementById("generated-url").value = url;
       document.getElementById("url-length-badge").textContent = `${url.length} chars`;
-      document.getElementById("btn-open-main").href = buildInvitationUrl(cfg, { forceLocal: true });
+      document.getElementById("btn-open-main").href = localFullUrl;
 
       const waMsg = `You are cordially invited to the wedding celebration of ${cfg.groom || "the couple"} & ${cfg.bride || ""}! View your invitation here:\n${url}`;
       document.getElementById("btn-whatsapp").href = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
-
-      const skipCurtain = document.getElementById("t-previewSkipCurtain").checked;
-      const previewUrl = buildInvitationUrl(cfg, { skipCurtain, forceLocal: true });
 
       clearTimeout(previewTimer);
       const applyPreview = () => {
@@ -1962,22 +2015,25 @@
     }
 
     // ==================== IMPORT EXISTING URL ====================
-    function importFromUrlString(rawUrl) {
+    async function importFromUrlString(rawUrl) {
       try {
         const parsed = new URL(rawUrl.trim());
         const params = parsed.searchParams;
 
-        // Decode optional Positional Base64 (?p=...) or legacy JSON Base64 (?data=...)
+        // Decode Compressed Positional (?z=...), Positional Base64 (?p=...), or legacy JSON (?data=...)
         let dataObj = {};
+        const rawZ = params.get("z");
         const rawData = params.get("p") || params.get("data");
-        if (rawData) {
+        if (rawZ) {
+          const decodedJson = await decompressDeflateBase64(rawZ.trim());
+          dataObj = Array.isArray(decodedJson) ? (expandPositionalPayload(decodedJson) || {}) : (decodedJson || {});
+        } else if (rawData) {
           const trimmed = rawData.trim();
           let decodedJson = null;
           if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
             decodedJson = JSON.parse(trimmed);
           } else {
-            const b64 = trimmed.replace(/-/g, "+").replace(/_/g, "/");
-            const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+            const bytes = base64UrlToBytes(trimmed);
             decodedJson = JSON.parse(new TextDecoder().decode(bytes));
           }
           dataObj = Array.isArray(decodedJson) ? (expandPositionalPayload(decodedJson) || {}) : (decodedJson || {});
@@ -2301,8 +2357,8 @@
       });
       document.getElementById("btn-import-close").addEventListener("click", closeImport);
       document.getElementById("btn-import-cancel").addEventListener("click", closeImport);
-      document.getElementById("btn-import-apply").addEventListener("click", () => {
-        if (importFromUrlString(document.getElementById("import-url-input").value)) {
+      document.getElementById("btn-import-apply").addEventListener("click", async () => {
+        if (await importFromUrlString(document.getElementById("import-url-input").value)) {
           closeImport();
         }
       });

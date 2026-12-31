@@ -1291,15 +1291,47 @@
 
       if (Array.isArray(arr[23])) {
         const texts = {};
-        arr[23].forEach((val, idx) => {
-          const key = POSITIONAL_TEXT_KEYS[idx];
-          if (!key || val === null || val === undefined) return;
-          texts[key] = val === 0 ? false : String(val);
-        });
+        if (arr[23].length > 0 && Array.isArray(arr[23][0])) {
+          arr[23].forEach(([idx, val]) => {
+            const key = POSITIONAL_TEXT_KEYS[idx];
+            if (!key || val === null || val === undefined) return;
+            texts[key] = val === 0 ? false : String(val);
+          });
+        } else {
+          arr[23].forEach((val, idx) => {
+            const key = POSITIONAL_TEXT_KEYS[idx];
+            if (!key || val === null || val === undefined) return;
+            texts[key] = val === 0 ? false : String(val);
+          });
+        }
         obj.texts = texts;
       }
 
       return obj;
+    }
+
+    function base64UrlToBytes(b64) {
+      const base64 = b64.replace(/-/g, "+").replace(/_/g, "/");
+      const bin = atob(base64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    async function decompressDeflateBase64(raw) {
+      if (!raw || typeof DecompressionStream === "undefined") return null;
+      try {
+        const bytes = base64UrlToBytes(raw.trim());
+        const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+        const buf = await new Response(stream).arrayBuffer();
+        const decoded = new TextDecoder().decode(buf).trim();
+        const parsed = JSON.parse(decoded);
+        if (Array.isArray(parsed)) return expandPositionalPayload(parsed);
+        if (parsed && typeof parsed === "object") return parsed;
+      } catch (e) {
+        return null;
+      }
+      return null;
     }
 
     function tryParseJsonPayload(raw) {
@@ -1311,8 +1343,7 @@
           parsed = JSON.parse(trimmed);
         } else {
           // URL-safe base64 UTF-8 decode (supports positional array or JSON object)
-          const base64 = trimmed.replace(/-/g, "+").replace(/_/g, "/");
-          const bytes = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+          const bytes = base64UrlToBytes(trimmed);
           const decoded = new TextDecoder().decode(bytes).trim();
           if (decoded.startsWith("{") || decoded.startsWith("[")) {
             parsed = JSON.parse(decoded);
@@ -1621,9 +1652,12 @@
         .filter(Boolean);
     }
 
-    function parseWeddingConfigFromURL() {
+    async function parseWeddingConfigFromURL() {
       const params = new URLSearchParams(window.location.search);
-      const dataObj = tryParseJsonPayload(params.get("p") || params.get("data")) || {};
+      const compressedRaw = params.get("z");
+      const dataObj = (compressedRaw ? await decompressDeflateBase64(compressedRaw) : null)
+        || tryParseJsonPayload(params.get("p") || params.get("data"))
+        || {};
       const coupleData = (dataObj.couple && typeof dataObj.couple === "object") ? dataObj.couple : {};
 
       const pick = (...keys) => {
@@ -1870,8 +1904,8 @@
     }
 
     // ==================== INITIALIZE CONTENT FROM URL ====================
-    document.addEventListener("DOMContentLoaded", () => {
-      const result = parseWeddingConfigFromURL();
+    document.addEventListener("DOMContentLoaded", async () => {
+      const result = await parseWeddingConfigFromURL();
       applyTheme(result.valid ? result.config.theme : result.theme);
 
       if (!result.valid) {
