@@ -754,9 +754,9 @@
           <div class="flex items-center justify-between gap-2">
             <span class="font-heading text-[10px] uppercase tracking-[0.2em] text-studio-gold">Shorten Share Link</span>
             <select id="f-shortener" class="bg-studio-bg border border-studio-gold/30 rounded-md px-2 py-0.5 text-[11px] text-studio-lightgold focus:outline-none focus:border-studio-gold">
-              <option value="isgd">is.gd (Free, No Key)</option>
-              <option value="vgd">v.gd (Free, No Key)</option>
-              <option value="tinyurl">TinyURL (Free)</option>
+              <option value="dagd">da.gd (Direct, Free)</option>
+              <option value="clckru">clck.ru (Direct, Free)</option>
+              <option value="vgd">v.gd (Preview Page, Free)</option>
             </select>
           </div>
 
@@ -1773,11 +1773,11 @@
       });
     }
 
-    async function shortenWithTinyUrl(longUrl) {
-      const res = await fetch(`https://tinyurl.com/api-create.php?url=${encodeURIComponent(longUrl)}`);
-      if (!res.ok) throw new Error(`TinyURL returned HTTP ${res.status}`);
+    async function shortenWithPlainFetch(endpoint, longUrl, providerLabel) {
+      const res = await fetch(`${endpoint}${encodeURIComponent(longUrl)}`);
+      if (!res.ok) throw new Error(`${providerLabel} returned HTTP ${res.status}`);
       const shortUrl = (await res.text()).trim();
-      if (!/^https?:\/\//i.test(shortUrl)) throw new Error("Unexpected response from TinyURL.");
+      if (!/^https?:\/\//i.test(shortUrl)) throw new Error(`Unexpected response from ${providerLabel}.`);
       return shortUrl;
     }
 
@@ -1797,49 +1797,52 @@
 
       if (longUrl.length > 4800) {
         setShortenStatus(
-          "This URL is over 4,800 characters. Try switching Share Link Format to Readable or trimming long text before shortening.",
+          "This URL is over 4,800 characters. Try trimming long text or disabling unused sections before shortening.",
           true
         );
         return;
       }
 
-      const preferred = document.getElementById("f-shortener").value;
+      const selected = document.getElementById("f-shortener").value;
       const providers = {
-        isgd: () => shortenWithJsonp("https://is.gd/create.php", longUrl),
-        vgd: () => shortenWithJsonp("https://v.gd/create.php", longUrl),
-        tinyurl: () => shortenWithTinyUrl(longUrl)
+        dagd: {
+          label: "da.gd",
+          run: () => shortenWithPlainFetch("https://da.gd/s?url=", longUrl, "da.gd")
+        },
+        clckru: {
+          label: "clck.ru",
+          run: () => shortenWithPlainFetch("https://clck.ru/--?url=", longUrl, "clck.ru")
+        },
+        vgd: {
+          label: "v.gd",
+          run: () => shortenWithJsonp("https://v.gd/create.php", longUrl)
+        }
       };
-      const order = [preferred, ...Object.keys(providers).filter(k => k !== preferred)];
+      const provider = providers[selected] || providers.dagd;
 
       btn.disabled = true;
       btn.textContent = "Shortening...";
       document.getElementById("short-url-box").classList.add("hidden");
-      setShortenStatus("Contacting URL shortener...", false);
+      setShortenStatus(`Shortening via ${provider.label}...`, false);
 
-      let lastErr = null;
-      for (const key of order) {
-        try {
-          const shortUrl = await providers[key]();
-          currentShortUrl = shortUrl;
-          document.getElementById("short-url-output").value = shortUrl;
-          document.getElementById("short-url-box").classList.remove("hidden");
-          document.getElementById("shorten-status").classList.add("hidden");
+      try {
+        const shortUrl = await provider.run();
+        currentShortUrl = shortUrl;
+        document.getElementById("short-url-output").value = shortUrl;
+        document.getElementById("short-url-box").classList.remove("hidden");
+        document.getElementById("shorten-status").classList.add("hidden");
 
-          const waMsg = `You are cordially invited to the wedding celebration of ${cfg.groom || "the couple"} & ${cfg.bride || ""}! View your invitation here:\n${shortUrl}`;
-          document.getElementById("btn-whatsapp").href = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
+        const waMsg = `You are cordially invited to the wedding celebration of ${cfg.groom || "the couple"} & ${cfg.bride || ""}! View your invitation here:\n${shortUrl}`;
+        document.getElementById("btn-whatsapp").href = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
 
-          btn.disabled = false;
-          btn.textContent = "⚡ Shorten URL";
-          showToast("Short URL created!");
-          return;
-        } catch (err) {
-          lastErr = err;
-        }
+        btn.disabled = false;
+        btn.textContent = "⚡ Shorten URL";
+        showToast(`Shortened via ${provider.label}!`);
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = "⚡ Shorten URL";
+        setShortenStatus(`${provider.label} failed (${err ? err.message : "network error"}). Try switching to another provider in the dropdown above.`, true);
       }
-
-      btn.disabled = false;
-      btn.textContent = "⚡ Shorten URL";
-      setShortenStatus(`Could not shorten URL (${lastErr ? lastErr.message : "network error"}). You can still share the full link above.`, true);
     }
 
     function updateOutputs(immediatePreview = false) {
@@ -2214,6 +2217,7 @@
 
       // Shortener controls
       document.getElementById("f-hostedBaseUrl").addEventListener("input", () => updateOutputs(false));
+      document.getElementById("f-shortener").addEventListener("change", clearShortUrlState);
       document.getElementById("btn-shorten").addEventListener("click", shortenCurrentUrl);
       document.getElementById("btn-copy-short").addEventListener("click", async () => {
         if (!currentShortUrl) return;
