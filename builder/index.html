@@ -622,8 +622,8 @@
             <div>
               <label class="field-label" for="f-urlMode">Share Link Format</label>
               <select id="f-urlMode" class="field-input">
+                <option value="positional" selected>Positional Base64 (?p=... — compact &amp; encoded)</option>
                 <option value="readable">Readable Query Params (?groom=...&amp;theme=...)</option>
-                <option value="base64">Compact Encoded Link (?data=... — hides raw text)</option>
               </select>
             </div>
           </div>
@@ -819,7 +819,7 @@
         <h3 class="font-heading text-base text-studio-lightgold">Import Existing Invitation URL</h3>
         <button id="btn-import-close" type="button" class="text-studio-cream/70 hover:text-white text-lg cursor-pointer">✕</button>
       </div>
-      <p class="text-xs text-studio-cream/75">Paste any previously generated wedding invitation URL (readable or Base64 <code class="text-studio-lightgold">?data=...</code>) to load all its fields back into this form.</p>
+      <p class="text-xs text-studio-cream/75">Paste any previously generated wedding invitation URL (positional Base64 <code class="text-studio-lightgold">?p=...</code>, <code class="text-studio-lightgold">?data=...</code>, or readable params) to load all its fields back into this form.</p>
       <textarea id="import-url-input" rows="4" class="field-input font-mono text-xs" placeholder="Paste your invitation link here..."></textarea>
       <div class="flex justify-end gap-2">
         <button id="btn-import-cancel" type="button" class="btn-outline text-xs px-4 py-2 rounded-full cursor-pointer">Cancel</button>
@@ -1422,56 +1422,209 @@
       return INVITATION_BASE_URL;
     }
 
+    const POSITIONAL_THEMES = ["burgundy", "emerald", "sapphire", "ivory", "haldi"];
+    const POSITIONAL_VIS_KEYS = [
+      "curtain", "navbar", "ganesh", "heroInvocation", "heroDivider",
+      "diya", "mandalas", "petals", "fireworks", "audio",
+      "hashtag", "showDate", "city", "countdown", "scrollCue",
+      "mantras", "couple", "avatars", "parents", "events",
+      "eventMaps", "family", "rsvp", "wishes", "contacts", "footer"
+    ];
+    const POSITIONAL_TEXT_KEYS = [
+      "pageTitle", "curtainInvocation", "curtainSubtitle", "curtainButton",
+      "navBrand", "navMantras", "navCouple", "navEvents", "navFamily", "navRsvp", "navRsvpMobile",
+      "heroInvocation", "heroMantra", "heroMantraMeaning", "heroEyebrow",
+      "cdDaysLabel", "cdHoursLabel", "cdMinutesLabel", "cdSecondsLabel", "scrollLabel",
+      "mantrasEyebrow", "mantrasTitle", "mantraSymbol",
+      "coupleEyebrow", "coupleTitle", "groomLabel", "brideLabel",
+      "eventsEyebrow", "eventsTitle", "eventTimeLabel", "eventDressLabel", "eventVenueLabel", "eventMapLabel",
+      "familyEyebrow", "familyTitle",
+      "rsvpEyebrow", "rsvpTitle", "rsvpSubtitle", "rsvpNameLabel", "rsvpNamePlaceholder",
+      "rsvpStatusLabel", "rsvpAcceptLabel", "rsvpDeclineLabel", "rsvpGuestsLabel",
+      "rsvpEventsLabel", "rsvpMessageLabel", "rsvpMessagePlaceholder", "rsvpButton", "rsvpToast",
+      "wishesEyebrow", "wishesTitle", "wishesEmpty",
+      "footerHeading", "footerMessage", "footerNote"
+    ];
+
+    function trimTrailing(arr, isEmpty) {
+      const out = arr.slice();
+      while (out.length > 0 && isEmpty(out[out.length - 1])) out.pop();
+      return out;
+    }
+
+    function encodePositionalPayload(cfg, v) {
+      let hiddenMask = 0;
+      POSITIONAL_VIS_KEYS.forEach((key, bitIdx) => {
+        if (!v[key]) hiddenMask |= (1 << bitIdx);
+      });
+
+      const eventsPos = v.events
+        ? cfg.events.map(ev => trimTrailing([
+            ev.name,
+            ev.date,
+            ev.time,
+            ev.dressCode,
+            ev.venue,
+            ev.address,
+            ev.mapUrl,
+            ev.icon === "" ? 0 : (ev.icon === "✨" ? "" : ev.icon)
+          ], x => x === ""))
+        : [];
+
+      const familyPos = v.family
+        ? cfg.family.map(f => [f.role, ...f.names])
+        : [];
+
+      const contactsPos = (v.footer && v.contacts)
+        ? cfg.contacts.map(c => trimTrailing([c.name, c.value, c.icon], x => x === ""))
+        : [];
+
+      const mantrasPos = (v.mantras && cfg.mantras.length > 0)
+        ? cfg.mantras.map(m => m.meaning ? [m.sanskrit, m.meaning] : [m.sanskrit, 0])
+        : [];
+
+      const wishesPos = (v.rsvp && v.wishes && cfg.wishes.length > 0)
+        ? cfg.wishes.map(w => [w.name, w.status, w.guests, w.message])
+        : [];
+
+      const textsRaw = POSITIONAL_TEXT_KEYS.map(k => {
+        if (!(k in cfg.texts)) return null;
+        const val = cfg.texts[k];
+        return val.toLowerCase() === "false" ? 0 : val;
+      });
+      const textsPos = trimTrailing(textsRaw, x => x === null);
+
+      const themeIdx = Math.max(0, POSITIONAL_THEMES.indexOf(cfg.theme));
+
+      const tuple = [
+        1,
+        themeIdx,
+        cfg.groom || "",
+        cfg.bride || "",
+        cfg.groomFirst || "",
+        cfg.brideFirst || "",
+        (v.couple && v.parents) ? (cfg.groomParents || "") : "",
+        (v.couple && v.parents) ? (cfg.brideParents || "") : "",
+        v.couple ? (cfg.groomBio || "") : "",
+        v.couple ? (cfg.brideBio || "") : "",
+        v.couple ? (cfg.groomPhoto || "") : "",
+        v.couple ? (cfg.bridePhoto || "") : "",
+        v.hashtag ? (cfg.hashtag || "") : "",
+        cfg.date || "",
+        cfg.displayDate || "",
+        v.city ? (cfg.city || "") : "",
+        cfg.audioUrl || "",
+        hiddenMask,
+        eventsPos,
+        familyPos,
+        contactsPos,
+        mantrasPos,
+        wishesPos,
+        textsPos
+      ];
+
+      return trimTrailing(tuple, x => x === "" || (Array.isArray(x) && x.length === 0));
+    }
+
+    function expandPositionalPayload(arr) {
+      if (!Array.isArray(arr) || arr[0] !== 1) return null;
+      const str = (i) => (arr[i] == null ? "" : String(arr[i]));
+      const obj = {
+        theme: typeof arr[1] === "number" ? (POSITIONAL_THEMES[arr[1]] || "burgundy") : str(1),
+        couple: {
+          groomFull: str(2),
+          brideFull: str(3),
+          groomFirst: str(4),
+          brideFirst: str(5),
+          groomParents: str(6),
+          brideParents: str(7),
+          groomBio: str(8),
+          brideBio: str(9),
+          groomPhotoUrl: str(10),
+          bridePhotoUrl: str(11),
+          hashtag: str(12)
+        },
+        weddingDateISO: str(13),
+        displayDate: str(14),
+        city: str(15),
+        audioUrl: str(16)
+      };
+
+      const hiddenMask = Number(arr[17]) || 0;
+      POSITIONAL_VIS_KEYS.forEach((visKey, bitIdx) => {
+        if ((hiddenMask & (1 << bitIdx)) !== 0) {
+          const mapping = TOGGLE_MAP.find(t => t.key === visKey);
+          if (mapping) obj[mapping.param] = false;
+        }
+      });
+
+      if (Array.isArray(arr[18])) {
+        obj.events = arr[18].map(e => Array.isArray(e) ? ({
+          name: e[0] || "",
+          date: e[1] || "",
+          time: e[2] || "",
+          dressCode: e[3] || "",
+          venue: e[4] || "",
+          address: e[5] || "",
+          mapUrl: e[6] || "",
+          icon: e[7] === 0 ? "" : (e[7] !== undefined && e[7] !== "" ? e[7] : "✨")
+        }) : e);
+      }
+
+      if (Array.isArray(arr[19])) {
+        obj.family = arr[19].map(f => Array.isArray(f) ? ({
+          role: f[0] || "",
+          names: f.slice(1)
+        }) : f);
+      }
+
+      if (Array.isArray(arr[20])) {
+        obj.contacts = arr[20].map(c => Array.isArray(c) ? ({
+          name: c[0] || "",
+          value: c[1] || "",
+          icon: c[2] || ""
+        }) : c);
+      }
+
+      if (Array.isArray(arr[21])) {
+        obj.mantras = arr[21].map(m => Array.isArray(m) ? ({
+          sanskrit: m[0] || "",
+          meaning: m[1] === 0 ? "" : (m[1] || "")
+        }) : m);
+      }
+
+      if (Array.isArray(arr[22])) {
+        obj.initialWishes = arr[22].map(w => Array.isArray(w) ? ({
+          name: w[0] || "",
+          status: w[1] || "Joyfully Accepts",
+          guests: w[2] || 1,
+          message: w[3] || ""
+        }) : w);
+      }
+
+      if (Array.isArray(arr[23])) {
+        const texts = {};
+        arr[23].forEach((val, idx) => {
+          const key = POSITIONAL_TEXT_KEYS[idx];
+          if (!key || val === null || val === undefined) return;
+          texts[key] = val === 0 ? false : String(val);
+        });
+        obj.texts = texts;
+      }
+
+      return obj;
+    }
+
     function buildInvitationUrl(cfg, opts = {}) {
       const mode = opts.forceMode || document.getElementById("f-urlMode").value;
       const baseUrl = getShareBaseUrl(Boolean(opts.forceLocal));
       const v = { ...cfg.visibility };
       if (opts.skipCurtain) v.curtain = false;
 
-      if (mode === "base64") {
-        const payload = {
-          theme: cfg.theme,
-          couple: {
-            groomFull: cfg.groom,
-            brideFull: cfg.bride
-          },
-          weddingDateISO: cfg.date || undefined,
-          displayDate: cfg.displayDate || undefined,
-          city: v.city ? (cfg.city || undefined) : undefined,
-          audioUrl: cfg.audioUrl || undefined
-        };
-        if (cfg.groomFirst) payload.couple.groomFirst = cfg.groomFirst;
-        if (cfg.brideFirst) payload.couple.brideFirst = cfg.brideFirst;
-        if (v.couple && v.parents) {
-          payload.couple.groomParents = cfg.groomParents;
-          payload.couple.brideParents = cfg.brideParents;
-        }
-        if (cfg.groomBio) payload.couple.groomBio = cfg.groomBio;
-        if (cfg.brideBio) payload.couple.brideBio = cfg.brideBio;
-        if (cfg.groomPhoto) payload.couple.groomPhotoUrl = cfg.groomPhoto;
-        if (cfg.bridePhoto) payload.couple.bridePhotoUrl = cfg.bridePhoto;
-        if (v.hashtag && cfg.hashtag) payload.couple.hashtag = cfg.hashtag;
-
-        if (v.events && cfg.events.length > 0) payload.events = cfg.events;
-        if (v.family && cfg.family.length > 0) payload.family = cfg.family;
-        if (v.footer && v.contacts && cfg.contacts.length > 0) payload.contacts = cfg.contacts;
-        if (v.mantras && cfg.mantras.length > 0) payload.mantras = cfg.mantras;
-        if (v.rsvp && v.wishes && cfg.wishes.length > 0) payload.initialWishes = cfg.wishes;
-
-        // Only serialize false flags to keep Base64 compact
-        TOGGLE_MAP.forEach(t => {
-          if (!v[t.key]) payload[t.param] = false;
-        });
-
-        if (Object.keys(cfg.texts).length > 0) {
-          payload.texts = {};
-          for (const [k, val] of Object.entries(cfg.texts)) {
-            payload.texts[k] = val.toLowerCase() === "false" ? false : val;
-          }
-        }
-
+      if (mode === "positional" || mode === "base64") {
+        const tuple = encodePositionalPayload(cfg, v);
         const params = new URLSearchParams();
-        params.set("data", toUrlSafeBase64(payload));
+        params.set("p", toUrlSafeBase64(tuple));
         return `${baseUrl}?${params.toString()}`;
       }
 
@@ -1772,18 +1925,20 @@
         const parsed = new URL(rawUrl.trim());
         const params = parsed.searchParams;
 
-        // Decode optional Base64/JSON data payload
+        // Decode optional Positional Base64 (?p=...) or legacy JSON Base64 (?data=...)
         let dataObj = {};
-        const rawData = params.get("data");
+        const rawData = params.get("p") || params.get("data");
         if (rawData) {
           const trimmed = rawData.trim();
-          if (trimmed.startsWith("{")) {
-            dataObj = JSON.parse(trimmed);
+          let decodedJson = null;
+          if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+            decodedJson = JSON.parse(trimmed);
           } else {
             const b64 = trimmed.replace(/-/g, "+").replace(/_/g, "/");
             const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-            dataObj = JSON.parse(new TextDecoder().decode(bytes));
+            decodedJson = JSON.parse(new TextDecoder().decode(bytes));
           }
+          dataObj = Array.isArray(decodedJson) ? (expandPositionalPayload(decodedJson) || {}) : (decodedJson || {});
         }
         const couple = dataObj.couple || {};
         const isFalse = (v) => ["false", "0", "no", "off", "hide", "none"].includes(String(v ?? "").trim().toLowerCase());
@@ -1851,7 +2006,7 @@
           state.events = dataObj.events.map(e => ({
             name: e.name || "", date: e.date || "", time: e.time || "",
             dressCode: e.dressCode || "", venue: e.venue || "", address: e.address || "",
-            mapUrl: e.mapUrl || "", icon: e.icon || "✨"
+            mapUrl: e.mapUrl || "", icon: e.icon !== undefined ? e.icon : "✨"
           }));
         } else if (!document.getElementById("t-events").checked) {
           state.events = [];

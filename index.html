@@ -1165,16 +1165,157 @@
       return `${days[dateObj.getDay()]}, ${dayNum}${suffix} ${months[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
     }
 
+    const POSITIONAL_THEMES = ["burgundy", "emerald", "sapphire", "ivory", "haldi"];
+    const POSITIONAL_VIS_BITS = [
+      ["curtain", "showCurtain"],
+      ["navbar", "showNavbar"],
+      ["ganesh", "showGanesh"],
+      ["heroInvocation", "showHeroInvocation"],
+      ["heroDivider", "showHeroDivider"],
+      ["diya", "showDiya"],
+      ["mandalas", "showMandalas"],
+      ["petals", "showPetals"],
+      ["fireworks", "showFireworks"],
+      ["audio", "showAudio"],
+      ["hashtag", "showHashtag"],
+      ["date", "showDate"],
+      ["city", "showCity"],
+      ["countdown", "showCountdown"],
+      ["scrollCue", "showScrollCue"],
+      ["mantras", "showMantras"],
+      ["couple", "showCouple"],
+      ["avatars", "showAvatars"],
+      ["parents", "showParents"],
+      ["events", "showEvents"],
+      ["eventMaps", "showEventMaps"],
+      ["family", "showFamily"],
+      ["rsvp", "showRsvp"],
+      ["wishes", "showWishes"],
+      ["contacts", "showContacts"],
+      ["footer", "showFooter"]
+    ];
+    const POSITIONAL_TEXT_KEYS = [
+      "pageTitle", "curtainInvocation", "curtainSubtitle", "curtainButton",
+      "navBrand", "navMantras", "navCouple", "navEvents", "navFamily", "navRsvp", "navRsvpMobile",
+      "heroInvocation", "heroMantra", "heroMantraMeaning", "heroEyebrow",
+      "cdDaysLabel", "cdHoursLabel", "cdMinutesLabel", "cdSecondsLabel", "scrollLabel",
+      "mantrasEyebrow", "mantrasTitle", "mantraSymbol",
+      "coupleEyebrow", "coupleTitle", "groomLabel", "brideLabel",
+      "eventsEyebrow", "eventsTitle", "eventTimeLabel", "eventDressLabel", "eventVenueLabel", "eventMapLabel",
+      "familyEyebrow", "familyTitle",
+      "rsvpEyebrow", "rsvpTitle", "rsvpSubtitle", "rsvpNameLabel", "rsvpNamePlaceholder",
+      "rsvpStatusLabel", "rsvpAcceptLabel", "rsvpDeclineLabel", "rsvpGuestsLabel",
+      "rsvpEventsLabel", "rsvpMessageLabel", "rsvpMessagePlaceholder", "rsvpButton", "rsvpToast",
+      "wishesEyebrow", "wishesTitle", "wishesEmpty",
+      "footerHeading", "footerMessage", "footerNote"
+    ];
+
+    function expandPositionalPayload(arr) {
+      if (!Array.isArray(arr) || arr[0] !== 1) return null;
+      const str = (i) => (arr[i] == null ? "" : String(arr[i]));
+      const obj = {
+        theme: typeof arr[1] === "number" ? (POSITIONAL_THEMES[arr[1]] || "burgundy") : str(1),
+        couple: {
+          groomFull: str(2),
+          brideFull: str(3),
+          groomFirst: str(4),
+          brideFirst: str(5),
+          groomParents: str(6),
+          brideParents: str(7),
+          groomBio: str(8),
+          brideBio: str(9),
+          groomPhotoUrl: str(10),
+          bridePhotoUrl: str(11),
+          hashtag: str(12)
+        },
+        weddingDateISO: str(13),
+        displayDate: str(14),
+        city: str(15),
+        audioUrl: str(16)
+      };
+
+      const hiddenMask = Number(arr[17]) || 0;
+      POSITIONAL_VIS_BITS.forEach(([, flagKey], bitIdx) => {
+        if ((hiddenMask & (1 << bitIdx)) !== 0) {
+          obj[flagKey] = false;
+        }
+      });
+
+      if (Array.isArray(arr[18])) {
+        obj.events = arr[18].map(e => Array.isArray(e) ? ({
+          name: e[0] || "",
+          date: e[1] || "",
+          time: e[2] || "",
+          dressCode: e[3] || "",
+          venue: e[4] || "",
+          address: e[5] || "",
+          mapUrl: e[6] || "",
+          icon: e[7] === 0 ? "false" : (e[7] !== undefined && e[7] !== "" ? e[7] : "✨")
+        }) : e);
+      }
+
+      if (Array.isArray(arr[19])) {
+        obj.family = arr[19].map(f => Array.isArray(f) ? ({
+          role: f[0] || "",
+          names: f.slice(1)
+        }) : f);
+      }
+
+      if (Array.isArray(arr[20])) {
+        obj.contacts = arr[20].map(c => Array.isArray(c) ? ({
+          name: c[0] || "",
+          value: c[1] || "",
+          icon: c[2] || ""
+        }) : c);
+      }
+
+      if (Array.isArray(arr[21])) {
+        obj.mantras = arr[21].map(m => Array.isArray(m) ? ({
+          sanskrit: m[0] || "",
+          meaning: m[1] === 0 ? "false" : (m[1] || "")
+        }) : m);
+      }
+
+      if (Array.isArray(arr[22])) {
+        obj.initialWishes = arr[22].map(w => Array.isArray(w) ? ({
+          name: w[0] || "",
+          status: w[1] || "Joyfully Accepts",
+          guests: w[2] || 1,
+          message: w[3] || ""
+        }) : w);
+      }
+
+      if (Array.isArray(arr[23])) {
+        const texts = {};
+        arr[23].forEach((val, idx) => {
+          const key = POSITIONAL_TEXT_KEYS[idx];
+          if (!key || val === null || val === undefined) return;
+          texts[key] = val === 0 ? false : String(val);
+        });
+        obj.texts = texts;
+      }
+
+      return obj;
+    }
+
     function tryParseJsonPayload(raw) {
       if (!raw) return null;
       const trimmed = raw.trim();
       try {
-        if (trimmed.startsWith("{")) return JSON.parse(trimmed);
-        // Attempt URL-safe base64 JSON decode
-        const base64 = trimmed.replace(/-/g, "+").replace(/_/g, "/");
-        const bytes = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
-        const decoded = new TextDecoder().decode(bytes);
-        if (decoded.trim().startsWith("{")) return JSON.parse(decoded);
+        let parsed = null;
+        if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+          parsed = JSON.parse(trimmed);
+        } else {
+          // URL-safe base64 UTF-8 decode (supports positional array or JSON object)
+          const base64 = trimmed.replace(/-/g, "+").replace(/_/g, "/");
+          const bytes = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+          const decoded = new TextDecoder().decode(bytes).trim();
+          if (decoded.startsWith("{") || decoded.startsWith("[")) {
+            parsed = JSON.parse(decoded);
+          }
+        }
+        if (Array.isArray(parsed)) return expandPositionalPayload(parsed);
+        if (parsed && typeof parsed === "object") return parsed;
       } catch (e) {
         return null;
       }
@@ -1478,7 +1619,7 @@
 
     function parseWeddingConfigFromURL() {
       const params = new URLSearchParams(window.location.search);
-      const dataObj = tryParseJsonPayload(params.get("data")) || {};
+      const dataObj = tryParseJsonPayload(params.get("p") || params.get("data")) || {};
       const coupleData = (dataObj.couple && typeof dataObj.couple === "object") ? dataObj.couple : {};
 
       const pick = (...keys) => {
