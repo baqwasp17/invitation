@@ -1,0 +1,2518 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Indian Wedding Invitation</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royal: {
+              burgundy: 'rgb(var(--c-bg) / <alpha-value>)',
+              maroon: 'rgb(var(--c-mid) / <alpha-value>)',
+              crimson: 'rgb(var(--c-mid) / <alpha-value>)',
+              card: 'rgb(var(--c-card) / <alpha-value>)',
+              dark: 'rgb(var(--c-dark) / <alpha-value>)',
+              footer: 'rgb(var(--c-footer) / <alpha-value>)',
+              gold: 'rgb(var(--c-gold) / <alpha-value>)',
+              lightgold: 'rgb(var(--c-lightgold) / <alpha-value>)',
+              darkgold: 'rgb(var(--c-darkgold) / <alpha-value>)',
+              ivory: 'rgb(var(--c-text) / <alpha-value>)',
+              cream: 'rgb(var(--c-text-muted) / <alpha-value>)',
+            }
+          },
+          fontFamily: {
+            display: ['"Cinzel Decorative"', '"Cinzel"', 'serif'],
+            heading: ['"Cinzel"', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            body: ['"Cormorant Garamond"', 'serif'],
+            devanagari: ['"Noto Serif Devanagari"', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==================== THEME COLOR TOKENS ==================== */
+    :root,
+    [data-theme="burgundy"] {
+      --c-bg: 74 4 4;
+      --c-mid: 107 15 26;
+      --c-card: 58 3 3;
+      --c-dark: 45 2 2;
+      --c-footer: 35 1 1;
+      --c-gold: 212 175 55;
+      --c-lightgold: 243 229 171;
+      --c-darkgold: 184 134 11;
+      --c-text: 255 253 247;
+      --c-text-muted: 250 243 224;
+      --c-btn-text: 45 2 2;
+      --g-shimmer: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA771C 100%);
+      --g-btn: linear-gradient(135deg, #B8860B 0%, #D4AF37 50%, #F3E5AB 100%);
+      --shadow-card: rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="emerald"] {
+      --c-bg: 6 44 34;
+      --c-mid: 12 68 52;
+      --c-card: 5 34 26;
+      --c-dark: 3 24 18;
+      --c-footer: 2 18 14;
+      --c-gold: 212 175 55;
+      --c-lightgold: 245 230 184;
+      --c-darkgold: 176 138 42;
+      --c-text: 248 251 247;
+      --c-text-muted: 228 240 232;
+      --c-btn-text: 3 24 18;
+      --g-shimmer: linear-gradient(135deg, #C59B38 0%, #FFF3C4 25%, #B88928 50%, #F8E8B0 75%, #9E721C 100%);
+      --g-btn: linear-gradient(135deg, #B08A2A 0%, #D4AF37 50%, #F5E6B8 100%);
+      --shadow-card: rgba(0, 0, 0, 0.48);
+    }
+
+    [data-theme="sapphire"] {
+      --c-bg: 11 24 54;
+      --c-mid: 18 39 82;
+      --c-card: 8 19 43;
+      --c-dark: 5 13 31;
+      --c-footer: 4 9 23;
+      --c-gold: 226 194 117;
+      --c-lightgold: 247 235 198;
+      --c-darkgold: 186 146 64;
+      --c-text: 247 250 255;
+      --c-text-muted: 220 230 247;
+      --c-btn-text: 5 13 31;
+      --g-shimmer: linear-gradient(135deg, #CFA957 0%, #FFF7DC 25%, #BD923B 50%, #F7E8BA 75%, #A67E2B 100%);
+      --g-btn: linear-gradient(135deg, #BA9240 0%, #E2C275 50%, #F7EBC6 100%);
+      --shadow-card: rgba(0, 0, 0, 0.5);
+    }
+
+    [data-theme="ivory"] {
+      --c-bg: 250 243 230;
+      --c-mid: 241 228 206;
+      --c-card: 255 251 244;
+      --c-dark: 244 233 214;
+      --c-footer: 236 221 196;
+      --c-gold: 166 112 32;
+      --c-lightgold: 118 28 42;
+      --c-darkgold: 138 88 22;
+      --c-text: 64 18 24;
+      --c-text-muted: 98 42 48;
+      --c-btn-text: 255 251 244;
+      --g-shimmer: linear-gradient(135deg, #7A1C2C 0%, #B87333 28%, #8B1E32 52%, #C58B32 76%, #6B1422 100%);
+      --g-btn: linear-gradient(135deg, #7A1C2C 0%, #9E2A3B 50%, #B87333 100%);
+      --shadow-card: rgba(92, 42, 24, 0.16);
+    }
+
+    [data-theme="haldi"] {
+      --c-bg: 254 246 212;
+      --c-mid: 252 232 166;
+      --c-card: 255 252 238;
+      --c-dark: 249 224 140;
+      --c-footer: 244 212 114;
+      --c-gold: 194 106 10;
+      --c-lightgold: 154 62 12;
+      --c-darkgold: 168 88 8;
+      --c-text: 74 36 8;
+      --c-text-muted: 110 58 16;
+      --c-btn-text: 255 252 238;
+      --g-shimmer: linear-gradient(135deg, #B45309 0%, #EA8A1A 25%, #C2410C 50%, #D97706 75%, #9A3412 100%);
+      --g-btn: linear-gradient(135deg, #B45309 0%, #D97706 50%, #EA8A1A 100%);
+      --shadow-card: rgba(146, 64, 14, 0.16);
+    }
+
+    /* Base Styles & Rich Heritage Texture */
+    body {
+      background-color: rgb(var(--c-bg));
+      color: rgb(var(--c-text));
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+    }
+
+    select option {
+      background-color: rgb(var(--c-card));
+      color: rgb(var(--c-text));
+    }
+
+    /* Gold Metallic Text Gradient */
+    .text-gold-gradient {
+      background: var(--g-shimmer);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% auto;
+      animation: goldShimmer 5s linear infinite;
+    }
+
+    /* Protect Great Vibes calligraphic swashes from background-clip: text cutoff */
+    .font-script.text-gold-gradient {
+      display: inline-block;
+      padding: 0.14em 0.42em 0.18em 0.38em;
+      line-height: 1.32;
+    }
+
+    .script-hero {
+      padding: 0.18em 0.48em 0.22em 0.44em !important;
+      margin: -0.14em -0.22em;
+      line-height: 1.35 !important;
+    }
+
+    .script-monogram {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      padding: 0.22em 0.52em 0.24em 0.46em !important;
+      line-height: 1.25 !important;
+      transform: translateX(-0.04em);
+    }
+
+    @keyframes goldShimmer {
+      to { background-position: 200% center; }
+    }
+
+    /* Gold Metallic Border & Glow */
+    .gold-border {
+      border: 1px solid rgb(var(--c-gold) / 0.55);
+      box-shadow: 0 0 15px rgb(var(--c-gold) / 0.12), inset 0 0 15px rgb(var(--c-gold) / 0.08);
+    }
+
+    .gold-border-strong {
+      border: 2px solid rgb(var(--c-gold));
+      box-shadow: 0 8px 32px var(--shadow-card), 0 0 20px rgb(var(--c-gold) / 0.25);
+    }
+
+    /* Jharokha Arch Shape */
+    .jharokha-arch {
+      border-radius: 9999px 9999px 1.25rem 1.25rem;
+      position: relative;
+    }
+
+    .jharokha-arch-inner {
+      border-radius: 9999px 9999px 1rem 1rem;
+    }
+
+    /* Subtle Mandala Background Pattern */
+    .bg-heritage-pattern {
+      background-image: radial-gradient(rgb(var(--c-gold) / 0.11) 1px, transparent 1px),
+                        radial-gradient(rgb(var(--c-gold) / 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+    }
+
+    /* Spinning Mandala Animation */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spinSlow 60s linear infinite;
+    }
+    .animate-spin-reverse {
+      animation: spinSlow 80s linear infinite reverse;
+    }
+
+    /* Entrance Curtain Doors */
+    .curtain-door {
+      transition: transform 1.4s cubic-bezier(0.77, 0, 0.175, 1), opacity 1.4s ease;
+    }
+    .curtain-open .curtain-left {
+      transform: translateX(-100%);
+    }
+    .curtain-open .curtain-right {
+      transform: translateX(100%);
+    }
+    .curtain-open .curtain-center-content {
+      opacity: 0;
+      transform: scale(0.85);
+      pointer-events: none;
+    }
+    .curtain-center-content {
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Shimmering Button Effect */
+    .btn-royal {
+      position: relative;
+      overflow: hidden;
+      background: var(--g-btn);
+      color: rgb(var(--c-btn-text));
+      transition: all 0.35s ease;
+    }
+    .btn-royal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgb(var(--c-gold) / 0.45);
+    }
+    .btn-royal::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: rgba(255, 255, 255, 0.45);
+      transform: rotate(25deg);
+      transition: all 0.6s ease;
+    }
+    .btn-royal:hover::after {
+      left: 130%;
+    }
+
+    /* Floating Petals & Entrance Curtain Fireworks Canvases */
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    #fireworks-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgb(var(--c-dark));
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgb(var(--c-darkgold));
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgb(var(--c-gold));
+    }
+
+    /* Card Hover Lift */
+    .royal-card {
+      transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+    .royal-card:hover {
+      transform: translateY(-6px);
+      border-color: rgb(var(--c-lightgold) / 0.85);
+      box-shadow: 0 16px 36px var(--shadow-card), 0 0 24px rgb(var(--c-gold) / 0.25);
+    }
+
+    /* Animated Traditional Diya (Oil Lamp) */
+    .diya-flame-outer {
+      transform-origin: 60px 66px;
+      animation: diyaFlicker 2.4s ease-in-out infinite;
+      animation-delay: var(--diya-delay, 0s);
+    }
+    .diya-flame-inner {
+      transform-origin: 60px 65px;
+      animation: diyaInnerFlicker 1.75s ease-in-out infinite;
+      animation-delay: var(--diya-delay, 0s);
+    }
+    .diya-glow {
+      transform-origin: 60px 48px;
+      animation: diyaGlow 2.8s ease-in-out infinite;
+      animation-delay: var(--diya-delay, 0s);
+    }
+    .diya-spark-1 {
+      animation: diyaSpark 3.1s ease-out infinite;
+      animation-delay: var(--diya-delay, 0s);
+    }
+    .diya-spark-2 {
+      animation: diyaSpark 3.7s ease-out infinite;
+      animation-delay: calc(var(--diya-delay, 0s) - 1.5s);
+    }
+
+    @keyframes diyaFlicker {
+      0%, 100% { transform: scale(1, 1) rotate(0deg); opacity: 0.96; }
+      22%      { transform: scale(0.96, 1.07) rotate(-2.2deg); opacity: 1; }
+      48%      { transform: scale(1.04, 0.95) rotate(1.8deg); opacity: 0.92; }
+      74%      { transform: scale(0.97, 1.05) rotate(-1.4deg); opacity: 0.99; }
+    }
+
+    @keyframes diyaInnerFlicker {
+      0%, 100% { transform: scale(1, 1) rotate(0deg); opacity: 0.95; }
+      30%      { transform: scale(1.06, 1.08) rotate(2deg); opacity: 1; }
+      65%      { transform: scale(0.94, 0.93) rotate(-2deg); opacity: 0.88; }
+    }
+
+    @keyframes diyaGlow {
+      0%, 100% { transform: scale(0.95); opacity: 0.62; }
+      35%      { transform: scale(1.09); opacity: 0.92; }
+      70%      { transform: scale(0.98); opacity: 0.72; }
+    }
+
+    @keyframes diyaSpark {
+      0%   { transform: translate(0, 0) scale(0.8); opacity: 0; }
+      20%  { opacity: 0.9; }
+      100% { transform: translate(4px, -18px) scale(0.2); opacity: 0; }
+    }
+
+    /* Sacred Ganesh Ji Soft Aura */
+    .ganesh-aura {
+      transform-origin: 60px 56px;
+      animation: ganeshAura 4.2s ease-in-out infinite;
+    }
+
+    @keyframes ganeshAura {
+      0%, 100% { transform: scale(0.95); opacity: 0.55; }
+      50%      { transform: scale(1.06); opacity: 0.9; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .diya-flame-outer,
+      .diya-flame-inner,
+      .diya-glow,
+      .diya-spark-1,
+      .diya-spark-2,
+      .ganesh-aura {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-royal-burgundy bg-heritage-pattern text-royal-ivory antialiased selection:bg-royal-gold selection:text-royal-dark">
+
+  <!-- ==================== 404 NOT FOUND VIEW ==================== -->
+  <main id="not-found-view" class="hidden min-h-screen flex items-center justify-center px-4 py-12 relative overflow-hidden">
+    <div class="absolute -top-28 -left-28 w-80 h-80 sm:w-[28rem] sm:h-[28rem] opacity-[0.08] animate-spin-slow pointer-events-none text-royal-gold">
+      <svg viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="1.2">
+        <circle cx="200" cy="200" r="190"/>
+        <circle cx="200" cy="200" r="150" stroke-dasharray="6 6"/>
+        <circle cx="200" cy="200" r="105"/>
+      </svg>
+    </div>
+    <div class="absolute -bottom-28 -right-28 w-80 h-80 sm:w-[28rem] sm:h-[28rem] opacity-[0.08] animate-spin-reverse pointer-events-none text-royal-lightgold">
+      <svg viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="1.2">
+        <circle cx="200" cy="200" r="190" stroke-dasharray="8 6"/>
+        <circle cx="200" cy="200" r="145"/>
+        <circle cx="200" cy="200" r="100" stroke-dasharray="3 5"/>
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-lg w-full jharokha-arch p-2 bg-gradient-to-b from-royal-gold/60 via-royal-gold/25 to-royal-gold/50 shadow-2xl">
+      <div class="jharokha-arch-inner bg-royal-card/95 px-8 py-14 sm:px-12 sm:py-16 text-center backdrop-blur-sm">
+        <p class="font-heading text-xs uppercase tracking-[0.35em] text-royal-gold/90 mb-3">Error</p>
+        <h1 class="font-display text-7xl sm:text-8xl font-bold text-gold-gradient leading-none mb-4">404</h1>
+        <div class="flex items-center justify-center gap-3 my-5">
+          <span class="h-[1px] w-14 bg-gradient-to-r from-transparent to-royal-gold"></span>
+          <span class="text-royal-gold text-sm">❖</span>
+          <span class="h-[1px] w-14 bg-gradient-to-l from-transparent to-royal-gold"></span>
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl text-royal-lightgold mb-4">Invitation Not Found</h2>
+        <p class="font-body italic text-base sm:text-lg text-royal-cream/85 leading-relaxed mb-6">
+          This wedding invitation link is incomplete or invalid. Please check the URL shared by the host and try again.
+        </p>
+        <div id="missing-params-box" class="hidden text-left rounded-xl bg-royal-dark/70 border border-royal-gold/30 p-4 mt-4">
+          <p class="font-heading text-[10px] uppercase tracking-[0.2em] text-royal-gold mb-2">Missing / Invalid URL Parameters</p>
+          <ul id="missing-params-list" class="font-body text-sm text-royal-cream/80 list-disc list-inside space-y-1"></ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== INVITATION APP WRAPPER ==================== -->
+  <div id="invitation-app" class="hidden">
+
+  <!-- Shared SVG Gradients for Animated Diyas -->
+  <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;">
+    <defs>
+      <radialGradient id="diya-glow-grad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFD166" stop-opacity="0.78" />
+        <stop offset="45%" stop-color="#FF8C00" stop-opacity="0.32" />
+        <stop offset="100%" stop-color="#FF8C00" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="diya-flame-outer-grad" x1="50%" y1="100%" x2="50%" y2="0%">
+        <stop offset="0%" stop-color="#E85D04" />
+        <stop offset="45%" stop-color="#F48C06" />
+        <stop offset="85%" stop-color="#FFBA08" />
+        <stop offset="100%" stop-color="#FFF3B0" />
+      </linearGradient>
+      <linearGradient id="diya-flame-inner-grad" x1="50%" y1="100%" x2="50%" y2="0%">
+        <stop offset="0%" stop-color="#FFBA08" />
+        <stop offset="55%" stop-color="#FFF3B0" />
+        <stop offset="100%" stop-color="#FFFFFF" />
+      </linearGradient>
+      <linearGradient id="diya-bowl-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#D98A3C" />
+        <stop offset="45%" stop-color="#A84A16" />
+        <stop offset="100%" stop-color="#6B2508" />
+      </linearGradient>
+      <linearGradient id="diya-rim-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#B8860B" />
+        <stop offset="50%" stop-color="#FCE694" />
+        <stop offset="100%" stop-color="#B8860B" />
+      </linearGradient>
+      <linearGradient id="ganesh-gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color: rgb(var(--c-lightgold));" />
+        <stop offset="50%" style="stop-color: rgb(var(--c-gold));" />
+        <stop offset="100%" style="stop-color: rgb(var(--c-darkgold));" />
+      </linearGradient>
+      <radialGradient id="ganesh-aura-grad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" style="stop-color: rgb(var(--c-gold)); stop-opacity: 0.32;" />
+        <stop offset="55%" style="stop-color: rgb(var(--c-gold)); stop-opacity: 0.12;" />
+        <stop offset="100%" style="stop-color: rgb(var(--c-gold)); stop-opacity: 0;" />
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <!-- ==================== FLOATING PETALS CANVAS ==================== -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- ==================== ENTRANCE CURTAIN OVERLAY ==================== -->
+  <div id="entrance-curtain" class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden">
+    <!-- Left Royal Door -->
+    <div class="curtain-door curtain-left absolute top-0 left-0 w-1/2 h-full bg-gradient-to-r from-royal-footer via-royal-burgundy to-royal-card border-r-2 border-royal-gold/70 shadow-2xl flex items-center justify-end pr-4 sm:pr-8">
+      <div class="w-40 h-40 sm:w-72 sm:h-72 opacity-15 pointer-events-none text-royal-gold">
+        <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1">
+          <circle cx="100" cy="100" r="90" stroke-dasharray="4 4"/>
+          <circle cx="100" cy="100" r="70"/>
+          <circle cx="100" cy="100" r="50" stroke-dasharray="2 3"/>
+        </svg>
+      </div>
+    </div>
+    <!-- Right Royal Door -->
+    <div class="curtain-door curtain-right absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-royal-footer via-royal-burgundy to-royal-card border-l-2 border-royal-gold/70 shadow-2xl flex items-center justify-start pl-4 sm:pl-8">
+      <div class="w-40 h-40 sm:w-72 sm:h-72 opacity-15 pointer-events-none text-royal-gold">
+        <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1">
+          <circle cx="100" cy="100" r="90" stroke-dasharray="4 4"/>
+          <circle cx="100" cy="100" r="70"/>
+          <circle cx="100" cy="100" r="50" stroke-dasharray="2 3"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Lightweight Curtain Fireworks Canvas (stops completely once opened) -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Center Emblem & Open Button -->
+    <div class="curtain-center-content relative z-10 text-center px-6 py-10 sm:px-12 sm:py-14 max-w-md w-[90%] rounded-2xl bg-royal-card/95 gold-border-strong backdrop-blur-sm">
+      <!-- Sacred Shree Ganesh Ji Medallion -->
+      <div id="curtain-ganesh" class="mx-auto w-20 h-20 sm:w-24 sm:h-24 rounded-full border border-royal-gold/75 flex items-center justify-center mb-4 bg-royal-dark/65 shadow-inner p-1.5">
+        <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible" role="img" aria-label="Shree Ganesh Ji">
+          <circle class="ganesh-aura" cx="60" cy="56" r="46" fill="url(#ganesh-aura-grad)" />
+          <circle cx="60" cy="56" r="42" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="0.9" stroke-dasharray="2.5 3.5" opacity="0.45" />
+          <!-- Crown (Mukut) -->
+          <path d="M60 11 C62.5 16 64 19 60 22 C56 19 57.5 16 60 11 Z" fill="url(#ganesh-gold-grad)" />
+          <path d="M49 28 C52 21.5 68 21.5 71 28" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M45 34 C51 27 69 27 75 34" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M42 39.5 Q60 34.5 78 39.5" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="2.8" stroke-linecap="round" />
+          <circle cx="60" cy="26.5" r="1.9" fill="url(#ganesh-gold-grad)" />
+          <!-- Ears -->
+          <path d="M43 43 C27 39 16 50 20 63 C23 72 34 74 42 66" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M39 49 C30 48 25 55 27 62" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="1.5" stroke-linecap="round" opacity="0.75" />
+          <path d="M77 43 C93 39 104 50 100 63 C97 72 86 74 78 66" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M81 49 C90 48 95 55 93 62" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="1.5" stroke-linecap="round" opacity="0.75" />
+          <!-- Tilak & Brows -->
+          <path d="M56.5 43.5 Q60 47.5 63.5 43.5" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="1.7" stroke-linecap="round" />
+          <circle cx="60" cy="48.5" r="1.6" fill="url(#ganesh-gold-grad)" />
+          <path d="M46 53 Q50.5 49.5 55 53" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="2.1" stroke-linecap="round" />
+          <path d="M65 53 Q69.5 49.5 74 53" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="2.1" stroke-linecap="round" />
+          <!-- Face & Vamavarti Curved Trunk -->
+          <path d="M75 43 C80 53 77 63 69 68 C64 71.5 62 77 59 83.5 C56.5 89.5 50 93.5 44 91.5 C38 89.5 36.5 83.5 39.5 79.5 C42 76.2 46.8 76.5 48.5 79.8 C49.5 82 48 84.5 45.5 84.5" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M45 43 C40 52.5 43 62 51 66 C54 68 55 72.5 52.5 77" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Tusks -->
+          <path d="M68 65.5 Q74.5 68.5 72.5 74" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="2.1" stroke-linecap="round" />
+          <path d="M51 65.5 Q46.5 68 47.5 71" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="2.1" stroke-linecap="round" />
+          <!-- Lotus Pedestal -->
+          <path d="M51 101 Q60 94 69 101 Q60 109 51 101 Z" fill="url(#ganesh-gold-grad)" opacity="0.88" />
+          <path d="M49 101 Q38 96 31 103 Q41 108 49 101 Z" fill="url(#ganesh-gold-grad)" opacity="0.65" />
+          <path d="M71 101 Q82 96 89 103 Q79 108 71 101 Z" fill="url(#ganesh-gold-grad)" opacity="0.65" />
+        </svg>
+      </div>
+      <p id="curtain-invocation" class="font-devanagari text-royal-lightgold text-sm sm:text-base tracking-wide mb-2">॥ श्री गणेशाय नमः ॥</p>
+      <p id="curtain-subtitle" class="font-heading text-xs sm:text-sm uppercase tracking-[0.3em] text-royal-gold/90 mb-3">Royal Wedding Invitation</p>
+      <h2 id="curtain-names" class="font-script text-4xl sm:text-6xl text-gold-gradient mb-3"></h2>
+      <p id="curtain-date" class="font-body italic text-royal-cream/90 text-base sm:text-lg mb-8"></p>
+
+      <button id="open-invitation-btn" class="btn-royal font-heading text-xs sm:text-sm font-bold uppercase tracking-[0.2em] px-8 py-3.5 rounded-full shadow-xl cursor-pointer">
+        Open Invitation
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING AUDIO TOGGLE BUTTON ==================== -->
+  <button id="audio-toggle-btn" title="Toggle Ambient Music" class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-royal-dark/90 border border-royal-gold/80 text-royal-lightgold shadow-xl flex items-center justify-center hover:scale-110 transition-transform duration-300 backdrop-blur-md">
+    <svg id="icon-sound-on" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"></path>
+    </svg>
+    <svg id="icon-sound-off" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+  </button>
+
+  <!-- ==================== TOP ROYAL NAVBAR ==================== -->
+  <nav id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-500 py-3 sm:py-4">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+      <a href="#hero" id="nav-brand" class="font-script text-2xl sm:text-3xl text-gold-gradient"></a>
+      <div class="hidden md:flex items-center space-x-7 font-heading text-xs uppercase tracking-[0.2em] text-royal-lightgold/90">
+        <a href="#mantras" id="nav-mantras-desktop" class="hover:text-royal-gold transition-colors">Blessings</a>
+        <a href="#couple" id="nav-couple-desktop" class="hover:text-royal-gold transition-colors">The Couple</a>
+        <a href="#events" id="nav-events-desktop" class="hover:text-royal-gold transition-colors">Events</a>
+        <a href="#family" id="nav-family-desktop" class="hover:text-royal-gold transition-colors">Family</a>
+        <a href="#rsvp" id="nav-rsvp-desktop" class="px-4 py-1.5 rounded-full border border-royal-gold/70 hover:bg-royal-gold hover:text-royal-dark transition-all">RSVP</a>
+      </div>
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden text-royal-lightgold p-2 focus:outline-none" aria-label="Toggle Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-royal-dark/95 border-b border-royal-gold/40 backdrop-blur-md px-6 py-4 space-y-3 text-center font-heading text-xs uppercase tracking-[0.2em]">
+      <a href="#mantras" id="nav-mantras-mobile" class="block py-1.5 text-royal-lightgold hover:text-royal-gold">Blessings</a>
+      <a href="#couple" id="nav-couple-mobile" class="block py-1.5 text-royal-lightgold hover:text-royal-gold">The Couple</a>
+      <a href="#events" id="nav-events-mobile" class="block py-1.5 text-royal-lightgold hover:text-royal-gold">Events</a>
+      <a href="#family" id="nav-family-mobile" class="block py-1.5 text-royal-lightgold hover:text-royal-gold">Family</a>
+      <a href="#rsvp" id="nav-rsvp-mobile" class="block py-2 rounded-full border border-royal-gold text-royal-lightgold hover:bg-royal-gold hover:text-royal-dark">RSVP &amp; Wishes</a>
+    </div>
+  </nav>
+
+  <!-- ==================== 1. HERO SECTION ==================== -->
+  <section id="hero" class="relative min-h-screen flex flex-col items-center justify-center pt-24 pb-16 px-4 overflow-hidden">
+    <!-- Spinning Royal Mandala Background SVGs -->
+    <div id="hero-mandala-1" class="absolute -top-28 -left-28 w-80 h-80 sm:w-[32rem] sm:h-[32rem] opacity-[0.09] animate-spin-slow pointer-events-none text-royal-gold">
+      <svg viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="1.2">
+        <circle cx="200" cy="200" r="190"/>
+        <circle cx="200" cy="200" r="160" stroke-dasharray="6 6"/>
+        <circle cx="200" cy="200" r="120"/>
+        <circle cx="200" cy="200" r="80" stroke-dasharray="4 4"/>
+        <g id="mandala-petals-1"></g>
+      </svg>
+    </div>
+    <div id="hero-mandala-2" class="absolute -bottom-32 -right-32 w-80 h-80 sm:w-[34rem] sm:h-[34rem] opacity-[0.09] animate-spin-reverse pointer-events-none text-royal-lightgold">
+      <svg viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="1.2">
+        <circle cx="200" cy="200" r="190" stroke-dasharray="8 6"/>
+        <circle cx="200" cy="200" r="145"/>
+        <circle cx="200" cy="200" r="100" stroke-dasharray="3 5"/>
+      </svg>
+    </div>
+
+    <!-- Hero Content Container -->
+    <div class="relative z-10 max-w-4xl mx-auto text-center">
+      <!-- Sacred Sanskrit Invocation & Shree Ganesh Ji Crest -->
+      <div id="hero-invocation-block" class="mb-5 sm:mb-7">
+        <div id="hero-ganesh" class="mx-auto w-20 h-20 sm:w-24 sm:h-24 mb-2 flex items-center justify-center">
+          <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible" role="img" aria-label="Shree Ganesh Ji">
+            <circle class="ganesh-aura" cx="60" cy="56" r="48" fill="url(#ganesh-aura-grad)" />
+            <circle cx="60" cy="56" r="43" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="0.9" stroke-dasharray="2.5 3.5" opacity="0.45" />
+            <!-- Crown (Mukut) -->
+            <path d="M60 11 C62.5 16 64 19 60 22 C56 19 57.5 16 60 11 Z" fill="url(#ganesh-gold-grad)" />
+            <path d="M49 28 C52 21.5 68 21.5 71 28" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M45 34 C51 27 69 27 75 34" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M42 39.5 Q60 34.5 78 39.5" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="2.8" stroke-linecap="round" />
+            <circle cx="60" cy="26.5" r="1.9" fill="url(#ganesh-gold-grad)" />
+            <!-- Ears -->
+            <path d="M43 43 C27 39 16 50 20 63 C23 72 34 74 42 66" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M39 49 C30 48 25 55 27 62" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="1.5" stroke-linecap="round" opacity="0.75" />
+            <path d="M77 43 C93 39 104 50 100 63 C97 72 86 74 78 66" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M81 49 C90 48 95 55 93 62" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="1.5" stroke-linecap="round" opacity="0.75" />
+            <!-- Tilak & Brows -->
+            <path d="M56.5 43.5 Q60 47.5 63.5 43.5" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="1.7" stroke-linecap="round" />
+            <circle cx="60" cy="48.5" r="1.6" fill="url(#ganesh-gold-grad)" />
+            <path d="M46 53 Q50.5 49.5 55 53" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="2.1" stroke-linecap="round" />
+            <path d="M65 53 Q69.5 49.5 74 53" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="2.1" stroke-linecap="round" />
+            <!-- Face & Vamavarti Curved Trunk -->
+            <path d="M75 43 C80 53 77 63 69 68 C64 71.5 62 77 59 83.5 C56.5 89.5 50 93.5 44 91.5 C38 89.5 36.5 83.5 39.5 79.5 C42 76.2 46.8 76.5 48.5 79.8 C49.5 82 48 84.5 45.5 84.5" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M45 43 C40 52.5 43 62 51 66 C54 68 55 72.5 52.5 77" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Tusks -->
+            <path d="M68 65.5 Q74.5 68.5 72.5 74" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="2.1" stroke-linecap="round" />
+            <path d="M51 65.5 Q46.5 68 47.5 71" fill="none" stroke="url(#ganesh-gold-grad)" stroke-width="2.1" stroke-linecap="round" />
+            <!-- Lotus Pedestal -->
+            <path d="M51 101 Q60 94 69 101 Q60 109 51 101 Z" fill="url(#ganesh-gold-grad)" opacity="0.88" />
+            <path d="M49 101 Q38 96 31 103 Q41 108 49 101 Z" fill="url(#ganesh-gold-grad)" opacity="0.65" />
+            <path d="M71 101 Q82 96 89 103 Q79 108 71 101 Z" fill="url(#ganesh-gold-grad)" opacity="0.65" />
+          </svg>
+        </div>
+        <p id="hero-invocation" class="font-devanagari text-royal-lightgold text-lg sm:text-xl font-medium tracking-wide mb-2">॥ ॐ श्री गणेशाय नमः ॥</p>
+        <p id="hero-mantra" class="font-devanagari text-xs sm:text-sm md:text-base text-royal-cream/85 max-w-2xl mx-auto leading-relaxed">
+          वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ। निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥
+        </p>
+        <p id="hero-mantra-meaning" class="font-body italic text-xs sm:text-sm text-royal-gold/85 mt-1.5">
+          "O Lord Ganesha of curved trunk and mighty form, with the brilliance of a million suns, please remove all obstacles from our path forever."
+        </p>
+      </div>
+
+      <!-- Golden Divider with Animated Sacred Diya -->
+      <div id="hero-divider" class="flex items-center justify-center gap-3 sm:gap-5 my-3 sm:my-5">
+        <span class="h-[1px] w-16 sm:w-28 bg-gradient-to-r from-transparent to-royal-gold"></span>
+        <span id="hero-divider-star" class="hidden text-royal-gold text-base">❖</span>
+        <div id="hero-diya" class="relative w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible">
+            <!-- Warm Flickering Halo -->
+            <circle class="diya-glow" cx="60" cy="48" r="46" fill="url(#diya-glow-grad)" />
+            <!-- Subtle Rising Sparks -->
+            <circle class="diya-spark-1" cx="57" cy="28" r="1.6" fill="#FFE699" />
+            <circle class="diya-spark-2" cx="64" cy="31" r="1.2" fill="#FFB703" />
+            <!-- Outer & Inner Flame -->
+            <path class="diya-flame-outer" d="M60 66 C47 57 46 42 60 18 C74 42 73 57 60 66 Z" fill="url(#diya-flame-outer-grad)" />
+            <path class="diya-flame-inner" d="M60 65 C53 58 53 47 60 33 C67 47 67 58 60 65 Z" fill="url(#diya-flame-inner-grad)" />
+            <!-- Wick -->
+            <path d="M60 63 L60 70" stroke="#4A1D06" stroke-width="2.2" stroke-linecap="round" />
+            <!-- Diya Bowl Top Oil Pool -->
+            <ellipse cx="60" cy="70" rx="34" ry="7" fill="#5A1E06" stroke="url(#diya-rim-grad)" stroke-width="1.6" />
+            <ellipse cx="60" cy="70.5" rx="26" ry="4" fill="#F4A236" opacity="0.55" />
+            <!-- Sculpted Clay & Gold Bowl -->
+            <path d="M22 69 C26 88 42 96 60 96 C78 96 94 88 98 69 C87 76 74 78 60 78 C46 78 33 76 22 69 Z" fill="url(#diya-bowl-grad)" stroke="url(#diya-rim-grad)" stroke-width="1.4" />
+            <!-- Decorative Scallop Dots -->
+            <g fill="#F6DC8C" opacity="0.9">
+              <circle cx="36" cy="81" r="1.8" />
+              <circle cx="44" cy="84.5" r="2" />
+              <circle cx="52" cy="86.5" r="2.1" />
+              <circle cx="60" cy="87.2" r="2.3" />
+              <circle cx="68" cy="86.5" r="2.1" />
+              <circle cx="76" cy="84.5" r="2" />
+              <circle cx="84" cy="81" r="1.8" />
+            </g>
+            <!-- Pedestal Base -->
+            <path d="M46 95 L74 95 L78 100 L42 100 Z" fill="url(#diya-rim-grad)" />
+          </svg>
+        </div>
+        <span class="h-[1px] w-16 sm:w-28 bg-gradient-to-l from-transparent to-royal-gold"></span>
+      </div>
+
+      <p id="hero-eyebrow" class="font-heading text-xs sm:text-sm uppercase tracking-[0.35em] text-royal-lightgold/90 mb-4">Together with their families</p>
+
+      <!-- Couple Grand Names -->
+      <h1 class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-5 my-4">
+        <span id="hero-groom" class="script-hero font-script text-6xl sm:text-7xl md:text-8xl text-gold-gradient"></span>
+        <span class="font-display text-3xl sm:text-5xl text-royal-gold/90">&amp;</span>
+        <span id="hero-bride" class="script-hero font-script text-6xl sm:text-7xl md:text-8xl text-gold-gradient"></span>
+      </h1>
+
+      <p id="hero-hashtag" class="font-heading text-xs sm:text-sm tracking-[0.25em] text-royal-gold uppercase mt-2 mb-6"></p>
+
+      <!-- Date & City -->
+      <div id="hero-date-city-pill" class="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-5 px-6 py-2.5 rounded-full bg-royal-dark/60 border border-royal-gold/40 text-royal-cream text-sm sm:text-lg font-body tracking-wide mb-10 sm:mb-12">
+        <span id="hero-date" class="font-semibold text-royal-lightgold"></span>
+        <span id="hero-date-city-sep" class="text-royal-gold">•</span>
+        <span id="hero-city"></span>
+      </div>
+
+      <!-- Live Countdown Timer in Arched Boxes -->
+      <div id="hero-countdown" class="grid grid-cols-4 gap-2 sm:gap-5 max-w-2xl mx-auto">
+        <div class="jharokha-arch bg-royal-dark/70 gold-border py-4 sm:py-6 px-2 backdrop-blur-sm">
+          <div id="cd-days" class="font-display text-2xl sm:text-4xl md:text-5xl text-gold-gradient font-bold">00</div>
+          <div id="cd-days-label" class="font-heading text-[10px] sm:text-xs uppercase tracking-[0.2em] text-royal-lightgold/80 mt-1">Days</div>
+        </div>
+        <div class="jharokha-arch bg-royal-dark/70 gold-border py-4 sm:py-6 px-2 backdrop-blur-sm">
+          <div id="cd-hours" class="font-display text-2xl sm:text-4xl md:text-5xl text-gold-gradient font-bold">00</div>
+          <div id="cd-hours-label" class="font-heading text-[10px] sm:text-xs uppercase tracking-[0.2em] text-royal-lightgold/80 mt-1">Hours</div>
+        </div>
+        <div class="jharokha-arch bg-royal-dark/70 gold-border py-4 sm:py-6 px-2 backdrop-blur-sm">
+          <div id="cd-minutes" class="font-display text-2xl sm:text-4xl md:text-5xl text-gold-gradient font-bold">00</div>
+          <div id="cd-minutes-label" class="font-heading text-[10px] sm:text-xs uppercase tracking-[0.2em] text-royal-lightgold/80 mt-1">Mins</div>
+        </div>
+        <div class="jharokha-arch bg-royal-dark/70 gold-border py-4 sm:py-6 px-2 backdrop-blur-sm">
+          <div id="cd-seconds" class="font-display text-2xl sm:text-4xl md:text-5xl text-gold-gradient font-bold">00</div>
+          <div id="cd-seconds-label" class="font-heading text-[10px] sm:text-xs uppercase tracking-[0.2em] text-royal-lightgold/80 mt-1">Secs</div>
+        </div>
+      </div>
+
+      <!-- Scroll Down Cue -->
+      <div id="hero-scroll-cue" class="mt-12 animate-bounce">
+        <a id="hero-scroll-link" href="#mantras" class="inline-flex flex-col items-center text-royal-gold/80 hover:text-royal-lightgold transition-colors">
+          <span id="hero-scroll-label" class="font-heading text-[10px] uppercase tracking-[0.25em] mb-1">Scroll</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. SACRED MANTRAS SECTION ==================== -->
+  <section id="mantras" class="relative py-20 sm:py-24 px-4 bg-gradient-to-b from-royal-card via-royal-maroon to-royal-card border-y border-royal-gold/30">
+    <div class="max-w-5xl mx-auto reveal text-center">
+      <p id="mantras-eyebrow" class="font-heading text-xs uppercase tracking-[0.3em] text-royal-gold mb-2">Vedic Blessings</p>
+      <h2 id="mantras-title" class="font-display text-2xl sm:text-4xl text-gold-gradient mb-10">Sacred Mantras</h2>
+
+      <div id="mantras-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Populated dynamically via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. THE ROYAL COUPLE SECTION ==================== -->
+  <section id="couple" class="relative py-20 sm:py-28 px-4">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <p id="couple-eyebrow" class="font-heading text-xs uppercase tracking-[0.3em] text-royal-gold mb-2">Two Souls, One Destiny</p>
+        <h2 id="couple-title" class="font-display text-3xl sm:text-5xl text-gold-gradient">The Royal Couple</h2>
+        <div class="flex items-center justify-center gap-3 mt-4">
+          <span class="h-[1px] w-16 bg-gradient-to-r from-transparent to-royal-gold"></span>
+          <span class="text-royal-gold text-sm">❖</span>
+          <span class="h-[1px] w-16 bg-gradient-to-l from-transparent to-royal-gold"></span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 items-stretch">
+        <!-- Groom Jharokha Card -->
+        <div class="reveal royal-card jharokha-arch p-2 bg-gradient-to-b from-royal-gold/60 via-royal-gold/20 to-royal-gold/50">
+          <div class="jharokha-arch-inner h-full bg-royal-card px-6 py-12 sm:px-10 sm:py-14 text-center flex flex-col items-center justify-center">
+            <!-- Monogram / Photo Frame -->
+            <div id="groom-avatar-frame" class="w-32 h-32 sm:w-40 sm:h-40 rounded-full border-2 border-royal-gold p-1.5 mb-6 shadow-lg bg-royal-dark">
+              <div id="groom-avatar" class="w-full h-full rounded-full flex items-center justify-center bg-gradient-to-br from-royal-maroon to-royal-dark"></div>
+            </div>
+            <p id="groom-label" class="font-heading text-xs uppercase tracking-[0.3em] text-royal-gold mb-2">The Groom</p>
+            <h3 id="groom-fullname" class="font-display text-2xl sm:text-3xl text-royal-lightgold mb-3"></h3>
+            <p id="groom-parents" class="font-body text-base sm:text-lg text-royal-cream/90 leading-relaxed mb-4"></p>
+            <p id="groom-bio" class="font-body italic text-sm sm:text-base text-royal-lightgold/80 max-w-xs"></p>
+          </div>
+        </div>
+
+        <!-- Bride Jharokha Card -->
+        <div class="reveal royal-card jharokha-arch p-2 bg-gradient-to-b from-royal-gold/60 via-royal-gold/20 to-royal-gold/50">
+          <div class="jharokha-arch-inner h-full bg-royal-card px-6 py-12 sm:px-10 sm:py-14 text-center flex flex-col items-center justify-center">
+            <!-- Monogram / Photo Frame -->
+            <div id="bride-avatar-frame" class="w-32 h-32 sm:w-40 sm:h-40 rounded-full border-2 border-royal-gold p-1.5 mb-6 shadow-lg bg-royal-dark">
+              <div id="bride-avatar" class="w-full h-full rounded-full flex items-center justify-center bg-gradient-to-br from-royal-maroon to-royal-dark"></div>
+            </div>
+            <p id="bride-label" class="font-heading text-xs uppercase tracking-[0.3em] text-royal-gold mb-2">The Bride</p>
+            <h3 id="bride-fullname" class="font-display text-2xl sm:text-3xl text-royal-lightgold mb-3"></h3>
+            <p id="bride-parents" class="font-body text-base sm:text-lg text-royal-cream/90 leading-relaxed mb-4"></p>
+            <p id="bride-bio" class="font-body italic text-sm sm:text-base text-royal-lightgold/80 max-w-xs"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. WEDDING EVENTS & ITINERARY ==================== -->
+  <section id="events" class="relative py-20 sm:py-28 px-4 bg-gradient-to-b from-royal-card via-royal-maroon to-royal-card border-y border-royal-gold/30">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <p id="events-eyebrow" class="font-heading text-xs uppercase tracking-[0.3em] text-royal-gold mb-2">Celebrate With Us</p>
+        <h2 id="events-title" class="font-display text-3xl sm:text-5xl text-gold-gradient">Wedding Itinerary</h2>
+        <div class="flex items-center justify-center gap-3 mt-4">
+          <span class="h-[1px] w-16 bg-gradient-to-r from-transparent to-royal-gold"></span>
+          <span class="text-royal-gold text-sm">❖</span>
+          <span class="h-[1px] w-16 bg-gradient-to-l from-transparent to-royal-gold"></span>
+        </div>
+      </div>
+
+      <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Populated dynamically via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. FAMILY MEMBERS SECTION ==================== -->
+  <section id="family" class="relative py-20 sm:py-28 px-4">
+    <div class="max-w-5xl mx-auto text-center">
+      <div class="mb-14 reveal">
+        <p id="family-eyebrow" class="font-devanagari text-royal-gold text-base sm:text-lg mb-1">दर्शनाभिलाषी एवं विनीत</p>
+        <h2 id="family-title" class="font-display text-3xl sm:text-5xl text-gold-gradient">With Best Compliments From</h2>
+        <div class="flex items-center justify-center gap-3 mt-4">
+          <span class="h-[1px] w-16 bg-gradient-to-r from-transparent to-royal-gold"></span>
+          <span class="text-royal-gold text-sm">❖</span>
+          <span class="h-[1px] w-16 bg-gradient-to-l from-transparent to-royal-gold"></span>
+        </div>
+      </div>
+
+      <div id="family-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. RSVP & BLESSINGS WALL ==================== -->
+  <section id="rsvp" class="relative py-20 sm:py-28 px-4 bg-gradient-to-b from-royal-card via-royal-maroon to-royal-dark border-t border-royal-gold/30">
+    <div id="rsvp-grid" class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+      <!-- RSVP Form -->
+      <div id="rsvp-form-card" class="reveal rounded-2xl bg-royal-card/90 gold-border p-6 sm:p-10 shadow-2xl">
+        <div class="text-center mb-8">
+          <p id="rsvp-eyebrow" class="font-heading text-xs uppercase tracking-[0.3em] text-royal-gold mb-2">Kindly Respond</p>
+          <h2 id="rsvp-title" class="font-display text-2xl sm:text-3xl text-gold-gradient">RSVP &amp; Blessings</h2>
+          <p id="rsvp-subtitle" class="font-body italic text-royal-cream/80 mt-2">Your presence and blessings mean the world to us.</p>
+        </div>
+
+        <form id="rsvp-form" class="space-y-5">
+          <div>
+            <label id="rsvp-name-label" class="block font-heading text-xs uppercase tracking-[0.15em] text-royal-lightgold mb-1.5">Your Full Name *</label>
+            <input type="text" id="rsvp-name" required placeholder="e.g., Your Name &amp; Family"
+              class="w-full px-4 py-3 rounded-lg bg-royal-dark/70 border border-royal-gold/40 text-royal-ivory placeholder-royal-cream/40 focus:outline-none focus:border-royal-gold transition-colors font-body text-base" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label id="rsvp-status-label" class="block font-heading text-xs uppercase tracking-[0.15em] text-royal-lightgold mb-1.5">Attendance</label>
+              <select id="rsvp-status" class="w-full px-4 py-3 rounded-lg bg-royal-dark/70 border border-royal-gold/40 text-royal-ivory focus:outline-none focus:border-royal-gold font-body text-base">
+                <option id="rsvp-opt-accept" value="Joyfully Accepts">Joyfully Accepts</option>
+                <option id="rsvp-opt-decline" value="Regretfully Declines">Regretfully Declines</option>
+              </select>
+            </div>
+            <div>
+              <label id="rsvp-guests-label" class="block font-heading text-xs uppercase tracking-[0.15em] text-royal-lightgold mb-1.5">Number of Guests</label>
+              <input type="number" id="rsvp-guests" min="1" max="15" value="2"
+                class="w-full px-4 py-3 rounded-lg bg-royal-dark/70 border border-royal-gold/40 text-royal-ivory focus:outline-none focus:border-royal-gold font-body text-base" />
+            </div>
+          </div>
+
+          <div id="rsvp-events-wrapper">
+            <label id="rsvp-events-label" class="block font-heading text-xs uppercase tracking-[0.15em] text-royal-lightgold mb-1.5">Events Attending</label>
+            <div id="rsvp-events-container" class="grid grid-cols-2 gap-2 text-sm font-body text-royal-cream/90">
+              <!-- Populated dynamically via JavaScript -->
+            </div>
+          </div>
+
+          <div>
+            <label id="rsvp-message-label" class="block font-heading text-xs uppercase tracking-[0.15em] text-royal-lightgold mb-1.5">Your Blessings / Message *</label>
+            <textarea id="rsvp-message" rows="3" required placeholder="Share your heartfelt blessings..."
+              class="w-full px-4 py-3 rounded-lg bg-royal-dark/70 border border-royal-gold/40 text-royal-ivory placeholder-royal-cream/40 focus:outline-none focus:border-royal-gold font-body text-base resize-none"></textarea>
+          </div>
+
+          <button id="rsvp-submit-btn" type="submit" class="btn-royal w-full font-heading text-xs sm:text-sm font-bold uppercase tracking-[0.2em] py-3.5 rounded-full cursor-pointer">
+            Send RSVP &amp; Blessing
+          </button>
+        </form>
+      </div>
+
+      <!-- Live Wishes & Blessings Wall -->
+      <div id="rsvp-wishes-col" class="reveal">
+        <div class="text-center lg:text-left mb-6">
+          <p id="wishes-eyebrow" class="font-heading text-xs uppercase tracking-[0.3em] text-royal-gold mb-2">From Loved Ones</p>
+          <h3 id="wishes-title" class="font-display text-2xl sm:text-3xl text-gold-gradient">Wishes &amp; Blessings Wall</h3>
+        </div>
+        <div id="wishes-wall" class="space-y-4 max-h-[500px] overflow-y-auto pr-2">
+          <!-- Populated dynamically via JS & localStorage -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. ROYAL FOOTER ==================== -->
+  <footer id="footer" class="bg-royal-footer border-t border-royal-gold/40 py-14 px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+      <div id="footer-heading-row" class="flex items-center justify-center gap-3 sm:gap-5 mb-3">
+        <!-- Left Footer Diya -->
+        <div id="footer-diya-left" class="w-11 h-11 sm:w-14 sm:h-14 shrink-0" style="--diya-delay: -0.6s;" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible">
+            <circle class="diya-glow" cx="60" cy="48" r="46" fill="url(#diya-glow-grad)" />
+            <circle class="diya-spark-1" cx="57" cy="28" r="1.5" fill="#FFE699" />
+            <path class="diya-flame-outer" d="M60 66 C47 57 46 42 60 18 C74 42 73 57 60 66 Z" fill="url(#diya-flame-outer-grad)" />
+            <path class="diya-flame-inner" d="M60 65 C53 58 53 47 60 33 C67 47 67 58 60 65 Z" fill="url(#diya-flame-inner-grad)" />
+            <path d="M60 63 L60 70" stroke="#4A1D06" stroke-width="2.2" stroke-linecap="round" />
+            <ellipse cx="60" cy="70" rx="34" ry="7" fill="#5A1E06" stroke="url(#diya-rim-grad)" stroke-width="1.6" />
+            <ellipse cx="60" cy="70.5" rx="26" ry="4" fill="#F4A236" opacity="0.55" />
+            <path d="M22 69 C26 88 42 96 60 96 C78 96 94 88 98 69 C87 76 74 78 60 78 C46 78 33 76 22 69 Z" fill="url(#diya-bowl-grad)" stroke="url(#diya-rim-grad)" stroke-width="1.4" />
+            <path d="M46 95 L74 95 L78 100 L42 100 Z" fill="url(#diya-rim-grad)" />
+          </svg>
+        </div>
+
+        <p id="footer-heading" class="font-devanagari text-royal-lightgold text-xl sm:text-2xl">॥ आपकी उपस्थिति हमारे लिए अमूल्य है ॥</p>
+
+        <!-- Right Footer Diya -->
+        <div id="footer-diya-right" class="w-11 h-11 sm:w-14 sm:h-14 shrink-0" style="--diya-delay: -1.4s;" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible">
+            <circle class="diya-glow" cx="60" cy="48" r="46" fill="url(#diya-glow-grad)" />
+            <circle class="diya-spark-2" cx="63" cy="30" r="1.5" fill="#FFB703" />
+            <path class="diya-flame-outer" d="M60 66 C47 57 46 42 60 18 C74 42 73 57 60 66 Z" fill="url(#diya-flame-outer-grad)" />
+            <path class="diya-flame-inner" d="M60 65 C53 58 53 47 60 33 C67 47 67 58 60 65 Z" fill="url(#diya-flame-inner-grad)" />
+            <path d="M60 63 L60 70" stroke="#4A1D06" stroke-width="2.2" stroke-linecap="round" />
+            <ellipse cx="60" cy="70" rx="34" ry="7" fill="#5A1E06" stroke="url(#diya-rim-grad)" stroke-width="1.6" />
+            <ellipse cx="60" cy="70.5" rx="26" ry="4" fill="#F4A236" opacity="0.55" />
+            <path d="M22 69 C26 88 42 96 60 96 C78 96 94 88 98 69 C87 76 74 78 60 78 C46 78 33 76 22 69 Z" fill="url(#diya-bowl-grad)" stroke="url(#diya-rim-grad)" stroke-width="1.4" />
+            <path d="M46 95 L74 95 L78 100 L42 100 Z" fill="url(#diya-rim-grad)" />
+          </svg>
+        </div>
+      </div>
+      <p id="footer-message" class="font-body italic text-royal-cream/80 text-base sm:text-lg mb-8">Your graceful presence and heartfelt blessings are the greatest gifts we could ask for.</p>
+
+      <div id="footer-contacts" class="flex flex-wrap items-center justify-center gap-6 mb-8 font-body text-sm sm:text-base text-royal-lightgold/90">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div id="footer-divider" class="h-[1px] w-32 mx-auto bg-gradient-to-r from-transparent via-royal-gold/60 to-transparent mb-6"></div>
+      <p id="footer-note" class="font-heading text-[11px] uppercase tracking-[0.25em] text-royal-gold/70"></p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" style="color: rgb(var(--c-btn-text));" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-full bg-royal-gold font-heading text-xs font-bold uppercase tracking-wider shadow-2xl opacity-0 pointer-events-none transition-all duration-300">
+    RSVP &amp; Blessing Received!
+  </div>
+
+  </div><!-- /#invitation-app -->
+
+  <!-- ==================== JAVASCRIPT URL PARSING & LOGIC ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * FULLY URL-DRIVEN & HIDABLE WEDDING INVITATION CONFIGURATION
+     * Every text string, detail, section, and visual ornament can be customized
+     * or hidden via URL query parameters. Pass `=false` (or `0`, `no`, `off`,
+     * `hide`) on any toggle or text param to hide it cleanly.
+     *
+     * Core Required URL parameters (when their sections are visible):
+     *   groom         - Groom's full name (always required)
+     *   bride         - Bride's full name (always required)
+     *   date          - ISO wedding date/time (required if countdown/date shown)
+     *   city/location - City & location (required if city/location shown)
+     *   groomParents  - Groom's parents (required if couple & parents shown)
+     *   brideParents  - Bride's parents (required if couple & parents shown)
+     *   event/events  - Name|Date|Time|DressCode|Venue|Address|MapUrl|Icon
+     *                   (required if events shown; pass `mapUrl=false` to hide a map)
+     *   family        - Role:Member 1|Member 2 (required if family shown)
+     *   contact       - Name|PhoneOrEmailOrUrl|OptionalIcon (required if contacts shown)
+     *
+     * Visibility Toggles (all default to `true`; set `=false` to hide):
+     *   curtain/showCurtain, navbar/showNavbar, ganesh/showGanesh,
+     *   heroInvocation/showHeroInvocation, heroDivider/showHeroDivider,
+     *   diya/showDiya, mandalas/showMandalas, petals/showPetals,
+     *   fireworks/showFireworks, audio/showAudio, hashtag/showHashtag,
+     *   showDate, showCity/showLocation, countdown/showCountdown,
+     *   scrollCue/showScrollCue, mantras/showMantras, couple/showCouple,
+     *   avatars/showAvatars, parents/showParents, events/showEvents,
+     *   eventMaps/showEventMaps, family/showFamily, rsvp/showRsvp,
+     *   wishes/showWishes, contacts/showContacts, footer/showFooter
+     *
+     * Theme & Media:
+     *   theme         - burgundy | emerald | sapphire | ivory | haldi
+     *   audioUrl      - Optional custom MP3/OGG/WAV audio URL
+     *
+     * Text Overrides (all optional; pass `=false` or empty to hide):
+     *   pageTitle, curtainInvocation, curtainSubtitle, curtainButton,
+     *   navBrand, navMantras, navCouple, navEvents, navFamily, navRsvp, navRsvpMobile,
+     *   heroInvocation, heroMantra, heroMantraMeaning, heroEyebrow,
+     *   cdDaysLabel, cdHoursLabel, cdMinutesLabel, cdSecondsLabel, scrollLabel,
+     *   mantrasEyebrow, mantrasTitle, mantraSymbol,
+     *   coupleEyebrow, coupleTitle, groomLabel, brideLabel,
+     *   eventsEyebrow, eventsTitle, eventTimeLabel, eventDressLabel, eventVenueLabel, eventMapLabel,
+     *   familyEyebrow, familyTitle,
+     *   rsvpEyebrow, rsvpTitle, rsvpSubtitle, rsvpNameLabel, rsvpNamePlaceholder,
+     *   rsvpStatusLabel, rsvpAcceptLabel, rsvpDeclineLabel, rsvpGuestsLabel,
+     *   rsvpEventsLabel, rsvpMessageLabel, rsvpMessagePlaceholder, rsvpButton, rsvpToast,
+     *   wishesEyebrow, wishesTitle, wishesEmpty,
+     *   footerHeading, footerMessage, footerNote
+     * =========================================================================
+     */
+
+    const THEMES = {
+      burgundy: {
+        petals: [
+          "rgba(244, 162, 97, 0.55)",
+          "rgba(231, 111, 81, 0.48)",
+          "rgba(212, 175, 55, 0.45)",
+          "rgba(214, 40, 40, 0.38)"
+        ],
+        fireworks: ["#FFE87C", "#FFFFFF", "#FFF4C2", "#BAE6FD", "#FBCFE8"],
+        fireworkCore: "#FFFFFF"
+      },
+      emerald: {
+        petals: [
+          "rgba(245, 230, 184, 0.50)",
+          "rgba(212, 175, 55, 0.48)",
+          "rgba(134, 212, 175, 0.35)",
+          "rgba(255, 248, 225, 0.42)"
+        ],
+        fireworks: ["#FFE066", "#FFFFFF", "#FF6B8B", "#FFA94D", "#FFF3BF"],
+        fireworkCore: "#FFFFFF"
+      },
+      sapphire: {
+        petals: [
+          "rgba(247, 235, 198, 0.50)",
+          "rgba(226, 194, 117, 0.48)",
+          "rgba(147, 197, 253, 0.36)",
+          "rgba(255, 255, 255, 0.38)"
+        ],
+        fireworks: ["#FDE68A", "#93C5FD", "#FFFFFF", "#FFE066", "#FFB4A2"],
+        fireworkCore: "#FFFFFF"
+      },
+      ivory: {
+        petals: [
+          "rgba(219, 112, 147, 0.45)",
+          "rgba(231, 138, 97, 0.42)",
+          "rgba(198, 146, 58, 0.42)",
+          "rgba(158, 42, 59, 0.30)"
+        ],
+        fireworks: ["#9B111E", "#BE185D", "#6D28D9", "#B45309", "#1D4ED8"],
+        fireworkCore: "#7A1C2C"
+      },
+      haldi: {
+        petals: [
+          "rgba(245, 158, 11, 0.58)",
+          "rgba(251, 191, 36, 0.55)",
+          "rgba(234, 88, 12, 0.44)",
+          "rgba(252, 211, 77, 0.55)"
+        ],
+        fireworks: ["#C81E1E", "#BE185D", "#0F766E", "#6B21A8", "#C2410C"],
+        fireworkCore: "#881337"
+      }
+    };
+
+    const THEME_ALIASES = {
+      burgundy: "burgundy",
+      "royal-burgundy": "burgundy",
+      royal: "burgundy",
+      maroon: "burgundy",
+      classic: "burgundy",
+      emerald: "emerald",
+      "emerald-palace": "emerald",
+      green: "emerald",
+      jade: "emerald",
+      sapphire: "sapphire",
+      "sapphire-midnight": "sapphire",
+      navy: "sapphire",
+      blue: "sapphire",
+      midnight: "sapphire",
+      ivory: "ivory",
+      "ivory-lotus": "ivory",
+      "rose-gold": "ivory",
+      pearl: "ivory",
+      light: "ivory",
+      cream: "ivory",
+      haldi: "haldi",
+      yellow: "haldi",
+      marigold: "haldi",
+      turmeric: "haldi",
+      saffron: "haldi",
+      sunshine: "haldi"
+    };
+
+    function resolveTheme(rawTheme) {
+      const key = String(rawTheme || "").trim().toLowerCase();
+      return THEME_ALIASES[key] || "burgundy";
+    }
+
+    function applyTheme(themeKey) {
+      const normalized = resolveTheme(themeKey);
+      document.documentElement.setAttribute("data-theme", normalized);
+      return normalized;
+    }
+
+    const DEFAULT_HERO_MANTRA = "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ। निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥";
+    const DEFAULT_HERO_MANTRA_MEANING = "O Lord Ganesha of curved trunk and mighty form, with the brilliance of a million suns, please remove all obstacles from our path forever.";
+    const DEFAULT_MANTRAS = [
+      {
+        sanskrit: "मंगलम भगवान विष्णुः, मंगलम गरुडध्वजः।\nमंगलम पुण्डरीकाक्षः, मंगलाय तनो हरिः॥",
+        meaning: "Auspicious is Lord Vishnu, auspicious is the one who has Garuda on his flag, auspicious is the lotus-eyed Lord, may Hari bring auspiciousness to this union."
+      },
+      {
+        sanskrit: "धर्मे च अर्थे च कामे च नातिचरामि।\nसमञ्जसः तेऽस्तु जीवनं, सुखं च शान्तिश्च सदा भवतु॥",
+        meaning: "In righteousness, prosperity, and love, I shall never stray from you. May your lives be harmonious, filled with everlasting joy and peace."
+      }
+    ];
+
+    let WEDDING_CONFIG = null;
+    let STORAGE_KEY = "royal_wedding_wishes_v1";
+    let sessionWishes = [];
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, s => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[s]));
+    }
+
+    function sanitizeUrl(url) {
+      if (!url) return "";
+      const trimmed = String(url).trim();
+      try {
+        const parsed = new URL(trimmed);
+        if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+          return parsed.href;
+        }
+      } catch (e) {
+        return "";
+      }
+      return "";
+    }
+
+    function formatDisplayDate(dateObj) {
+      const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      const months = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ];
+      const dayNum = dateObj.getDate();
+      const suffix = (dayNum % 10 === 1 && dayNum !== 11) ? "st"
+        : (dayNum % 10 === 2 && dayNum !== 12) ? "nd"
+        : (dayNum % 10 === 3 && dayNum !== 13) ? "rd" : "th";
+      return `${days[dateObj.getDay()]}, ${dayNum}${suffix} ${months[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
+    }
+
+    function tryParseJsonPayload(raw) {
+      if (!raw) return null;
+      const trimmed = raw.trim();
+      try {
+        if (trimmed.startsWith("{")) return JSON.parse(trimmed);
+        // Attempt URL-safe base64 JSON decode
+        const base64 = trimmed.replace(/-/g, "+").replace(/_/g, "/");
+        const bytes = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+        const decoded = new TextDecoder().decode(bytes);
+        if (decoded.trim().startsWith("{")) return JSON.parse(decoded);
+      } catch (e) {
+        return null;
+      }
+      return null;
+    }
+
+    const FALSE_LITERALS = new Set(["false", "0", "no", "off", "hide", "none"]);
+    const TRUE_LITERALS = new Set(["true", "1", "yes", "on", "show"]);
+
+    function isFalseLiteral(val) {
+      return FALSE_LITERALS.has(String(val ?? "").trim().toLowerCase());
+    }
+
+    function isBoolLiteral(val) {
+      const s = String(val ?? "").trim().toLowerCase();
+      return FALSE_LITERALS.has(s) || TRUE_LITERALS.has(s);
+    }
+
+    function parseBoolFlag(params, dataObj, keys, defaultVal = true) {
+      for (const key of keys) {
+        if (params.has(key)) {
+          const vals = params.getAll(key);
+          if (vals.length === 1 && isBoolLiteral(vals[0])) {
+            return !isFalseLiteral(vals[0]);
+          }
+        }
+      }
+      if (dataObj && typeof dataObj === "object") {
+        for (const key of keys) {
+          if (typeof dataObj[key] === "boolean") return dataObj[key];
+          if (typeof dataObj[key] === "string" && isBoolLiteral(dataObj[key])) {
+            return !isFalseLiteral(dataObj[key]);
+          }
+        }
+      }
+      return defaultVal;
+    }
+
+    function pickTextOverride(params, dataObj, keys, defaultVal) {
+      const keyList = Array.isArray(keys) ? keys : [keys];
+      for (const key of keyList) {
+        if (params.has(key)) {
+          const raw = params.get(key);
+          const trimmed = raw == null ? "" : raw.trim();
+          if (!trimmed || isFalseLiteral(trimmed)) return "";
+          return trimmed;
+        }
+      }
+      if (dataObj && typeof dataObj === "object") {
+        const textsObj = (dataObj.texts && typeof dataObj.texts === "object") ? dataObj.texts : {};
+        for (const key of keyList) {
+          const val = key in dataObj ? dataObj[key] : textsObj[key];
+          if (val === false || val === "") return "";
+          if (typeof val === "string") {
+            const trimmed = val.trim();
+            return (!trimmed || isFalseLiteral(trimmed)) ? "" : trimmed;
+          }
+        }
+      }
+      return defaultVal;
+    }
+
+    function setOptionalText(el, text) {
+      if (!el) return;
+      if (text) {
+        el.textContent = text;
+        el.classList.remove("hidden");
+      } else {
+        el.textContent = "";
+        el.classList.add("hidden");
+      }
+    }
+
+    function setVisible(el, visible) {
+      if (!el) return;
+      if (visible) el.classList.remove("hidden");
+      else el.classList.add("hidden");
+    }
+
+    function parseEvents(params, dataObj, city, showEventMaps) {
+      const jsonRaw = params.get("events");
+      let rawList = [];
+
+      if (jsonRaw && jsonRaw.trim().startsWith("[")) {
+        try {
+          const parsed = JSON.parse(jsonRaw);
+          if (Array.isArray(parsed)) rawList = parsed;
+        } catch (e) {
+          return [];
+        }
+      } else {
+        const pipeItems = [...params.getAll("event"), ...params.getAll("events")]
+          .filter(item => item && !isBoolLiteral(item));
+        if (pipeItems.length > 0) {
+          rawList = pipeItems.map(item => {
+            const parts = item.split("|").map(p => p.trim());
+            return {
+              name: parts[0] || "",
+              date: parts[1] || "",
+              time: parts[2] || "",
+              dressCode: parts[3] || "",
+              venue: parts[4] || "",
+              address: parts[5] || "",
+              mapUrl: parts[6] || "",
+              icon: parts[7] !== undefined ? parts[7] : "✨"
+            };
+          });
+        } else if (dataObj && Array.isArray(dataObj.events)) {
+          rawList = dataObj.events;
+        }
+      }
+
+      return rawList
+        .map(ev => {
+          if (!ev || typeof ev !== "object") return null;
+          const name = String(ev.name || "").trim();
+          const date = isFalseLiteral(ev.date) ? "" : String(ev.date || "").trim();
+          const time = isFalseLiteral(ev.time) ? "" : String(ev.time || "").trim();
+          const venue = isFalseLiteral(ev.venue) ? "" : String(ev.venue || "").trim();
+          if (!name) return null;
+
+          const dressCode = isFalseLiteral(ev.dressCode) ? "" : String(ev.dressCode || "").trim();
+          const address = isFalseLiteral(ev.address) ? "" : String(ev.address || "").trim();
+          const rawIcon = ev.icon === undefined ? "✨" : String(ev.icon || "").trim();
+          const icon = isFalseLiteral(rawIcon) ? "" : rawIcon;
+
+          let mapUrl = "";
+          if (showEventMaps && !isFalseLiteral(ev.mapUrl)) {
+            mapUrl = sanitizeUrl(ev.mapUrl);
+          }
+
+          return { name, date, time, dressCode, venue, address, mapUrl, icon };
+        })
+        .filter(Boolean);
+    }
+
+    function parseFamily(params, dataObj) {
+      const allFamily = params.getAll("family").filter(item => item && !isBoolLiteral(item));
+      let rawList = [];
+
+      if (allFamily.length === 1 && allFamily[0].trim().startsWith("[")) {
+        try {
+          const parsed = JSON.parse(allFamily[0]);
+          if (Array.isArray(parsed)) rawList = parsed;
+        } catch (e) {
+          return [];
+        }
+      } else if (allFamily.length > 0) {
+        rawList = allFamily.map(item => {
+          const colonIdx = item.indexOf(":");
+          if (colonIdx === -1) return null;
+          const role = item.slice(0, colonIdx).trim();
+          const namesStr = item.slice(colonIdx + 1).trim();
+          const delimiter = namesStr.includes("|") ? "|" : (namesStr.includes(";") ? ";" : null);
+          const names = (delimiter ? namesStr.split(delimiter) : [namesStr])
+            .map(n => n.trim())
+            .filter(Boolean);
+          return { role, names };
+        });
+      } else if (dataObj && Array.isArray(dataObj.family)) {
+        rawList = dataObj.family;
+      }
+
+      return rawList
+        .map(f => {
+          if (!f || typeof f !== "object") return null;
+          const role = String(f.role || "").trim();
+          const names = Array.isArray(f.names)
+            ? f.names.map(n => String(n || "").trim()).filter(Boolean)
+            : [];
+          if (!role || names.length === 0) return null;
+          return { role, names };
+        })
+        .filter(Boolean);
+    }
+
+    function parseContacts(params, dataObj) {
+      const jsonRaw = params.get("contacts");
+      let rawList = [];
+
+      if (jsonRaw && jsonRaw.trim().startsWith("[")) {
+        try {
+          const parsed = JSON.parse(jsonRaw);
+          if (Array.isArray(parsed)) rawList = parsed;
+        } catch (e) {
+          return [];
+        }
+      } else {
+        const pipeItems = [...params.getAll("contact"), ...params.getAll("contacts")]
+          .filter(item => item && !isBoolLiteral(item));
+        if (pipeItems.length > 0) {
+          rawList = pipeItems.map(item => {
+            const parts = item.split("|").map(p => p.trim());
+            return {
+              name: parts[0] || "",
+              value: parts[1] || "",
+              icon: parts[2] || ""
+            };
+          });
+        } else if (dataObj && Array.isArray(dataObj.contacts)) {
+          rawList = dataObj.contacts;
+        }
+      }
+
+      return rawList
+        .map(c => {
+          if (!c || typeof c !== "object") return null;
+          const name = String(c.name || "").trim();
+          const value = String(c.value || c.phone || c.email || c.url || "").trim();
+          if (!name && !value) return null;
+          const icon = isFalseLiteral(c.icon) ? "" : String(c.icon || "").trim();
+          return { name, value, icon };
+        })
+        .filter(Boolean);
+    }
+
+    function parseMantras(params, dataObj) {
+      const jsonRaw = params.get("mantras");
+      let rawList = [];
+
+      if (jsonRaw && jsonRaw.trim().startsWith("[")) {
+        try {
+          const parsed = JSON.parse(jsonRaw);
+          if (Array.isArray(parsed)) rawList = parsed;
+        } catch (e) {
+          rawList = [];
+        }
+      } else {
+        const pipeItems = [...params.getAll("mantra"), ...params.getAll("mantras")]
+          .filter(item => item && !isBoolLiteral(item));
+        if (pipeItems.length > 0) {
+          rawList = pipeItems.map(item => {
+            const parts = item.split("|").map(p => p.trim());
+            return {
+              sanskrit: (parts[0] || "").replace(/\\n/g, "\n"),
+              meaning: (parts[1] || "").replace(/\\n/g, "\n")
+            };
+          });
+        } else if (dataObj && Array.isArray(dataObj.mantras)) {
+          rawList = dataObj.mantras;
+        }
+      }
+
+      const valid = rawList
+        .map(m => {
+          if (!m || typeof m !== "object") return null;
+          const sanskrit = String(m.sanskrit || "").trim();
+          const meaning = isFalseLiteral(m.meaning) ? "" : String(m.meaning || "").trim();
+          if (!sanskrit && !meaning) return null;
+          return { sanskrit, meaning };
+        })
+        .filter(Boolean);
+
+      return valid.length > 0 ? valid : DEFAULT_MANTRAS;
+    }
+
+    function parseInitialWishes(params, dataObj) {
+      const jsonRaw = params.get("wishes");
+      let rawList = [];
+
+      if (jsonRaw && jsonRaw.trim().startsWith("[")) {
+        try {
+          const parsed = JSON.parse(jsonRaw);
+          if (Array.isArray(parsed)) rawList = parsed;
+        } catch (e) {
+          rawList = [];
+        }
+      } else {
+        const pipeItems = [...params.getAll("wish"), ...params.getAll("wishes")]
+          .filter(item => item && !isBoolLiteral(item));
+        if (pipeItems.length > 0) {
+          rawList = pipeItems.map(item => {
+            const parts = item.split("|").map(p => p.trim());
+            return {
+              name: parts[0] || "",
+              status: parts[1] || "Joyfully Accepts",
+              guests: parseInt(parts[2], 10) || 1,
+              message: parts[3] || ""
+            };
+          });
+        } else if (dataObj && Array.isArray(dataObj.initialWishes)) {
+          rawList = dataObj.initialWishes;
+        }
+      }
+
+      return rawList
+        .map(w => {
+          if (!w || typeof w !== "object") return null;
+          const name = String(w.name || "").trim();
+          const message = String(w.message || "").trim();
+          if (!name || !message) return null;
+          return {
+            name,
+            status: String(w.status || "Joyfully Accepts").trim() || "Joyfully Accepts",
+            guests: Math.max(1, parseInt(w.guests, 10) || 1),
+            message
+          };
+        })
+        .filter(Boolean);
+    }
+
+    function parseWeddingConfigFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      const dataObj = tryParseJsonPayload(params.get("data")) || {};
+      const coupleData = (dataObj.couple && typeof dataObj.couple === "object") ? dataObj.couple : {};
+
+      const pick = (...keys) => {
+        for (const key of keys) {
+          const v = params.get(key);
+          if (v && v.trim() && !isBoolLiteral(v)) return v.trim();
+        }
+        return "";
+      };
+
+      // Visibility toggles (every section & visual ornament is hidable)
+      const visibility = {
+        curtain: parseBoolFlag(params, dataObj, ["curtain", "showCurtain"], true),
+        navbar: parseBoolFlag(params, dataObj, ["navbar", "showNavbar"], true),
+        ganesh: parseBoolFlag(params, dataObj, ["ganesh", "showGanesh"], true),
+        heroInvocation: parseBoolFlag(params, dataObj, ["showHeroInvocation"], true),
+        heroDivider: parseBoolFlag(params, dataObj, ["heroDivider", "showHeroDivider"], true),
+        diya: parseBoolFlag(params, dataObj, ["diya", "showDiya"], true),
+        mandalas: parseBoolFlag(params, dataObj, ["mandalas", "showMandalas"], true),
+        petals: parseBoolFlag(params, dataObj, ["petals", "showPetals"], true),
+        fireworks: parseBoolFlag(params, dataObj, ["fireworks", "showFireworks"], true),
+        audio: parseBoolFlag(params, dataObj, ["audio", "showAudio"], true),
+        hashtag: parseBoolFlag(params, dataObj, ["showHashtag", "hashtag"], true),
+        date: parseBoolFlag(params, dataObj, ["showDate"], true),
+        city: parseBoolFlag(params, dataObj, ["showCity", "showLocation", "city", "location"], true),
+        countdown: parseBoolFlag(params, dataObj, ["countdown", "showCountdown"], true),
+        scrollCue: parseBoolFlag(params, dataObj, ["scrollCue", "showScrollCue"], true),
+        mantras: parseBoolFlag(params, dataObj, ["showMantras", "mantras"], true),
+        couple: parseBoolFlag(params, dataObj, ["couple", "showCouple"], true),
+        avatars: parseBoolFlag(params, dataObj, ["avatars", "showAvatars"], true),
+        parents: parseBoolFlag(params, dataObj, ["parents", "showParents"], true),
+        events: parseBoolFlag(params, dataObj, ["showEvents", "events"], true),
+        eventMaps: parseBoolFlag(params, dataObj, ["eventMaps", "showEventMaps"], true),
+        family: parseBoolFlag(params, dataObj, ["showFamily", "family"], true),
+        rsvp: parseBoolFlag(params, dataObj, ["rsvp", "showRsvp"], true),
+        wishes: parseBoolFlag(params, dataObj, ["showWishes", "wishes"], true),
+        contacts: parseBoolFlag(params, dataObj, ["showContacts", "contacts"], true),
+        footer: parseBoolFlag(params, dataObj, ["footer", "showFooter"], true)
+      };
+
+      const groomFull = pick("groom", "groomFull") || String(coupleData.groomFull || "").trim();
+      const brideFull = pick("bride", "brideFull") || String(coupleData.brideFull || "").trim();
+      const groomFirst = pick("groomFirst") || String(coupleData.groomFirst || "").trim() || (groomFull ? groomFull.split(/\s+/)[0] : "");
+      const brideFirst = pick("brideFirst") || String(coupleData.brideFirst || "").trim() || (brideFull ? brideFull.split(/\s+/)[0] : "");
+      const groomParents = pick("groomParents") || String(coupleData.groomParents || "").trim();
+      const brideParents = pick("brideParents") || String(coupleData.brideParents || "").trim();
+      const groomBio = pickTextOverride(params, coupleData, "groomBio", "");
+      const brideBio = pickTextOverride(params, coupleData, "brideBio", "");
+      const groomPhotoUrl = sanitizeUrl(pick("groomPhoto", "groomPhotoUrl") || coupleData.groomPhotoUrl || "");
+      const bridePhotoUrl = sanitizeUrl(pick("bridePhoto", "bridePhotoUrl") || coupleData.bridePhotoUrl || "");
+
+      let hashtag = "";
+      if (visibility.hashtag) {
+        hashtag = pick("hashtag") || String(coupleData.hashtag || "").trim();
+        if (hashtag && !hashtag.startsWith("#")) hashtag = `#${hashtag}`;
+        if (!hashtag && groomFirst && brideFirst) {
+          const cleanGroom = groomFirst.replace(/[^a-zA-Z0-9]/g, "");
+          const cleanBride = brideFirst.replace(/[^a-zA-Z0-9]/g, "");
+          hashtag = cleanGroom && cleanBride ? `#${cleanGroom}Weds${cleanBride}` : "";
+        }
+      }
+
+      const rawDate = pick("date", "weddingDate", "weddingDateISO") || String(dataObj.weddingDateISO || "").trim();
+      const normalizedDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? `${rawDate}T19:00:00` : rawDate;
+      const parsedDate = normalizedDate ? new Date(normalizedDate) : null;
+      const isDateValid = Boolean(parsedDate && !isNaN(parsedDate.getTime()));
+
+      const displayDate = pick("displayDate") || String(dataObj.displayDate || "").trim() || (isDateValid ? formatDisplayDate(parsedDate) : "");
+      const city = visibility.city ? (pick("city", "location") || String(dataObj.city || dataObj.location || "").trim()) : "";
+
+      const events = visibility.events ? parseEvents(params, dataObj, city, visibility.eventMaps) : [];
+      const family = visibility.family ? parseFamily(params, dataObj) : [];
+      const contacts = (visibility.footer && visibility.contacts) ? parseContacts(params, dataObj) : [];
+      const mantras = visibility.mantras ? parseMantras(params, dataObj) : [];
+      const initialWishes = (visibility.rsvp && visibility.wishes) ? parseInitialWishes(params, dataObj) : [];
+      const theme = resolveTheme(pick("theme") || dataObj.theme || "burgundy");
+      const audioUrl = sanitizeUrl(pick("audioUrl", "musicUrl") || dataObj.audioUrl || dataObj.musicUrl || "");
+
+      const defaultTitle = groomFirst && brideFirst
+        ? `Royal Indian Wedding Invitation | ${groomFirst} & ${brideFirst}`
+        : "Royal Indian Wedding Invitation";
+      const defaultFooterNote = hashtag
+        ? `Made with Love for ${hashtag}`
+        : (groomFirst && brideFirst ? `Made with Love for ${groomFirst} & ${brideFirst}` : "");
+
+      const texts = {
+        pageTitle: pickTextOverride(params, dataObj, "pageTitle", defaultTitle),
+        curtainInvocation: pickTextOverride(params, dataObj, "curtainInvocation", "॥ श्री गणेशाय नमः ॥"),
+        curtainSubtitle: pickTextOverride(params, dataObj, "curtainSubtitle", "Royal Wedding Invitation"),
+        curtainButton: pickTextOverride(params, dataObj, "curtainButton", "Open Invitation"),
+        navBrand: pickTextOverride(params, dataObj, "navBrand", `${groomFirst[0] || ""} & ${brideFirst[0] || ""}`),
+        navMantras: pickTextOverride(params, dataObj, "navMantras", "Blessings"),
+        navCouple: pickTextOverride(params, dataObj, "navCouple", "The Couple"),
+        navEvents: pickTextOverride(params, dataObj, "navEvents", "Events"),
+        navFamily: pickTextOverride(params, dataObj, "navFamily", "Family"),
+        navRsvp: pickTextOverride(params, dataObj, "navRsvp", "RSVP"),
+        navRsvpMobile: pickTextOverride(params, dataObj, "navRsvpMobile", "RSVP & Wishes"),
+        heroInvocation: pickTextOverride(params, dataObj, "heroInvocation", "॥ ॐ श्री गणेशाय नमः ॥"),
+        heroMantra: pickTextOverride(params, dataObj, "heroMantra", DEFAULT_HERO_MANTRA),
+        heroMantraMeaning: pickTextOverride(params, dataObj, "heroMantraMeaning", DEFAULT_HERO_MANTRA_MEANING),
+        heroEyebrow: pickTextOverride(params, dataObj, "heroEyebrow", "Together with their families"),
+        cdDaysLabel: pickTextOverride(params, dataObj, "cdDaysLabel", "Days"),
+        cdHoursLabel: pickTextOverride(params, dataObj, "cdHoursLabel", "Hours"),
+        cdMinutesLabel: pickTextOverride(params, dataObj, "cdMinutesLabel", "Mins"),
+        cdSecondsLabel: pickTextOverride(params, dataObj, "cdSecondsLabel", "Secs"),
+        scrollLabel: pickTextOverride(params, dataObj, "scrollLabel", "Scroll"),
+        mantrasEyebrow: pickTextOverride(params, dataObj, "mantrasEyebrow", "Vedic Blessings"),
+        mantrasTitle: pickTextOverride(params, dataObj, "mantrasTitle", "Sacred Mantras"),
+        mantraSymbol: pickTextOverride(params, dataObj, "mantraSymbol", "ॐ"),
+        coupleEyebrow: pickTextOverride(params, dataObj, "coupleEyebrow", "Two Souls, One Destiny"),
+        coupleTitle: pickTextOverride(params, dataObj, "coupleTitle", "The Royal Couple"),
+        groomLabel: pickTextOverride(params, dataObj, "groomLabel", "The Groom"),
+        brideLabel: pickTextOverride(params, dataObj, "brideLabel", "The Bride"),
+        eventsEyebrow: pickTextOverride(params, dataObj, "eventsEyebrow", "Celebrate With Us"),
+        eventsTitle: pickTextOverride(params, dataObj, "eventsTitle", "Wedding Itinerary"),
+        eventTimeLabel: pickTextOverride(params, dataObj, "eventTimeLabel", "Time:"),
+        eventDressLabel: pickTextOverride(params, dataObj, "eventDressLabel", "Dress Code:"),
+        eventVenueLabel: pickTextOverride(params, dataObj, "eventVenueLabel", "Venue:"),
+        eventMapLabel: pickTextOverride(params, dataObj, "eventMapLabel", "View Location on Map"),
+        familyEyebrow: pickTextOverride(params, dataObj, "familyEyebrow", "दर्शनाभिलाषी एवं विनीत"),
+        familyTitle: pickTextOverride(params, dataObj, "familyTitle", "With Best Compliments From"),
+        rsvpEyebrow: pickTextOverride(params, dataObj, "rsvpEyebrow", "Kindly Respond"),
+        rsvpTitle: pickTextOverride(params, dataObj, "rsvpTitle", "RSVP & Blessings"),
+        rsvpSubtitle: pickTextOverride(params, dataObj, "rsvpSubtitle", "Your presence and blessings mean the world to us."),
+        rsvpNameLabel: pickTextOverride(params, dataObj, "rsvpNameLabel", "Your Full Name *"),
+        rsvpNamePlaceholder: pickTextOverride(params, dataObj, "rsvpNamePlaceholder", "e.g., Your Name & Family"),
+        rsvpStatusLabel: pickTextOverride(params, dataObj, "rsvpStatusLabel", "Attendance"),
+        rsvpAcceptLabel: pickTextOverride(params, dataObj, "rsvpAcceptLabel", "Joyfully Accepts"),
+        rsvpDeclineLabel: pickTextOverride(params, dataObj, "rsvpDeclineLabel", "Regretfully Declines"),
+        rsvpGuestsLabel: pickTextOverride(params, dataObj, "rsvpGuestsLabel", "Number of Guests"),
+        rsvpEventsLabel: pickTextOverride(params, dataObj, "rsvpEventsLabel", "Events Attending"),
+        rsvpMessageLabel: pickTextOverride(params, dataObj, "rsvpMessageLabel", "Your Blessings / Message *"),
+        rsvpMessagePlaceholder: pickTextOverride(params, dataObj, "rsvpMessagePlaceholder", `Wishing ${groomFirst} & ${brideFirst} a lifetime of happiness...`),
+        rsvpButton: pickTextOverride(params, dataObj, "rsvpButton", "Send RSVP & Blessing"),
+        rsvpToast: pickTextOverride(params, dataObj, "rsvpToast", "Thank you! Your RSVP & Blessing have been added."),
+        wishesEyebrow: pickTextOverride(params, dataObj, "wishesEyebrow", "From Loved Ones"),
+        wishesTitle: pickTextOverride(params, dataObj, "wishesTitle", "Wishes & Blessings Wall"),
+        wishesEmpty: pickTextOverride(params, dataObj, "wishesEmpty", `Be the first to share your heartfelt blessings for ${groomFirst} & ${brideFirst}.`),
+        footerHeading: pickTextOverride(params, dataObj, "footerHeading", "॥ आपकी उपस्थिति हमारे लिए अमूल्य है ॥"),
+        footerMessage: pickTextOverride(params, dataObj, "footerMessage", "Your graceful presence and heartfelt blessings are the greatest gifts we could ask for."),
+        footerNote: pickTextOverride(params, dataObj, "footerNote", defaultFooterNote)
+      };
+
+      // Validate required fields (only requiring sections that are enabled)
+      const missing = [];
+      if (!groomFull) missing.push("groom (Groom's full name)");
+      if (!brideFull) missing.push("bride (Bride's full name)");
+      if (visibility.couple && visibility.parents && !groomParents) missing.push("groomParents (or pass parents=false)");
+      if (visibility.couple && visibility.parents && !brideParents) missing.push("brideParents (or pass parents=false)");
+      if (visibility.countdown && !isDateValid) {
+        missing.push("date (Valid ISO date, e.g. 2027-02-14T19:00:00+05:30, or pass countdown=false)");
+      } else if (visibility.date && !displayDate) {
+        missing.push("date / displayDate (or pass showDate=false)");
+      }
+      if (visibility.city && !city) missing.push("city / location (or pass city=false)");
+      if (visibility.events && events.length === 0) missing.push("event (At least one event, or pass events=false)");
+      if (visibility.family && family.length === 0) missing.push("family (At least one family group, or pass family=false)");
+      if (visibility.footer && visibility.contacts && contacts.length === 0) missing.push("contact (At least one contact, or pass contacts=false)");
+
+      if (missing.length > 0) {
+        return { valid: false, missing, theme };
+      }
+
+      return {
+        valid: true,
+        config: {
+          theme,
+          audioUrl,
+          visibility,
+          texts,
+          couple: {
+            groomFirst,
+            groomFull,
+            groomParents,
+            groomBio,
+            groomPhotoUrl,
+            brideFirst,
+            brideFull,
+            brideParents,
+            brideBio,
+            bridePhotoUrl,
+            hashtag
+          },
+          weddingDateISO: isDateValid ? normalizedDate : "",
+          displayDate,
+          city,
+          mantras,
+          events,
+          family,
+          contacts,
+          initialWishes
+        }
+      };
+    }
+
+    function showNotFound(missing) {
+      document.title = "404 | Invitation Not Found";
+      document.getElementById("invitation-app").classList.add("hidden");
+      document.getElementById("not-found-view").classList.remove("hidden");
+
+      if (Array.isArray(missing) && missing.length > 0) {
+        const listEl = document.getElementById("missing-params-list");
+        listEl.innerHTML = missing.map(item => `<li>${escapeHtml(item)}</li>`).join("");
+        document.getElementById("missing-params-box").classList.remove("hidden");
+      }
+    }
+
+    function renderContactHtml(c) {
+      const val = c.value;
+      const isUrl = /^https?:\/\//i.test(val);
+      const isEmail = !isUrl && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+      let href = "";
+      let defaultIcon = "✆";
+      let displayVal = val;
+
+      if (isUrl) {
+        href = sanitizeUrl(val);
+        defaultIcon = "🔗";
+        displayVal = c.name ? "" : val;
+      } else if (isEmail) {
+        href = `mailto:${val}`;
+        defaultIcon = "✉";
+      } else {
+        const cleanTel = val.replace(/[^+\d-]/g, "");
+        href = cleanTel ? `tel:${cleanTel}` : "";
+      }
+
+      const iconHtml = (c.icon || defaultIcon)
+        ? `<span class="text-royal-gold">${escapeHtml(c.icon || defaultIcon)}</span>`
+        : "";
+      const labelText = c.name && displayVal
+        ? `${escapeHtml(c.name)}: ${escapeHtml(displayVal)}`
+        : escapeHtml(c.name || displayVal);
+
+      if (!href) {
+        return `<span class="inline-flex items-center gap-2">${iconHtml} ${labelText}</span>`;
+      }
+      const extraAttrs = isUrl ? ` target="_blank" rel="noopener noreferrer"` : "";
+      return `
+        <a href="${escapeHtml(href)}"${extraAttrs} class="inline-flex items-center gap-2 hover:text-royal-gold transition-colors">
+          ${iconHtml} ${labelText}
+        </a>
+      `;
+    }
+
+    // ==================== INITIALIZE CONTENT FROM URL ====================
+    document.addEventListener("DOMContentLoaded", () => {
+      const result = parseWeddingConfigFromURL();
+      applyTheme(result.valid ? result.config.theme : result.theme);
+
+      if (!result.valid) {
+        showNotFound(result.missing);
+        return;
+      }
+
+      WEDDING_CONFIG = result.config;
+      const v = WEDDING_CONFIG.visibility;
+      const t = WEDDING_CONFIG.texts;
+
+      const slug = `${WEDDING_CONFIG.couple.groomFirst}_${WEDDING_CONFIG.couple.brideFirst}_${WEDDING_CONFIG.weddingDateISO || WEDDING_CONFIG.displayDate}`
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "_");
+      STORAGE_KEY = `royal_wedding_wishes_${slug}`;
+      sessionWishes = [...WEDDING_CONFIG.initialWishes];
+
+      // Show Invitation App & Update Title
+      document.title = t.pageTitle || "Royal Indian Wedding Invitation";
+      document.getElementById("not-found-view").classList.add("hidden");
+      document.getElementById("invitation-app").classList.remove("hidden");
+
+      // Curtain
+      const curtainEl = document.getElementById("entrance-curtain");
+      if (!v.curtain) {
+        curtainEl.style.display = "none";
+      } else {
+        setVisible(document.getElementById("curtain-ganesh"), v.ganesh);
+        setOptionalText(document.getElementById("curtain-invocation"), t.curtainInvocation);
+        setOptionalText(document.getElementById("curtain-subtitle"), t.curtainSubtitle);
+        document.getElementById("curtain-names").textContent = `${WEDDING_CONFIG.couple.groomFirst} & ${WEDDING_CONFIG.couple.brideFirst}`;
+        const curtainDateParts = [];
+        if (v.date && WEDDING_CONFIG.displayDate) curtainDateParts.push(WEDDING_CONFIG.displayDate);
+        if (v.city && WEDDING_CONFIG.city) curtainDateParts.push(WEDDING_CONFIG.city);
+        setOptionalText(document.getElementById("curtain-date"), curtainDateParts.join(" • "));
+        document.getElementById("open-invitation-btn").textContent = t.curtainButton || "Open Invitation";
+      }
+
+      // Audio Toggle Button
+      setVisible(document.getElementById("audio-toggle-btn"), v.audio);
+
+      // Navbar
+      setVisible(document.getElementById("navbar"), v.navbar);
+      document.getElementById("nav-brand").textContent = t.navBrand;
+      document.getElementById("nav-mantras-desktop").textContent = t.navMantras;
+      document.getElementById("nav-mantras-mobile").textContent = t.navMantras;
+      document.getElementById("nav-couple-desktop").textContent = t.navCouple;
+      document.getElementById("nav-couple-mobile").textContent = t.navCouple;
+      document.getElementById("nav-events-desktop").textContent = t.navEvents;
+      document.getElementById("nav-events-mobile").textContent = t.navEvents;
+      document.getElementById("nav-family-desktop").textContent = t.navFamily;
+      document.getElementById("nav-family-mobile").textContent = t.navFamily;
+      document.getElementById("nav-rsvp-desktop").textContent = t.navRsvp;
+      document.getElementById("nav-rsvp-mobile").textContent = t.navRsvpMobile;
+
+      setVisible(document.getElementById("nav-mantras-desktop"), v.mantras);
+      setVisible(document.getElementById("nav-mantras-mobile"), v.mantras);
+      setVisible(document.getElementById("nav-couple-desktop"), v.couple);
+      setVisible(document.getElementById("nav-couple-mobile"), v.couple);
+      setVisible(document.getElementById("nav-events-desktop"), v.events);
+      setVisible(document.getElementById("nav-events-mobile"), v.events);
+      setVisible(document.getElementById("nav-family-desktop"), v.family);
+      setVisible(document.getElementById("nav-family-mobile"), v.family);
+      setVisible(document.getElementById("nav-rsvp-desktop"), v.rsvp);
+      setVisible(document.getElementById("nav-rsvp-mobile"), v.rsvp);
+
+      // Hero Ornaments & Invocation
+      setVisible(document.getElementById("hero-mandala-1"), v.mandalas);
+      setVisible(document.getElementById("hero-mandala-2"), v.mandalas);
+      setVisible(document.getElementById("hero-ganesh"), v.ganesh);
+      setOptionalText(document.getElementById("hero-invocation"), t.heroInvocation);
+      setOptionalText(document.getElementById("hero-mantra"), t.heroMantra);
+      setOptionalText(document.getElementById("hero-mantra-meaning"), t.heroMantraMeaning ? `"${t.heroMantraMeaning}"` : "");
+      const hasInvocationContent = v.ganesh || Boolean(t.heroInvocation || t.heroMantra || t.heroMantraMeaning);
+      setVisible(document.getElementById("hero-invocation-block"), v.heroInvocation && hasInvocationContent);
+
+      // Hero Divider & Diya
+      setVisible(document.getElementById("hero-divider"), v.heroDivider);
+      setVisible(document.getElementById("hero-diya"), v.diya);
+      setVisible(document.getElementById("hero-divider-star"), !v.diya);
+
+      // Hero Couple Names, Hashtag, Date & City
+      setOptionalText(document.getElementById("hero-eyebrow"), t.heroEyebrow);
+      document.getElementById("hero-groom").textContent = WEDDING_CONFIG.couple.groomFirst;
+      document.getElementById("hero-bride").textContent = WEDDING_CONFIG.couple.brideFirst;
+      setOptionalText(document.getElementById("hero-hashtag"), WEDDING_CONFIG.couple.hashtag);
+
+      const showDateText = v.date && Boolean(WEDDING_CONFIG.displayDate);
+      const showCityText = v.city && Boolean(WEDDING_CONFIG.city);
+      setOptionalText(document.getElementById("hero-date"), showDateText ? WEDDING_CONFIG.displayDate : "");
+      setOptionalText(document.getElementById("hero-city"), showCityText ? WEDDING_CONFIG.city : "");
+      setVisible(document.getElementById("hero-date-city-sep"), showDateText && showCityText);
+      setVisible(document.getElementById("hero-date-city-pill"), showDateText || showCityText);
+
+      // Countdown
+      const showCd = v.countdown && Boolean(WEDDING_CONFIG.weddingDateISO);
+      setVisible(document.getElementById("hero-countdown"), showCd);
+      document.getElementById("cd-days-label").textContent = t.cdDaysLabel;
+      document.getElementById("cd-hours-label").textContent = t.cdHoursLabel;
+      document.getElementById("cd-minutes-label").textContent = t.cdMinutesLabel;
+      document.getElementById("cd-seconds-label").textContent = t.cdSecondsLabel;
+
+      // Scroll Cue (auto-points to first visible section below Hero)
+      const firstNextSection = (v.mantras && "#mantras")
+        || (v.couple && "#couple")
+        || (v.events && "#events")
+        || (v.family && "#family")
+        || (v.rsvp && "#rsvp")
+        || (v.footer && "#footer")
+        || "";
+      setVisible(document.getElementById("hero-scroll-cue"), v.scrollCue && Boolean(firstNextSection));
+      if (firstNextSection) {
+        document.getElementById("hero-scroll-link").setAttribute("href", firstNextSection);
+      }
+      setOptionalText(document.getElementById("hero-scroll-label"), t.scrollLabel);
+
+      // Mantras Section
+      setVisible(document.getElementById("mantras"), v.mantras);
+      if (v.mantras) {
+        setOptionalText(document.getElementById("mantras-eyebrow"), t.mantrasEyebrow);
+        setOptionalText(document.getElementById("mantras-title"), t.mantrasTitle);
+        const mantrasGrid = document.getElementById("mantras-grid");
+        mantrasGrid.innerHTML = WEDDING_CONFIG.mantras.map(m => `
+          <div class="royal-card rounded-2xl bg-royal-card/85 gold-border p-7 sm:p-9 text-center flex flex-col justify-center">
+            ${t.mantraSymbol ? `<span class="text-royal-gold text-xl mb-3">${escapeHtml(t.mantraSymbol)}</span>` : ""}
+            ${m.sanskrit ? `<p class="font-devanagari text-lg sm:text-xl text-royal-lightgold leading-relaxed whitespace-pre-line ${m.meaning ? "mb-4" : ""}">${escapeHtml(m.sanskrit)}</p>` : ""}
+            ${m.sanskrit && m.meaning ? `<div class="h-[1px] w-16 mx-auto bg-royal-gold/50 mb-4"></div>` : ""}
+            ${m.meaning ? `<p class="font-body italic text-sm sm:text-base text-royal-cream/85 leading-relaxed">"${escapeHtml(m.meaning)}"</p>` : ""}
+          </div>
+        `).join("");
+      }
+
+      // Couple Section
+      setVisible(document.getElementById("couple"), v.couple);
+      if (v.couple) {
+        setOptionalText(document.getElementById("couple-eyebrow"), t.coupleEyebrow);
+        setOptionalText(document.getElementById("couple-title"), t.coupleTitle);
+        setOptionalText(document.getElementById("groom-label"), t.groomLabel);
+        setOptionalText(document.getElementById("bride-label"), t.brideLabel);
+        setVisible(document.getElementById("groom-avatar-frame"), v.avatars);
+        setVisible(document.getElementById("bride-avatar-frame"), v.avatars);
+
+        document.getElementById("groom-fullname").textContent = WEDDING_CONFIG.couple.groomFull;
+        setOptionalText(document.getElementById("groom-parents"), v.parents ? WEDDING_CONFIG.couple.groomParents : "");
+        setOptionalText(document.getElementById("groom-bio"), WEDDING_CONFIG.couple.groomBio);
+        if (v.avatars) {
+          if (WEDDING_CONFIG.couple.groomPhotoUrl) {
+            document.getElementById("groom-avatar").innerHTML = `<img src="${escapeHtml(WEDDING_CONFIG.couple.groomPhotoUrl)}" alt="${escapeHtml(WEDDING_CONFIG.couple.groomFull)}" class="w-full h-full rounded-full object-cover" />`;
+          } else {
+            document.getElementById("groom-avatar").innerHTML = `<span class="script-monogram font-script text-5xl sm:text-[3.5rem] text-gold-gradient">${escapeHtml(WEDDING_CONFIG.couple.groomFirst[0] || "")}</span>`;
+          }
+        }
+
+        document.getElementById("bride-fullname").textContent = WEDDING_CONFIG.couple.brideFull;
+        setOptionalText(document.getElementById("bride-parents"), v.parents ? WEDDING_CONFIG.couple.brideParents : "");
+        setOptionalText(document.getElementById("bride-bio"), WEDDING_CONFIG.couple.brideBio);
+        if (v.avatars) {
+          if (WEDDING_CONFIG.couple.bridePhotoUrl) {
+            document.getElementById("bride-avatar").innerHTML = `<img src="${escapeHtml(WEDDING_CONFIG.couple.bridePhotoUrl)}" alt="${escapeHtml(WEDDING_CONFIG.couple.brideFull)}" class="w-full h-full rounded-full object-cover" />`;
+          } else {
+            document.getElementById("bride-avatar").innerHTML = `<span class="script-monogram font-script text-5xl sm:text-[3.5rem] text-gold-gradient">${escapeHtml(WEDDING_CONFIG.couple.brideFirst[0] || "")}</span>`;
+          }
+        }
+      }
+
+      // Events Section
+      setVisible(document.getElementById("events"), v.events);
+      if (v.events) {
+        setOptionalText(document.getElementById("events-eyebrow"), t.eventsEyebrow);
+        setOptionalText(document.getElementById("events-title"), t.eventsTitle);
+        const eventsGrid = document.getElementById("events-grid");
+        eventsGrid.innerHTML = WEDDING_CONFIG.events.map(ev => `
+          <div class="reveal royal-card rounded-2xl bg-royal-card/90 gold-border p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              ${(ev.icon || ev.date) ? `
+                <div class="flex items-center justify-between mb-4">
+                  ${ev.icon ? `<span class="text-3xl">${escapeHtml(ev.icon)}</span>` : `<span></span>`}
+                  ${ev.date ? `<span class="font-heading text-[11px] uppercase tracking-[0.2em] text-royal-gold px-3 py-1 rounded-full border border-royal-gold/40 bg-royal-dark/50">${escapeHtml(ev.date)}</span>` : ""}
+                </div>
+              ` : ""}
+              <h3 class="font-display text-2xl sm:text-3xl text-gold-gradient mb-3">${escapeHtml(ev.name)}</h3>
+              <div class="space-y-2 font-body text-base text-royal-cream/90 ${ev.mapUrl ? "mb-6" : ""}">
+                ${ev.time ? `<p>${t.eventTimeLabel ? `<strong class="text-royal-lightgold">${escapeHtml(t.eventTimeLabel)}</strong> ` : ""}${escapeHtml(ev.time)}</p>` : ""}
+                ${ev.dressCode ? `<p>${t.eventDressLabel ? `<strong class="text-royal-lightgold">${escapeHtml(t.eventDressLabel)}</strong> ` : ""}${escapeHtml(ev.dressCode)}</p>` : ""}
+                ${ev.venue ? `<p>${t.eventVenueLabel ? `<strong class="text-royal-lightgold">${escapeHtml(t.eventVenueLabel)}</strong> ` : ""}${escapeHtml(ev.venue)}</p>` : ""}
+                ${ev.address ? `<p class="text-sm text-royal-cream/75 italic">${escapeHtml(ev.address)}</p>` : ""}
+              </div>
+            </div>
+            ${ev.mapUrl ? `
+              <a href="${escapeHtml(ev.mapUrl)}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-2 font-heading text-xs uppercase tracking-[0.2em] text-royal-lightgold border border-royal-gold/70 rounded-full py-2.5 px-5 hover:bg-royal-gold hover:text-royal-dark transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+                ${escapeHtml(t.eventMapLabel || "View Location on Map")}
+              </a>
+            ` : ""}
+          </div>
+        `).join("");
+      }
+
+      // Family Section
+      setVisible(document.getElementById("family"), v.family);
+      if (v.family) {
+        setOptionalText(document.getElementById("family-eyebrow"), t.familyEyebrow);
+        setOptionalText(document.getElementById("family-title"), t.familyTitle);
+        const familyGrid = document.getElementById("family-grid");
+        familyGrid.innerHTML = WEDDING_CONFIG.family.map(f => `
+          <div class="reveal royal-card rounded-xl bg-royal-card/85 gold-border p-6 text-center">
+            <p class="font-heading text-xs uppercase tracking-[0.2em] text-royal-gold mb-3">${escapeHtml(f.role)}</p>
+            <div class="space-y-1 font-body text-base sm:text-lg text-royal-cream/95">
+              ${f.names.map(n => `<p>${escapeHtml(n)}</p>`).join("")}
+            </div>
+          </div>
+        `).join("");
+      }
+
+      // RSVP & Wishes Section
+      setVisible(document.getElementById("rsvp"), v.rsvp);
+      if (v.rsvp) {
+        setOptionalText(document.getElementById("rsvp-eyebrow"), t.rsvpEyebrow);
+        setOptionalText(document.getElementById("rsvp-title"), t.rsvpTitle);
+        setOptionalText(document.getElementById("rsvp-subtitle"), t.rsvpSubtitle);
+        document.getElementById("rsvp-name-label").textContent = t.rsvpNameLabel;
+        document.getElementById("rsvp-name").placeholder = t.rsvpNamePlaceholder;
+        document.getElementById("rsvp-status-label").textContent = t.rsvpStatusLabel;
+        const optAccept = document.getElementById("rsvp-opt-accept");
+        const optDecline = document.getElementById("rsvp-opt-decline");
+        optAccept.value = t.rsvpAcceptLabel;
+        optAccept.textContent = t.rsvpAcceptLabel;
+        optDecline.value = t.rsvpDeclineLabel;
+        optDecline.textContent = t.rsvpDeclineLabel;
+        document.getElementById("rsvp-guests-label").textContent = t.rsvpGuestsLabel;
+        document.getElementById("rsvp-events-label").textContent = t.rsvpEventsLabel;
+        document.getElementById("rsvp-message-label").textContent = t.rsvpMessageLabel;
+        document.getElementById("rsvp-message").placeholder = t.rsvpMessagePlaceholder;
+        document.getElementById("rsvp-submit-btn").textContent = t.rsvpButton;
+
+        const hasRsvpEvents = v.events && WEDDING_CONFIG.events.length > 0;
+        setVisible(document.getElementById("rsvp-events-wrapper"), hasRsvpEvents);
+        if (hasRsvpEvents) {
+          document.getElementById("rsvp-events-container").innerHTML = WEDDING_CONFIG.events.map(ev => `
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" value="${escapeHtml(ev.name)}" checked class="accent-royal-gold" />
+              <span>${escapeHtml(ev.name)}</span>
+            </label>
+          `).join("");
+        }
+
+        const rsvpGrid = document.getElementById("rsvp-grid");
+        setVisible(document.getElementById("rsvp-wishes-col"), v.wishes);
+        if (v.wishes) {
+          setOptionalText(document.getElementById("wishes-eyebrow"), t.wishesEyebrow);
+          setOptionalText(document.getElementById("wishes-title"), t.wishesTitle);
+          renderWishes();
+        } else {
+          rsvpGrid.classList.remove("max-w-5xl", "lg:grid-cols-2");
+          rsvpGrid.classList.add("max-w-xl");
+        }
+      }
+
+      // Footer Section
+      setVisible(document.getElementById("footer"), v.footer);
+      if (v.footer) {
+        setVisible(document.getElementById("footer-diya-left"), v.diya);
+        setVisible(document.getElementById("footer-diya-right"), v.diya);
+        setOptionalText(document.getElementById("footer-heading"), t.footerHeading);
+        setVisible(document.getElementById("footer-heading-row"), v.diya || Boolean(t.footerHeading));
+        setOptionalText(document.getElementById("footer-message"), t.footerMessage);
+
+        const footerContactsEl = document.getElementById("footer-contacts");
+        const hasContacts = v.contacts && WEDDING_CONFIG.contacts.length > 0;
+        setVisible(footerContactsEl, hasContacts);
+        if (hasContacts) {
+          footerContactsEl.innerHTML = WEDDING_CONFIG.contacts.map(renderContactHtml).join("");
+        }
+
+        setVisible(document.getElementById("footer-divider"), Boolean(t.footerNote));
+        setOptionalText(document.getElementById("footer-note"), t.footerNote);
+      }
+
+      // Start Scroll Observer
+      observeReveals();
+
+      // Start Countdown
+      if (showCd) {
+        startCountdown();
+      }
+
+      // Start Petals Animation
+      setVisible(document.getElementById("petals-canvas"), v.petals);
+      if (v.petals) {
+        initPetals();
+      }
+
+      // Start Lightweight Curtain Fireworks
+      if (v.curtain && v.fireworks) {
+        initFireworks();
+      }
+
+      // Generate geometric petals inside background mandala SVG
+      if (v.mandalas) {
+        const mandalaGroup = document.getElementById("mandala-petals-1");
+        if (mandalaGroup) {
+          let petalsHTML = "";
+          for (let i = 0; i < 12; i++) {
+            petalsHTML += `<ellipse cx="200" cy="70" rx="22" ry="50" transform="rotate(${i * 30} 200 200)" />`;
+          }
+          mandalaGroup.innerHTML = petalsHTML;
+        }
+      }
+    });
+
+    // ==================== ENTRANCE CURTAIN & AMBIENT AUDIO ====================
+    let audioCtx = null;
+    let customAudioEl = null;
+    let isPlaying = false;
+    let melodyTimer = null;
+
+    function playAmbientNote() {
+      if (!isPlaying || !audioCtx) return;
+      // Soft pentatonic Indian classical-inspired chime (Raag Bhupali tones: Sa, Re, Ga, Pa, Dha)
+      const frequencies = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
+      const freq = frequencies[Math.floor(Math.random() * frequencies.length)];
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.6);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 3.2);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 3.3);
+
+      melodyTimer = setTimeout(playAmbientNote, 1800 + Math.random() * 1400);
+    }
+
+    function toggleAudio(forcePlay = false) {
+      if (!WEDDING_CONFIG || !WEDDING_CONFIG.visibility.audio) return;
+      const iconOn = document.getElementById("icon-sound-on");
+      const iconOff = document.getElementById("icon-sound-off");
+
+      // Custom audio URL playback if provided
+      if (WEDDING_CONFIG.audioUrl) {
+        if (!customAudioEl) {
+          customAudioEl = new Audio(WEDDING_CONFIG.audioUrl);
+          customAudioEl.loop = true;
+          customAudioEl.volume = 0.45;
+        }
+        if (forcePlay || !isPlaying) {
+          isPlaying = true;
+          iconOn.classList.remove("hidden");
+          iconOff.classList.add("hidden");
+          customAudioEl.play().catch(() => {});
+        } else {
+          isPlaying = false;
+          iconOn.classList.add("hidden");
+          iconOff.classList.remove("hidden");
+          customAudioEl.pause();
+        }
+        return;
+      }
+
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      if (forcePlay || !isPlaying) {
+        isPlaying = true;
+        iconOn.classList.remove("hidden");
+        iconOff.classList.add("hidden");
+        clearTimeout(melodyTimer);
+        playAmbientNote();
+      } else {
+        isPlaying = false;
+        iconOn.classList.add("hidden");
+        iconOff.classList.remove("hidden");
+        clearTimeout(melodyTimer);
+      }
+    }
+
+    document.getElementById("open-invitation-btn").addEventListener("click", () => {
+      const curtain = document.getElementById("entrance-curtain");
+      curtain.classList.add("curtain-open");
+      if (fireworksController) {
+        fireworksController.stop();
+      }
+      setTimeout(() => {
+        curtain.style.display = "none";
+        if (fireworksController) {
+          fireworksController.destroy();
+        }
+      }, 1500);
+      if (WEDDING_CONFIG && WEDDING_CONFIG.visibility.audio) {
+        toggleAudio(true);
+      }
+    });
+
+    document.getElementById("audio-toggle-btn").addEventListener("click", () => toggleAudio(false));
+
+    // ==================== NAVBAR SCROLL & MOBILE MENU ====================
+    const navbar = document.getElementById("navbar");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add("bg-royal-dark/95", "backdrop-blur-md", "shadow-lg", "border-b", "border-royal-gold/30");
+      } else {
+        navbar.classList.remove("bg-royal-dark/95", "backdrop-blur-md", "shadow-lg", "border-b", "border-royal-gold/30");
+      }
+    });
+
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    });
+
+    // ==================== COUNTDOWN TIMER ====================
+    function startCountdown() {
+      const target = new Date(WEDDING_CONFIG.weddingDateISO).getTime();
+      const pad = n => String(Math.max(0, n)).padStart(2, "0");
+
+      const update = () => {
+        const now = new Date().getTime();
+        const diff = target - now;
+        if (diff <= 0) {
+          document.getElementById("cd-days").textContent = "00";
+          document.getElementById("cd-hours").textContent = "00";
+          document.getElementById("cd-minutes").textContent = "00";
+          document.getElementById("cd-seconds").textContent = "00";
+          return;
+        }
+        document.getElementById("cd-days").textContent = pad(Math.floor(diff / (1000 * 60 * 60 * 24)));
+        document.getElementById("cd-hours").textContent = pad(Math.floor((diff / (1000 * 60 * 60)) % 24));
+        document.getElementById("cd-minutes").textContent = pad(Math.floor((diff / (1000 * 60)) % 60));
+        document.getElementById("cd-seconds").textContent = pad(Math.floor((diff / 1000) % 60));
+      };
+      update();
+      setInterval(update, 1000);
+    }
+
+    // ==================== SCROLL REVEAL OBSERVER ====================
+    function observeReveals() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    }
+
+    // ==================== FLOATING MARIGOLD & ROSE PETALS ====================
+    function initPetals() {
+      const canvas = document.getElementById("petals-canvas");
+      const ctx = canvas.getContext("2d");
+      let w, h;
+      const petals = [];
+      const activeTheme = THEMES[WEDDING_CONFIG && WEDDING_CONFIG.theme] || THEMES.burgundy;
+      const colors = activeTheme.petals;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      for (let i = 0; i < 28; i++) {
+        petals.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          size: 4 + Math.random() * 6,
+          speedY: 0.6 + Math.random() * 1.1,
+          speedX: (Math.random() - 0.5) * 0.7,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.03,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of petals) {
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(p.y * 0.01) * 0.4;
+          p.angle += p.spin;
+          if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; }
+          if (p.x > w + 20) p.x = -20;
+          if (p.x < -20) p.x = w + 20;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    // ==================== LIGHTWEIGHT CURTAIN FIREWORKS ====================
+    let fireworksController = null;
+
+    function initFireworks() {
+      const canvas = document.getElementById("fireworks-canvas");
+      const ctx = canvas.getContext("2d");
+      let w = 0;
+      let h = 0;
+      let rafId = null;
+      let ambientTimer = null;
+      let initialTimers = [];
+      let stopped = false;
+      let sideToggle = 0;
+
+      const rockets = [];
+      const sparks = [];
+      const activeTheme = THEMES[WEDDING_CONFIG && WEDDING_CONFIG.theme] || THEMES.burgundy;
+      const palette = activeTheme.fireworks || ["#FFE87C", "#FFFFFF", "#FFF4C2"];
+      const coreColor = activeTheme.fireworkCore || "#FFFFFF";
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      function pickColor() {
+        return palette[Math.floor(Math.random() * palette.length)];
+      }
+
+      function createBurst(x, y, baseColor) {
+        const accentColor = pickColor();
+        const count = 32;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+          const speed = 1.2 + Math.random() * 1.9;
+          sparks.push({
+            x,
+            y,
+            px: x,
+            py: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: 0.0085 + Math.random() * 0.0055,
+            size: 2.0 + Math.random() * 1.2,
+            color: i % 3 === 0 ? accentColor : baseColor
+          });
+        }
+        if (Math.random() < 0.5) {
+          const innerCount = 14;
+          for (let i = 0; i < innerCount; i++) {
+            const angle = (Math.PI * 2 * i) / innerCount;
+            const speed = 0.7 + Math.random() * 0.7;
+            sparks.push({
+              x,
+              y,
+              px: x,
+              py: y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              alpha: 0.95,
+              decay: 0.010 + Math.random() * 0.005,
+              size: 1.8 + Math.random() * 0.8,
+              color: coreColor
+            });
+          }
+        }
+      }
+
+      function launchOnSide(sideIndex) {
+        if (stopped || rockets.length >= 4 || sparks.length > 200) return;
+        const isLeft = sideIndex % 2 === 0;
+        const isMobile = w < 640;
+        const tx = isLeft
+          ? w * (isMobile ? 0.15 + Math.random() * 0.2 : 0.10 + Math.random() * 0.20)
+          : w * (isMobile ? 0.65 + Math.random() * 0.2 : 0.70 + Math.random() * 0.20);
+        const ty = h * (isMobile ? 0.10 + Math.random() * 0.12 : 0.14 + Math.random() * 0.32);
+        const startX = tx + (isLeft ? -30 : 30) + (Math.random() - 0.5) * 40;
+        const startY = h + 10;
+        const frames = 44 + Math.floor(Math.random() * 12);
+        const gravity = 0.032;
+        const vx = (tx - startX) / frames;
+        const vy = (ty - startY - 0.5 * gravity * frames * frames) / frames;
+
+        rockets.push({
+          x: startX,
+          y: startY,
+          px: startX,
+          py: startY,
+          vx,
+          vy,
+          gravity,
+          framesLeft: frames,
+          color: pickColor()
+        });
+      }
+
+      // Launch 4 graceful staggered fireworks framing the entrance card
+      initialTimers.push(setTimeout(() => launchOnSide(0), 300));
+      initialTimers.push(setTimeout(() => launchOnSide(1), 950));
+      initialTimers.push(setTimeout(() => launchOnSide(2), 1650));
+      initialTimers.push(setTimeout(() => launchOnSide(3), 2400));
+      sideToggle = 4;
+
+      function scheduleNext() {
+        if (stopped) return;
+        ambientTimer = setTimeout(() => {
+          if (!stopped && !document.hidden) {
+            launchOnSide(sideToggle++);
+            if (Math.random() < 0.4) {
+              initialTimers.push(setTimeout(() => launchOnSide(sideToggle++), 600));
+            }
+          }
+          scheduleNext();
+        }, 1800 + Math.random() * 1000);
+      }
+      scheduleNext();
+
+      function animateFireworks() {
+        ctx.clearRect(0, 0, w, h);
+        ctx.lineCap = "round";
+
+        // Update & draw rising rockets (zero shadowBlur for silky 60fps)
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.px = r.x;
+          r.py = r.y;
+          r.x += r.vx;
+          r.y += r.vy;
+          r.vy += r.gravity;
+          r.framesLeft--;
+
+          ctx.globalAlpha = 0.92;
+          ctx.strokeStyle = r.color;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(r.x - r.vx * 2.5, r.y - r.vy * 2.5);
+          ctx.lineTo(r.x, r.y);
+          ctx.stroke();
+
+          if (r.framesLeft <= 0) {
+            createBurst(r.x, r.y, r.color);
+            rockets.splice(i, 1);
+          }
+        }
+
+        // Update & draw crisp lightweight sparks with graceful slow-mo trails
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.px = s.x;
+          s.py = s.y;
+          s.vx *= 0.978;
+          s.vy *= 0.978;
+          s.vy += 0.022;
+          s.x += s.vx;
+          s.y += s.vy;
+          s.alpha -= s.decay;
+
+          if (s.alpha <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+
+          ctx.globalAlpha = s.alpha;
+          ctx.strokeStyle = s.color;
+          ctx.lineWidth = s.size;
+          ctx.beginPath();
+          ctx.moveTo(s.x - s.vx * 3.4, s.y - s.vy * 3.4);
+          ctx.lineTo(s.x, s.y);
+          ctx.stroke();
+        }
+
+        ctx.globalAlpha = 1;
+
+        // Halt loop automatically once stopped and all sparks have faded
+        if (stopped && rockets.length === 0 && sparks.length === 0) {
+          rafId = null;
+          return;
+        }
+        rafId = requestAnimationFrame(animateFireworks);
+      }
+
+      rafId = requestAnimationFrame(animateFireworks);
+
+      fireworksController = {
+        stop() {
+          stopped = true;
+          clearTimeout(ambientTimer);
+          initialTimers.forEach(t => clearTimeout(t));
+          initialTimers = [];
+        },
+        destroy() {
+          this.stop();
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          window.removeEventListener("resize", resize);
+          ctx.clearRect(0, 0, w, h);
+        }
+      };
+    }
+
+    // ==================== RSVP FORM & LOCALSTORAGE WISHES WALL ====================
+    function getWishes() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : sessionWishes;
+      } catch (e) {
+        return sessionWishes;
+      }
+    }
+
+    function renderWishes() {
+      const wall = document.getElementById("wishes-wall");
+      const wishes = getWishes();
+      if (!wishes || wishes.length === 0) {
+        const emptyMsg = WEDDING_CONFIG.texts.wishesEmpty;
+        wall.innerHTML = emptyMsg ? `
+          <div class="rounded-xl bg-royal-card/85 gold-border p-6 text-center">
+            <p class="font-body italic text-royal-cream/80 text-base">
+              ${escapeHtml(emptyMsg)}
+            </p>
+          </div>
+        ` : "";
+        return;
+      }
+
+      wall.innerHTML = wishes.map(w => `
+        <div class="rounded-xl bg-royal-card/85 gold-border p-5">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h4 class="font-heading text-sm text-royal-lightgold font-semibold">${escapeHtml(w.name)}</h4>
+            <span class="text-[10px] font-heading uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-royal-dark border border-royal-gold/40 text-royal-gold">
+              ${escapeHtml(w.status)} (${escapeHtml(w.guests)})
+            </span>
+          </div>
+          <p class="font-body italic text-royal-cream/90 text-base leading-relaxed">"${escapeHtml(w.message)}"</p>
+        </div>
+      `).join("");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "pointer-events-none");
+      setTimeout(() => toast.classList.add("opacity-0", "pointer-events-none"), 3500);
+    }
+
+    document.getElementById("rsvp-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("rsvp-name").value.trim();
+      const status = document.getElementById("rsvp-status").value;
+      const guests = parseInt(document.getElementById("rsvp-guests").value, 10) || 1;
+      const message = document.getElementById("rsvp-message").value.trim();
+
+      if (!name || !message) return;
+
+      const wishes = getWishes();
+      wishes.unshift({ name, status, guests, message });
+      sessionWishes = wishes;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
+      } catch (err) {
+        // Silently ignore storage quota issues
+      }
+
+      if (WEDDING_CONFIG.visibility.wishes) {
+        renderWishes();
+      }
+      e.target.reset();
+      showToast(WEDDING_CONFIG.texts.rsvpToast || "Thank you! Your RSVP & Blessing have been added.");
+    });
+  </script>
+</body>
+</html>

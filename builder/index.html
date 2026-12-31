@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Indian Wedding Invitation Builder</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Inter:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            studio: {
+              bg: '#2A0306',
+              surface: '#3B060B',
+              card: '#490910',
+              input: '#220204',
+              gold: '#D4AF37',
+              lightgold: '#F3E5AB',
+              darkgold: '#B8860B',
+              ivory: '#FFFDF7',
+              cream: '#F5EBD6',
+            }
+          },
+          fontFamily: {
+            display: ['"Cinzel Decorative"', '"Cinzel"', 'serif'],
+            heading: ['"Cinzel"', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            devanagari: ['"Noto Serif Devanagari"', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #2A0306;
+      color: #FFFDF7;
+      font-family: 'Inter', system-ui, sans-serif;
+      background-image:
+        radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+        radial-gradient(rgba(212, 175, 55, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 30%, #B38728 60%, #FBF5B7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-card {
+      background: rgba(59, 6, 11, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .field-input {
+      width: 100%;
+      background: rgba(34, 2, 4, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 0.5rem;
+      padding: 0.55rem 0.75rem;
+      color: #FFFDF7;
+      font-size: 0.875rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-input::placeholder {
+      color: rgba(245, 235, 214, 0.36);
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: #D4AF37;
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #F3E5AB;
+      margin-bottom: 0.3rem;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #B8860B 0%, #D4AF37 50%, #F3E5AB 100%);
+      color: #2A0306;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.35);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: #F3E5AB;
+      background: rgba(34, 2, 4, 0.55);
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.16);
+      border-color: #F3E5AB;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .switch input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-track {
+      width: 2.5rem;
+      height: 1.35rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 9999px;
+      position: relative;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 9999px;
+      background: #F5EBD6;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .switch input:checked + .switch-track {
+      background: linear-gradient(135deg, #B8860B, #D4AF37);
+      border-color: #F3E5AB;
+    }
+
+    .switch input:checked + .switch-track .switch-thumb {
+      transform: translateX(1.12rem);
+      background: #2A0306;
+    }
+
+    .section-disabled {
+      opacity: 0.45;
+      pointer-events: none;
+      filter: grayscale(0.25);
+    }
+
+    /* Theme swatch active ring */
+    .theme-card.active {
+      border-color: #F3E5AB !important;
+      box-shadow: 0 0 0 2px rgba(243, 229, 171, 0.45), 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #1D0103; }
+    ::-webkit-scrollbar-thumb { background: #8E6510; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+  </style>
+</head>
+<body class="min-h-screen antialiased pb-24 lg:pb-12">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="border-b border-studio-gold/30 bg-[#1F0204]/90 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full border border-studio-gold/70 bg-studio-bg flex items-center justify-center shrink-0">
+          <span class="font-devanagari text-xl text-gold-gradient font-bold">ॐ</span>
+        </div>
+        <div>
+          <h1 class="font-display text-lg sm:text-xl text-gold-gradient leading-tight">Royal Invitation Builder</h1>
+          <p class="text-[11px] text-studio-cream/70">Customize sections, themes &amp; effects — share via a single URL</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-import-open" type="button" class="btn-outline text-xs px-3 py-1.5 rounded-full cursor-pointer">
+          Import Existing URL
+        </button>
+        <button id="btn-open-preview-top" type="button" class="btn-outline text-xs px-3 py-1.5 rounded-full cursor-pointer">
+          Preview ↗
+        </button>
+        <button id="btn-copy-top" type="button" class="btn-gold text-xs px-4 py-1.5 rounded-full cursor-pointer">
+          Copy Share Link
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== QUICK PRESETS BAR ==================== -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-2">
+    <div class="gold-card rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-xs font-heading uppercase tracking-widest text-studio-gold mr-1">Quick Presets:</span>
+        <button type="button" data-preset="royal" class="btn-outline text-xs px-3 py-1 rounded-full cursor-pointer">👑 Full Royal Wedding</button>
+        <button type="button" data-preset="haldi" class="btn-outline text-xs px-3 py-1 rounded-full cursor-pointer">🌼 Haldi &amp; Mehendi</button>
+        <button type="button" data-preset="minimal" class="btn-outline text-xs px-3 py-1 rounded-full cursor-pointer">✨ Minimal Save-the-Date</button>
+      </div>
+      <span class="text-[11px] text-studio-cream/65">Pre-filled with smart defaults — edit only what you need!</span>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN TWO-COLUMN WORKSPACE ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- LEFT COLUMN: CUSTOMIZATION FORM (7 cols) -->
+    <div class="lg:col-span-7 space-y-5" id="builder-form">
+
+      <!-- 1. COUPLE, DATE & LOCATION -->
+      <section class="gold-card rounded-2xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-studio-gold/25 flex items-center justify-between gap-3 bg-[#310408]/80">
+          <div>
+            <p class="font-heading text-[10px] uppercase tracking-[0.22em] text-studio-gold">Step 1 · Essentials</p>
+            <h2 class="font-heading text-base sm:text-lg text-studio-lightgold">Couple, Date &amp; Location</h2>
+          </div>
+          <span class="text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-studio-gold/15 border border-studio-gold/40 text-studio-lightgold">Required</span>
+        </div>
+
+        <div class="p-5 space-y-5">
+          <!-- Names & Hashtag -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="field-label" for="f-groom">Groom's Full Name *</label>
+              <input id="f-groom" type="text" class="field-input" placeholder="e.g., Groom Full Name" />
+            </div>
+            <div>
+              <label class="field-label" for="f-bride">Bride's Full Name *</label>
+              <input id="f-bride" type="text" class="field-input" placeholder="e.g., Bride Full Name" />
+            </div>
+            <div>
+              <label class="field-label" for="f-groomFirst">Groom's Display / First Name <span class="text-studio-cream/45 normal-case">(optional)</span></label>
+              <input id="f-groomFirst" type="text" class="field-input" placeholder="Auto from full name" />
+            </div>
+            <div>
+              <label class="field-label" for="f-brideFirst">Bride's Display / First Name <span class="text-studio-cream/45 normal-case">(optional)</span></label>
+              <input id="f-brideFirst" type="text" class="field-input" placeholder="Auto from full name" />
+            </div>
+          </div>
+
+          <!-- Date, Location & Hashtag -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-studio-gold/15">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="field-label !mb-0" for="f-date">Wedding Date &amp; Time</label>
+                <label class="inline-flex items-center gap-1.5 text-[11px] text-studio-cream/75 cursor-pointer">
+                  <input id="t-showDate" type="checkbox" checked class="accent-[#D4AF37]" /> Show date
+                </label>
+              </div>
+              <input id="f-date" type="datetime-local" class="field-input" />
+              <p class="text-[11px] text-studio-cream/55 mt-1">Powers the live countdown &amp; formatted date.</p>
+            </div>
+            <div>
+              <label class="field-label" for="f-displayDate">Custom Display Date <span class="text-studio-cream/45 normal-case">(optional)</span></label>
+              <input id="f-displayDate" type="text" class="field-input" placeholder="Auto-formatted (e.g., Sunday, 21st Nov 2027)" />
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="field-label !mb-0" for="f-city">Wedding City / Location</label>
+                <label class="inline-flex items-center gap-1.5 text-[11px] text-studio-cream/75 cursor-pointer">
+                  <input id="t-city" type="checkbox" checked class="accent-[#D4AF37]" /> Show
+                </label>
+              </div>
+              <input id="f-city" type="text" class="field-input" placeholder="e.g., City, State" />
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="field-label !mb-0" for="f-hashtag">Wedding Hashtag</label>
+                <label class="inline-flex items-center gap-1.5 text-[11px] text-studio-cream/75 cursor-pointer">
+                  <input id="t-hashtag" type="checkbox" checked class="accent-[#D4AF37]" /> Show
+                </label>
+              </div>
+              <input id="f-hashtag" type="text" class="field-input" placeholder="#GroomWedsBride" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. THE ROYAL COUPLE CARDS -->
+      <section class="gold-card rounded-2xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-studio-gold/25 flex items-center justify-between gap-3 bg-[#310408]/80">
+          <div>
+            <p class="font-heading text-[10px] uppercase tracking-[0.22em] text-studio-gold">Step 2 · Couple Cards</p>
+            <h2 class="font-heading text-base sm:text-lg text-studio-lightgold">The Royal Couple Section</h2>
+          </div>
+          <label class="switch" title="Show or hide The Royal Couple section">
+            <input id="t-couple" type="checkbox" checked />
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </label>
+        </div>
+
+        <div id="body-couple" class="p-5 space-y-4">
+          <div class="flex flex-wrap items-center gap-5 text-xs text-studio-cream/85 pb-2 border-b border-studio-gold/15">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="t-parents" type="checkbox" checked class="accent-[#D4AF37]" /> Show Parents Lines
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="t-avatars" type="checkbox" checked class="accent-[#D4AF37]" /> Show Monogram / Photo Circles
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-3 p-3.5 rounded-xl bg-studio-input/50 border border-studio-gold/20">
+              <p class="font-heading text-xs uppercase tracking-widest text-studio-gold">Groom Details</p>
+              <div id="wrap-groomParents">
+                <label class="field-label" for="f-groomParents">Groom's Parents</label>
+                <input id="f-groomParents" type="text" class="field-input" placeholder="Beloved son of Shri ... & Smt. ..." />
+              </div>
+              <div>
+                <label class="field-label" for="f-groomBio">Short Bio <span class="text-studio-cream/45 normal-case">(optional)</span></label>
+                <textarea id="f-groomBio" rows="2" class="field-input resize-none" placeholder="Leave blank to hide"></textarea>
+              </div>
+              <div>
+                <label class="field-label" for="f-groomPhoto">Photo URL <span class="text-studio-cream/45 normal-case">(optional)</span></label>
+                <input id="f-groomPhoto" type="url" class="field-input" placeholder="https://... (uses initial if empty)" />
+              </div>
+            </div>
+
+            <div class="space-y-3 p-3.5 rounded-xl bg-studio-input/50 border border-studio-gold/20">
+              <p class="font-heading text-xs uppercase tracking-widest text-studio-gold">Bride Details</p>
+              <div id="wrap-brideParents">
+                <label class="field-label" for="f-brideParents">Bride's Parents</label>
+                <input id="f-brideParents" type="text" class="field-input" placeholder="Beloved daughter of Shri ... & Smt. ..." />
+              </div>
+              <div>
+                <label class="field-label" for="f-brideBio">Short Bio <span class="text-studio-cream/45 normal-case">(optional)</span></label>
+                <textarea id="f-brideBio" rows="2" class="field-input resize-none" placeholder="Leave blank to hide"></textarea>
+              </div>
+              <div>
+                <label class="field-label" for="f-bridePhoto">Photo URL <span class="text-studio-cream/45 normal-case">(optional)</span></label>
+                <input id="f-bridePhoto" type="url" class="field-input" placeholder="https://... (uses initial if empty)" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. WEDDING EVENTS / ITINERARY -->
+      <section class="gold-card rounded-2xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-studio-gold/25 flex items-center justify-between gap-3 bg-[#310408]/80">
+          <div>
+            <p class="font-heading text-[10px] uppercase tracking-[0.22em] text-studio-gold">Step 3 · Schedule</p>
+            <h2 class="font-heading text-base sm:text-lg text-studio-lightgold">Wedding Events &amp; Itinerary</h2>
+          </div>
+          <label class="switch" title="Show or hide Events section">
+            <input id="t-events" type="checkbox" checked />
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </label>
+        </div>
+
+        <div id="body-events" class="p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-studio-gold/15">
+            <label class="inline-flex items-center gap-2 text-xs text-studio-cream/85 cursor-pointer">
+              <input id="t-eventMaps" type="checkbox" checked class="accent-[#D4AF37]" /> Show Map Buttons (when a Map URL is provided)
+            </label>
+            <button id="btn-add-event" type="button" class="btn-outline text-xs px-3 py-1.5 rounded-full cursor-pointer">
+              + Add Event
+            </button>
+          </div>
+
+          <div id="events-list" class="space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- 4. FAMILY MEMBERS -->
+      <section class="gold-card rounded-2xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-studio-gold/25 flex items-center justify-between gap-3 bg-[#310408]/80">
+          <div>
+            <p class="font-heading text-[10px] uppercase tracking-[0.22em] text-studio-gold">Step 4 · Compliments</p>
+            <h2 class="font-heading text-base sm:text-lg text-studio-lightgold">Family Members Section</h2>
+          </div>
+          <label class="switch" title="Show or hide Family section">
+            <input id="t-family" type="checkbox" checked />
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </label>
+        </div>
+
+        <div id="body-family" class="p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-studio-gold/15">
+            <p class="text-xs text-studio-cream/70">Group family members by role. Put each member/line on a new line.</p>
+            <button id="btn-add-family" type="button" class="btn-outline text-xs px-3 py-1.5 rounded-full cursor-pointer shrink-0">
+              + Add Group
+            </button>
+          </div>
+          <div id="family-list" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- 5. SACRED MANTRAS -->
+      <section class="gold-card rounded-2xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-studio-gold/25 flex items-center justify-between gap-3 bg-[#310408]/80">
+          <div>
+            <p class="font-heading text-[10px] uppercase tracking-[0.22em] text-studio-gold">Step 5 · Vedic Blessings</p>
+            <h2 class="font-heading text-base sm:text-lg text-studio-lightgold">Sacred Mantras Section</h2>
+          </div>
+          <label class="switch" title="Show or hide Sacred Mantras section">
+            <input id="t-mantras" type="checkbox" checked />
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </label>
+        </div>
+
+        <div id="body-mantras" class="p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-studio-gold/15">
+            <label class="inline-flex items-center gap-2 text-xs text-studio-cream/85 cursor-pointer">
+              <input id="t-customMantras" type="checkbox" class="accent-[#D4AF37]" /> Customize mantras <span class="text-studio-cream/50">(unchecked = built-in Vedic defaults)</span>
+            </label>
+            <button id="btn-add-mantra" type="button" class="btn-outline text-xs px-3 py-1.5 rounded-full cursor-pointer hidden">
+              + Add Mantra
+            </button>
+          </div>
+          <p id="mantras-default-note" class="text-xs italic text-studio-cream/65">
+            Using the built-in auspicious Vishnu &amp; Vedic Saptapadi wedding mantras. Check "Customize mantras" to replace them.
+          </p>
+          <div id="mantras-list" class="space-y-3 hidden"></div>
+        </div>
+      </section>
+
+      <!-- 6. RSVP & WISHES WALL -->
+      <section class="gold-card rounded-2xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-studio-gold/25 flex items-center justify-between gap-3 bg-[#310408]/80">
+          <div>
+            <p class="font-heading text-[10px] uppercase tracking-[0.22em] text-studio-gold">Step 6 · Responses</p>
+            <h2 class="font-heading text-base sm:text-lg text-studio-lightgold">RSVP &amp; Wishes Wall</h2>
+          </div>
+          <label class="switch" title="Show or hide RSVP section">
+            <input id="t-rsvp" type="checkbox" checked />
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </label>
+        </div>
+
+        <div id="body-rsvp" class="p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-studio-gold/15">
+            <label class="inline-flex items-center gap-2 text-xs text-studio-cream/85 cursor-pointer">
+              <input id="t-wishes" type="checkbox" checked class="accent-[#D4AF37]" /> Show Wishes &amp; Blessings Wall
+            </label>
+            <button id="btn-add-wish" type="button" class="btn-outline text-xs px-3 py-1.5 rounded-full cursor-pointer">
+              + Pre-load Wish
+            </button>
+          </div>
+          <p class="text-xs text-studio-cream/65">Guests can submit RSVPs &amp; blessings on the page. Optionally pre-load initial wishes below:</p>
+          <div id="wishes-list" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- 7. FOOTER & HOST CONTACTS -->
+      <section class="gold-card rounded-2xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-studio-gold/25 flex items-center justify-between gap-3 bg-[#310408]/80">
+          <div>
+            <p class="font-heading text-[10px] uppercase tracking-[0.22em] text-studio-gold">Step 7 · Footer &amp; Contacts</p>
+            <h2 class="font-heading text-base sm:text-lg text-studio-lightgold">Host Contacts &amp; Footer</h2>
+          </div>
+          <label class="switch" title="Show or hide Footer">
+            <input id="t-footer" type="checkbox" checked />
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </label>
+        </div>
+
+        <div id="body-footer" class="p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-studio-gold/15">
+            <label class="inline-flex items-center gap-2 text-xs text-studio-cream/85 cursor-pointer">
+              <input id="t-contacts" type="checkbox" checked class="accent-[#D4AF37]" /> Show Host Contacts (Phone, Email, or WhatsApp URL)
+            </label>
+            <button id="btn-add-contact" type="button" class="btn-outline text-xs px-3 py-1.5 rounded-full cursor-pointer">
+              + Add Contact
+            </button>
+          </div>
+          <div id="contacts-list" class="space-y-3"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-studio-gold/15">
+            <div class="sm:col-span-2">
+              <label class="field-label" for="f-footerHeading">Footer Blessing Heading</label>
+              <input id="f-footerHeading" type="text" class="field-input font-devanagari" placeholder="॥ आपकी उपस्थिति हमारे लिए अमूल्य है ॥ (or 'false' to hide)" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="field-label" for="f-footerMessage">Footer Closing Message</label>
+              <input id="f-footerMessage" type="text" class="field-input" placeholder="Default royal blessing message (or 'false' to hide)" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="field-label" for="f-footerNote">Footer Bottom Note</label>
+              <input id="f-footerNote" type="text" class="field-input" placeholder="Auto: Made with Love for #Hashtag (or 'false' to hide)" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. ADVANCED SETTINGS: THEMES, EFFECTS & CUSTOM LABELS -->
+      <section class="gold-card rounded-2xl overflow-hidden border-studio-gold/55">
+        <button id="btn-toggle-advanced" type="button" class="w-full px-5 py-4 flex items-center justify-between gap-3 bg-[#34050A] hover:bg-[#3F070D] transition-colors cursor-pointer text-left">
+          <div>
+            <p class="font-heading text-[10px] uppercase tracking-[0.22em] text-studio-gold">Step 8 · Styling &amp; Fine Control</p>
+            <h2 class="font-heading text-base sm:text-lg text-studio-lightgold">Advanced Settings (Themes, Effects &amp; Custom Text)</h2>
+          </div>
+          <span id="advanced-chevron" class="text-studio-gold text-sm transition-transform duration-200 rotate-180">▼</span>
+        </button>
+
+        <div id="body-advanced" class="p-5 space-y-6 border-t border-studio-gold/25">
+          <!-- Theme Picker -->
+          <div>
+            <p class="field-label mb-2.5">Invitation Theme</p>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" id="theme-picker">
+              <button type="button" data-theme="burgundy" class="theme-card active rounded-xl p-2.5 border border-studio-gold/30 bg-[#3A0303] text-left cursor-pointer transition-all">
+                <div class="flex gap-1 mb-2">
+                  <span class="w-4 h-4 rounded-full bg-[#4A0404] border border-white/20"></span>
+                  <span class="w-4 h-4 rounded-full bg-[#D4AF37]"></span>
+                </div>
+                <p class="text-xs font-semibold text-[#FFFDF7]">Burgundy</p>
+                <p class="text-[10px] text-[#F3E5AB]/80">Classic Royal</p>
+              </button>
+              <button type="button" data-theme="emerald" class="theme-card rounded-xl p-2.5 border border-studio-gold/30 bg-[#05241B] text-left cursor-pointer transition-all">
+                <div class="flex gap-1 mb-2">
+                  <span class="w-4 h-4 rounded-full bg-[#062C22] border border-white/20"></span>
+                  <span class="w-4 h-4 rounded-full bg-[#D4AF37]"></span>
+                </div>
+                <p class="text-xs font-semibold text-[#F8FBF7]">Emerald</p>
+                <p class="text-[10px] text-[#F5E6B8]/80">Royal Palace</p>
+              </button>
+              <button type="button" data-theme="sapphire" class="theme-card rounded-xl p-2.5 border border-studio-gold/30 bg-[#08132B] text-left cursor-pointer transition-all">
+                <div class="flex gap-1 mb-2">
+                  <span class="w-4 h-4 rounded-full bg-[#0B1836] border border-white/20"></span>
+                  <span class="w-4 h-4 rounded-full bg-[#E2C275]"></span>
+                </div>
+                <p class="text-xs font-semibold text-[#F7FAFF]">Sapphire</p>
+                <p class="text-[10px] text-[#F7EBC6]/80">Midnight Star</p>
+              </button>
+              <button type="button" data-theme="ivory" class="theme-card rounded-xl p-2.5 border border-studio-gold/30 bg-[#FAF3E6] text-left cursor-pointer transition-all">
+                <div class="flex gap-1 mb-2">
+                  <span class="w-4 h-4 rounded-full bg-[#FFFBF4] border border-black/15"></span>
+                  <span class="w-4 h-4 rounded-full bg-[#7A1C2C]"></span>
+                </div>
+                <p class="text-xs font-semibold text-[#401218]">Ivory</p>
+                <p class="text-[10px] text-[#761C2A]/85">Rose &amp; Pearl</p>
+              </button>
+              <button type="button" data-theme="haldi" class="theme-card rounded-xl p-2.5 border border-studio-gold/30 bg-[#FEF6D4] text-left cursor-pointer transition-all">
+                <div class="flex gap-1 mb-2">
+                  <span class="w-4 h-4 rounded-full bg-[#F9E08C] border border-black/15"></span>
+                  <span class="w-4 h-4 rounded-full bg-[#C26A0A]"></span>
+                </div>
+                <p class="text-xs font-semibold text-[#4A2408]">Haldi</p>
+                <p class="text-[10px] text-[#9A3E0C]/85">Marigold Sun</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Visual Effects & Ornaments -->
+          <div class="pt-4 border-t border-studio-gold/20">
+            <p class="field-label mb-3">Visual Effects, Ornaments &amp; UI Elements</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs text-studio-cream/90">
+              <label class="flex items-center gap-2 p-2.5 rounded-lg bg-studio-input/60 border border-studio-gold/20 cursor-pointer">
+                <input id="t-curtain" type="checkbox" checked class="accent-[#D4AF37]" /> Entrance Curtain
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-lg bg-studio-input/60 border border-studio-gold/20 cursor-pointer">
+                <input id="t-fireworks" type="checkbox" checked class="accent-[#D4AF37]" /> Curtain Fireworks
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-lg bg-studio-input/60 border border-studio-gold/20 cursor-pointer">
+                <input id="t-ganesh" type="checkbox" checked class="accent-[#D4AF37]" /> Shree Ganesh Ji
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-lg bg-studio-input/60 border border-studio-gold/20 cursor-pointer">
+                <input id="t-diya" type="checkbox" checked class="accent-[#D4AF37]" /> Animated Diyas
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-lg bg-studio-input/60 border border-studio-gold/20 cursor-pointer">
+                <input id="t-petals" type="checkbox" checked class="accent-[#D4AF37]" /> Floating Petals
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-lg bg-studio-input/60 border border-studio-gold/20 cursor-pointer">
+                <input id="t-mandalas" type="checkbox" checked class="accent-[#D4AF37]" /> Spinning Mandalas
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-lg bg-studio-input/60 border border-studio-gold/20 cursor-pointer">
+                <input id="t-audio" type="checkbox" checked class="accent-[#D4AF37]" /> Ambient Audio
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-lg bg-studio-input/60 border border-studio-gold/20 cursor-pointer">
+                <input id="t-countdown" type="checkbox" checked class="accent-[#D4AF37]" /> Countdown Timer
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-lg bg-studio-input/60 border border-studio-gold/20 cursor-pointer">
+                <input id="t-navbar" type="checkbox" checked class="accent-[#D4AF37]" /> Top Navbar
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-lg bg-studio-input/60 border border-studio-gold/20 cursor-pointer">
+                <input id="t-heroInvocation" type="checkbox" checked class="accent-[#D4AF37]" /> Hero Mantra Block
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-lg bg-studio-input/60 border border-studio-gold/20 cursor-pointer">
+                <input id="t-heroDivider" type="checkbox" checked class="accent-[#D4AF37]" /> Hero Divider
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-lg bg-studio-input/60 border border-studio-gold/20 cursor-pointer">
+                <input id="t-scrollCue" type="checkbox" checked class="accent-[#D4AF37]" /> Scroll Cue
+              </label>
+            </div>
+          </div>
+
+          <!-- Audio URL & URL Encoding -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-studio-gold/20">
+            <div>
+              <label class="field-label" for="f-audioUrl">Custom Music URL <span class="text-studio-cream/45 normal-case">(optional)</span></label>
+              <input id="f-audioUrl" type="url" class="field-input" placeholder="https://.../shehnai.mp3 (default: built-in chime)" />
+            </div>
+            <div>
+              <label class="field-label" for="f-urlMode">Share Link Format</label>
+              <select id="f-urlMode" class="field-input">
+                <option value="readable">Readable Query Params (?groom=...&amp;theme=...)</option>
+                <option value="base64">Compact Encoded Link (?data=... — hides raw text)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Custom Text & Copy Overrides (nested collapsible) -->
+          <details class="rounded-xl bg-studio-input/55 border border-studio-gold/25 overflow-hidden">
+            <summary class="px-4 py-3 text-xs font-heading uppercase tracking-widest text-studio-lightgold cursor-pointer select-none hover:bg-studio-gold/10">
+              Custom Headings, Invocations &amp; Button Labels (Optional Overrides)
+            </summary>
+            <div class="p-4 space-y-4 border-t border-studio-gold/20">
+              <p class="text-[11px] text-studio-cream/65">Leave blank to keep the traditional default text. Type <code class="px-1 py-0.5 rounded bg-black/40 text-studio-lightgold">false</code> to hide any specific line.</p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="field-label" for="f-pageTitle">Browser Tab Title</label>
+                  <input id="f-pageTitle" type="text" class="field-input" placeholder="Royal Indian Wedding Invitation | ..." />
+                </div>
+                <div>
+                  <label class="field-label" for="f-curtainSubtitle">Curtain Subtitle</label>
+                  <input id="f-curtainSubtitle" type="text" class="field-input" placeholder="Royal Wedding Invitation" />
+                </div>
+                <div>
+                  <label class="field-label" for="f-curtainInvocation">Curtain Invocation</label>
+                  <input id="f-curtainInvocation" type="text" class="field-input font-devanagari" placeholder="॥ श्री गणेशाय नमः ॥" />
+                </div>
+                <div>
+                  <label class="field-label" for="f-curtainButton">Curtain Button Text</label>
+                  <input id="f-curtainButton" type="text" class="field-input" placeholder="Open Invitation" />
+                </div>
+                <div>
+                  <label class="field-label" for="f-heroInvocation">Hero Invocation Line</label>
+                  <input id="f-heroInvocation" type="text" class="field-input font-devanagari" placeholder="॥ ॐ श्री गणेशाय नमः ॥" />
+                </div>
+                <div>
+                  <label class="field-label" for="f-heroEyebrow">Hero Eyebrow</label>
+                  <input id="f-heroEyebrow" type="text" class="field-input" placeholder="Together with their families" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="field-label" for="f-heroMantra">Hero Mantra (Sanskrit / Text)</label>
+                  <input id="f-heroMantra" type="text" class="field-input font-devanagari" placeholder="वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ। ..." />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="field-label" for="f-heroMantraMeaning">Hero Mantra Translation</label>
+                  <input id="f-heroMantraMeaning" type="text" class="field-input" placeholder="O Lord Ganesha of curved trunk..." />
+                </div>
+                <div>
+                  <label class="field-label" for="f-mantrasTitle">Mantras Section Title</label>
+                  <input id="f-mantrasTitle" type="text" class="field-input" placeholder="Sacred Mantras" />
+                </div>
+                <div>
+                  <label class="field-label" for="f-coupleTitle">Couple Section Title</label>
+                  <input id="f-coupleTitle" type="text" class="field-input" placeholder="The Royal Couple" />
+                </div>
+                <div>
+                  <label class="field-label" for="f-groomLabel">Groom Card Label</label>
+                  <input id="f-groomLabel" type="text" class="field-input" placeholder="The Groom" />
+                </div>
+                <div>
+                  <label class="field-label" for="f-brideLabel">Bride Card Label</label>
+                  <input id="f-brideLabel" type="text" class="field-input" placeholder="The Bride" />
+                </div>
+                <div>
+                  <label class="field-label" for="f-eventsTitle">Events Section Title</label>
+                  <input id="f-eventsTitle" type="text" class="field-input" placeholder="Wedding Itinerary" />
+                </div>
+                <div>
+                  <label class="field-label" for="f-eventMapLabel">Event Map Button Label</label>
+                  <input id="f-eventMapLabel" type="text" class="field-input" placeholder="View Location on Map" />
+                </div>
+                <div>
+                  <label class="field-label" for="f-familyEyebrow">Family Section Eyebrow</label>
+                  <input id="f-familyEyebrow" type="text" class="field-input font-devanagari" placeholder="दर्शनाभिलाषी एवं विनीत" />
+                </div>
+                <div>
+                  <label class="field-label" for="f-familyTitle">Family Section Title</label>
+                  <input id="f-familyTitle" type="text" class="field-input" placeholder="With Best Compliments From" />
+                </div>
+                <div>
+                  <label class="field-label" for="f-rsvpTitle">RSVP Section Title</label>
+                  <input id="f-rsvpTitle" type="text" class="field-input" placeholder="RSVP & Blessings" />
+                </div>
+                <div>
+                  <label class="field-label" for="f-rsvpButton">RSVP Submit Button</label>
+                  <input id="f-rsvpButton" type="text" class="field-input" placeholder="Send RSVP & Blessing" />
+                </div>
+                <div>
+                  <label class="field-label" for="f-wishesTitle">Wishes Wall Title</label>
+                  <input id="f-wishesTitle" type="text" class="field-input" placeholder="Wishes & Blessings Wall" />
+                </div>
+                <div>
+                  <label class="field-label" for="f-navBrand">Navbar Monogram</label>
+                  <input id="f-navBrand" type="text" class="field-input" placeholder="Auto: G & B" />
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT COLUMN: STICKY SHARE PANEL & LIVE PREVIEW (5 cols) -->
+    <aside class="lg:col-span-5 lg:sticky lg:top-20 space-y-5">
+      <!-- Share URL Card -->
+      <div class="gold-card rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="font-heading text-[10px] uppercase tracking-[0.22em] text-studio-gold">Ready to Share</p>
+            <h2 class="font-heading text-base text-studio-lightgold">Generated Invitation URL</h2>
+          </div>
+          <span id="url-length-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-studio-input border border-studio-gold/30 text-studio-cream/75">0 chars</span>
+        </div>
+
+        <div id="validation-banner" class="hidden rounded-lg bg-red-950/80 border border-red-400/50 px-3.5 py-2.5 text-xs text-red-200"></div>
+
+        <textarea id="generated-url" readonly rows="3" class="field-input font-mono text-[11px] leading-relaxed break-all select-all"></textarea>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="btn-copy-main" type="button" class="btn-gold text-xs py-2.5 px-4 rounded-full cursor-pointer">
+            Copy Share Link
+          </button>
+          <a id="btn-open-main" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline text-xs py-2.5 px-4 rounded-full text-center font-medium">
+            Open Full Page ↗
+          </a>
+        </div>
+
+        <!-- URL Shortener Box -->
+        <div class="rounded-xl bg-studio-input/65 border border-studio-gold/25 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-heading text-[10px] uppercase tracking-[0.2em] text-studio-gold">Shorten Share Link</span>
+            <select id="f-shortener" class="bg-studio-bg border border-studio-gold/30 rounded-md px-2 py-0.5 text-[11px] text-studio-lightgold focus:outline-none focus:border-studio-gold">
+              <option value="isgd">is.gd (Free, No Key)</option>
+              <option value="vgd">v.gd (Free, No Key)</option>
+              <option value="tinyurl">TinyURL (Free)</option>
+            </select>
+          </div>
+
+          <div id="hosted-base-wrap" class="space-y-1">
+            <label class="text-[10px] uppercase tracking-wider text-studio-cream/65 block" for="f-hostedBaseUrl">
+              Hosted Invitation URL <span class="normal-case text-studio-cream/45">(required to shorten local file:// links)</span>
+            </label>
+            <input id="f-hostedBaseUrl" type="url" class="field-input !py-1.5 !text-xs" placeholder="https://yourdomain.com/invitation/" />
+          </div>
+
+          <button id="btn-shorten" type="button" class="btn-outline w-full text-xs py-2 px-4 rounded-full cursor-pointer font-medium">
+            ⚡ Shorten URL
+          </button>
+
+          <div id="shorten-status" class="hidden text-[11px] leading-snug rounded-lg px-3 py-2"></div>
+
+          <div id="short-url-box" class="hidden space-y-2 pt-1">
+            <div class="flex items-center gap-2">
+              <input id="short-url-output" type="text" readonly class="field-input !py-1.5 font-mono !text-xs text-emerald-300 select-all" />
+              <button id="btn-copy-short" type="button" class="btn-gold text-[11px] px-3.5 py-1.5 rounded-full shrink-0 cursor-pointer">
+                Copy
+              </button>
+            </div>
+            <p class="text-[10px] text-emerald-300/80">Short link ready! WhatsApp share now uses this short link.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <a id="btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-emerald-300 hover:text-emerald-200 transition-colors">
+            <span>💬</span> Share via WhatsApp
+          </a>
+          <button id="btn-refresh-preview" type="button" class="text-xs text-studio-lightgold/80 hover:text-studio-gold cursor-pointer">
+            ↻ Refresh Preview
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Embedded Preview -->
+      <div class="gold-card rounded-2xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-studio-gold/25 flex items-center justify-between bg-[#310408]/80">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="font-heading text-xs uppercase tracking-widest text-studio-lightgold">Live Preview</span>
+          </div>
+          <label class="inline-flex items-center gap-1.5 text-[11px] text-studio-cream/75 cursor-pointer">
+            <input id="t-previewSkipCurtain" type="checkbox" checked class="accent-[#D4AF37]" /> Skip curtain in preview
+          </label>
+        </div>
+        <div class="relative bg-[#1B0204] h-[540px]">
+          <iframe id="preview-frame" title="Wedding Invitation Preview" class="w-full h-full border-0"></iframe>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ==================== IMPORT EXISTING URL MODAL ==================== -->
+  <div id="import-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="gold-card rounded-2xl max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-heading text-base text-studio-lightgold">Import Existing Invitation URL</h3>
+        <button id="btn-import-close" type="button" class="text-studio-cream/70 hover:text-white text-lg cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-studio-cream/75">Paste any previously generated wedding invitation URL (readable or Base64 <code class="text-studio-lightgold">?data=...</code>) to load all its fields back into this form.</p>
+      <textarea id="import-url-input" rows="4" class="field-input font-mono text-xs" placeholder="Paste your invitation link here..."></textarea>
+      <div class="flex justify-end gap-2">
+        <button id="btn-import-cancel" type="button" class="btn-outline text-xs px-4 py-2 rounded-full cursor-pointer">Cancel</button>
+        <button id="btn-import-apply" type="button" class="btn-gold text-xs px-5 py-2 rounded-full cursor-pointer">Load into Form</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-studio-gold text-studio-bg font-heading text-xs font-bold uppercase tracking-wider shadow-2xl opacity-0 pointer-events-none transition-all duration-300">
+    Link Copied!
+  </div>
+
+  <script>
+    // ==================== STATE & PRESETS ====================
+    const PRESETS = {
+      royal: {
+        theme: "burgundy",
+        groom: "Groom Name",
+        bride: "Bride Name",
+        groomFirst: "",
+        brideFirst: "",
+        date: "2027-11-21T19:00",
+        displayDate: "",
+        city: "City, State",
+        hashtag: "#GroomWedsBride",
+        groomParents: "Beloved son of Shri Groom's Father & Smt. Groom's Mother",
+        groomBio: "A short bio or warm introduction about the groom.",
+        groomPhoto: "",
+        brideParents: "Beloved daughter of Shri Bride's Father & Smt. Bride's Mother",
+        brideBio: "A short bio or warm introduction about the bride.",
+        bridePhoto: "",
+        audioUrl: "",
+        visibility: {
+          showDate: true, city: true, hashtag: true, couple: true, parents: true, avatars: true,
+          events: true, eventMaps: true, family: true, mantras: true, rsvp: true, wishes: true,
+          footer: true, contacts: true, curtain: true, fireworks: true, ganesh: true, diya: true,
+          petals: true, mandalas: true, audio: true, countdown: true, navbar: true,
+          heroInvocation: true, heroDivider: true, scrollCue: true
+        },
+        customMantras: false,
+        mantras: [
+          {
+            sanskrit: "मंगलम भगवान विष्णुः, मंगलम गरुडध्वजः।\nमंगलम पुण्डरीकाक्षः, मंगलाय तनो हरिः॥",
+            meaning: "Auspicious is Lord Vishnu, auspicious is the one who has Garuda on his flag, may Hari bring auspiciousness to this union."
+          }
+        ],
+        events: [
+          {
+            name: "Haldi & Mehendi",
+            date: "Saturday, 20th November 2027",
+            time: "10:30 AM – 4:00 PM",
+            dressCode: "Shades of Yellow, Marigold & Pastel Green",
+            venue: "Courtyard Lawn, Venue Name",
+            address: "Venue Address, City, State",
+            mapUrl: "",
+            icon: "🌼"
+          },
+          {
+            name: "Sangeet Night",
+            date: "Saturday, 20th November 2027",
+            time: "7:30 PM Onwards",
+            dressCode: "Royal Indo-Western & Shimmer",
+            venue: "Grand Ballroom, Venue Name",
+            address: "Venue Address, City, State",
+            mapUrl: "",
+            icon: "🎶"
+          },
+          {
+            name: "Baraat & Pheras",
+            date: "Sunday, 21st November 2027",
+            time: "5:00 PM Baraat • 7:30 PM Pheras",
+            dressCode: "Traditional Royal Ethnic Attire",
+            venue: "Main Mandap Gardens, Venue Name",
+            address: "Venue Address, City, State",
+            mapUrl: "",
+            icon: "🔥"
+          },
+          {
+            name: "Grand Reception",
+            date: "Monday, 22nd November 2027",
+            time: "7:00 PM Onwards",
+            dressCode: "Regal Evening Formal",
+            venue: "Banquet Hall, Venue Name",
+            address: "Venue Address, City, State",
+            mapUrl: "",
+            icon: "👑"
+          }
+        ],
+        family: [
+          { role: "Paternal Grandparents", names: "Shri Grandfather's Name\nSmt. Grandmother's Name" },
+          { role: "Maternal Grandparents", names: "Shri Maternal Grandfather's Name\nSmt. Maternal Grandmother's Name" },
+          { role: "Parents of the Groom", names: "Shri Groom's Father\nSmt. Groom's Mother" },
+          { role: "Parents of the Bride", names: "Shri Bride's Father\nSmt. Bride's Mother" },
+          { role: "Siblings & Cousins", names: "Sibling Name 1\nSibling Name 2\nCousin Names" },
+          { role: "Uncles, Aunts & Extended Family", names: "Uncle & Aunt Names\nAll Dear Relatives & Friends" }
+        ],
+        contacts: [
+          { name: "Host Name 1", value: "+91 00000 00001", icon: "" },
+          { name: "Host Name 2", value: "+91 00000 00002", icon: "" }
+        ],
+        wishes: [],
+        texts: {}
+      },
+
+      haldi: {
+        theme: "haldi",
+        groom: "Groom Name",
+        bride: "Bride Name",
+        groomFirst: "",
+        brideFirst: "",
+        date: "2027-11-20T10:30",
+        displayDate: "",
+        city: "City, State",
+        hashtag: "#GroomWedsBride",
+        groomParents: "Beloved son of Shri Groom's Father & Smt. Groom's Mother",
+        groomBio: "",
+        groomPhoto: "",
+        brideParents: "Beloved daughter of Shri Bride's Father & Smt. Bride's Mother",
+        brideBio: "",
+        bridePhoto: "",
+        audioUrl: "",
+        visibility: {
+          showDate: true, city: true, hashtag: true, couple: true, parents: true, avatars: true,
+          events: true, eventMaps: true, family: true, mantras: false, rsvp: false, wishes: false,
+          footer: true, contacts: true, curtain: true, fireworks: true, ganesh: true, diya: true,
+          petals: true, mandalas: true, audio: true, countdown: true, navbar: true,
+          heroInvocation: true, heroDivider: true, scrollCue: true
+        },
+        customMantras: false,
+        mantras: [],
+        events: [
+          {
+            name: "Haldi Ceremony",
+            date: "Saturday, 20th November 2027",
+            time: "10:30 AM – 2:00 PM",
+            dressCode: "Shades of Yellow, Marigold & White",
+            venue: "Courtyard Lawn, Venue Name",
+            address: "Venue Address, City, State",
+            mapUrl: "",
+            icon: "🌼"
+          },
+          {
+            name: "Mehendi & High Tea",
+            date: "Saturday, 20th November 2027",
+            time: "2:30 PM – 5:30 PM",
+            dressCode: "Pastel Yellow & Pistachio Green",
+            venue: "Garden Pavilion, Venue Name",
+            address: "Venue Address, City, State",
+            mapUrl: "",
+            icon: "🌿"
+          }
+        ],
+        family: [
+          { role: "Parents of the Groom", names: "Shri Groom's Father\nSmt. Groom's Mother" },
+          { role: "Parents of the Bride", names: "Shri Bride's Father\nSmt. Bride's Mother" },
+          { role: "With Love From", names: "Both Families & Loved Ones" }
+        ],
+        contacts: [
+          { name: "Host Name", value: "+91 00000 00001", icon: "" }
+        ],
+        wishes: [],
+        texts: {
+          curtainSubtitle: "Haldi & Mehendi Invitation",
+          eventsTitle: "Daytime Celebrations"
+        }
+      },
+
+      minimal: {
+        theme: "ivory",
+        groom: "Groom Name",
+        bride: "Bride Name",
+        groomFirst: "",
+        brideFirst: "",
+        date: "2027-11-21T19:00",
+        displayDate: "",
+        city: "City, State",
+        hashtag: "#GroomWedsBride",
+        groomParents: "",
+        groomBio: "",
+        groomPhoto: "",
+        brideParents: "",
+        brideBio: "",
+        bridePhoto: "",
+        audioUrl: "",
+        visibility: {
+          showDate: true, city: true, hashtag: true, couple: false, parents: false, avatars: true,
+          events: false, eventMaps: false, family: false, mantras: false, rsvp: false, wishes: false,
+          footer: true, contacts: false, curtain: false, fireworks: false, ganesh: false, diya: false,
+          petals: true, mandalas: true, audio: false, countdown: true, navbar: false,
+          heroInvocation: false, heroDivider: true, scrollCue: false
+        },
+        customMantras: false,
+        mantras: [],
+        events: [],
+        family: [],
+        contacts: [],
+        wishes: [],
+        texts: {
+          heroEyebrow: "Save the Date",
+          footerHeading: "Formal Invitation to Follow",
+          footerMessage: "We can't wait to celebrate our special day with you."
+        }
+      }
+    };
+
+    const TEXT_OVERRIDE_IDS = [
+      "pageTitle", "curtainInvocation", "curtainSubtitle", "curtainButton",
+      "navBrand", "heroInvocation", "heroMantra", "heroMantraMeaning", "heroEyebrow",
+      "mantrasTitle", "coupleTitle", "groomLabel", "brideLabel",
+      "eventsTitle", "eventMapLabel", "familyEyebrow", "familyTitle",
+      "rsvpTitle", "rsvpButton", "wishesTitle",
+      "footerHeading", "footerMessage", "footerNote"
+    ];
+
+    const TOGGLE_MAP = [
+      { id: "t-showDate", key: "showDate", param: "showDate", aliases: ["showDate"] },
+      { id: "t-city", key: "city", param: "showCity", aliases: ["showCity", "showLocation", "city", "location"] },
+      { id: "t-hashtag", key: "hashtag", param: "showHashtag", aliases: ["showHashtag", "hashtag"] },
+      { id: "t-couple", key: "couple", param: "showCouple", aliases: ["showCouple", "couple"] },
+      { id: "t-parents", key: "parents", param: "parents", aliases: ["parents", "showParents"] },
+      { id: "t-avatars", key: "avatars", param: "avatars", aliases: ["avatars", "showAvatars"] },
+      { id: "t-events", key: "events", param: "showEvents", aliases: ["showEvents", "events"] },
+      { id: "t-eventMaps", key: "eventMaps", param: "eventMaps", aliases: ["eventMaps", "showEventMaps"] },
+      { id: "t-family", key: "family", param: "showFamily", aliases: ["showFamily", "family"] },
+      { id: "t-mantras", key: "mantras", param: "showMantras", aliases: ["showMantras", "mantras"] },
+      { id: "t-rsvp", key: "rsvp", param: "rsvp", aliases: ["rsvp", "showRsvp"] },
+      { id: "t-wishes", key: "wishes", param: "showWishes", aliases: ["showWishes", "wishes"] },
+      { id: "t-footer", key: "footer", param: "footer", aliases: ["footer", "showFooter"] },
+      { id: "t-contacts", key: "contacts", param: "showContacts", aliases: ["showContacts", "contacts"] },
+      { id: "t-curtain", key: "curtain", param: "curtain", aliases: ["curtain", "showCurtain"] },
+      { id: "t-fireworks", key: "fireworks", param: "fireworks", aliases: ["fireworks", "showFireworks"] },
+      { id: "t-ganesh", key: "ganesh", param: "ganesh", aliases: ["ganesh", "showGanesh"] },
+      { id: "t-diya", key: "diya", param: "diya", aliases: ["diya", "showDiya"] },
+      { id: "t-petals", key: "petals", param: "petals", aliases: ["petals", "showPetals"] },
+      { id: "t-mandalas", key: "mandalas", param: "mandalas", aliases: ["mandalas", "showMandalas"] },
+      { id: "t-audio", key: "audio", param: "audio", aliases: ["audio", "showAudio"] },
+      { id: "t-countdown", key: "countdown", param: "countdown", aliases: ["countdown", "showCountdown"] },
+      { id: "t-navbar", key: "navbar", param: "navbar", aliases: ["navbar", "showNavbar"] },
+      { id: "t-heroInvocation", key: "heroInvocation", param: "showHeroInvocation", aliases: ["showHeroInvocation"] },
+      { id: "t-heroDivider", key: "heroDivider", param: "heroDivider", aliases: ["heroDivider", "showHeroDivider"] },
+      { id: "t-scrollCue", key: "scrollCue", param: "scrollCue", aliases: ["scrollCue", "showScrollCue"] }
+    ];
+
+    let state = {
+      theme: "burgundy",
+      events: [],
+      family: [],
+      mantras: [],
+      contacts: [],
+      wishes: []
+    };
+
+    const INVITATION_BASE_URL = window.location.protocol === "file:"
+      ? new URL("../index.html", window.location.href).href
+      : new URL("../", window.location.href).href;
+
+    function escapeAttr(str) {
+      return String(str ?? "").replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "pointer-events-none");
+      setTimeout(() => toast.classList.add("opacity-0", "pointer-events-none"), 2600);
+    }
+
+    function toUrlSafeBase64(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let binary = "";
+      for (const b of bytes) binary += String.fromCharCode(b);
+      return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    // ==================== RENDER DYNAMIC LIST EDITORS ====================
+    function renderEventsEditor() {
+      const container = document.getElementById("events-list");
+      if (state.events.length === 0) {
+        container.innerHTML = `<p class="text-xs italic text-studio-cream/60 text-center py-4 border border-dashed border-studio-gold/25 rounded-xl">No events yet. Click "+ Add Event" to add one.</p>`;
+        return;
+      }
+      container.innerHTML = state.events.map((ev, idx) => `
+        <div class="rounded-xl bg-studio-input/55 border border-studio-gold/25 p-4 space-y-3" data-ev-idx="${idx}">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-heading text-xs uppercase tracking-widest text-studio-gold">Event ${idx + 1}</span>
+            <div class="flex items-center gap-1.5">
+              ${idx > 0 ? `<button type="button" data-action="ev-up" data-idx="${idx}" class="btn-outline text-[11px] px-2 py-0.5 rounded cursor-pointer" title="Move Up">↑</button>` : ""}
+              ${idx < state.events.length - 1 ? `<button type="button" data-action="ev-down" data-idx="${idx}" class="btn-outline text-[11px] px-2 py-0.5 rounded cursor-pointer" title="Move Down">↓</button>` : ""}
+              <button type="button" data-action="ev-del" data-idx="${idx}" class="text-xs px-2 py-0.5 rounded border border-red-400/40 text-red-300 hover:bg-red-900/40 cursor-pointer">Remove</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-2">
+              <label class="field-label">Icon</label>
+              <input type="text" data-ev-field="icon" data-idx="${idx}" value="${escapeAttr(ev.icon)}" class="field-input text-center" placeholder="🌼" />
+            </div>
+            <div class="sm:col-span-5">
+              <label class="field-label">Event Name *</label>
+              <input type="text" data-ev-field="name" data-idx="${idx}" value="${escapeAttr(ev.name)}" class="field-input" placeholder="e.g., Sangeet Night" />
+            </div>
+            <div class="sm:col-span-5">
+              <label class="field-label">Date</label>
+              <input type="text" data-ev-field="date" data-idx="${idx}" value="${escapeAttr(ev.date)}" class="field-input" placeholder="Saturday, 20th Nov 2027" />
+            </div>
+            <div class="sm:col-span-6">
+              <label class="field-label">Time</label>
+              <input type="text" data-ev-field="time" data-idx="${idx}" value="${escapeAttr(ev.time)}" class="field-input" placeholder="7:30 PM Onwards" />
+            </div>
+            <div class="sm:col-span-6">
+              <label class="field-label">Dress Code <span class="text-studio-cream/40 normal-case">(optional)</span></label>
+              <input type="text" data-ev-field="dressCode" data-idx="${idx}" value="${escapeAttr(ev.dressCode)}" class="field-input" placeholder="Royal Ethnic" />
+            </div>
+            <div class="sm:col-span-6">
+              <label class="field-label">Venue</label>
+              <input type="text" data-ev-field="venue" data-idx="${idx}" value="${escapeAttr(ev.venue)}" class="field-input" placeholder="Venue Name" />
+            </div>
+            <div class="sm:col-span-6">
+              <label class="field-label">Address <span class="text-studio-cream/40 normal-case">(optional)</span></label>
+              <input type="text" data-ev-field="address" data-idx="${idx}" value="${escapeAttr(ev.address)}" class="field-input" placeholder="Street Address, City" />
+            </div>
+            <div class="sm:col-span-12">
+              <label class="field-label">Google Maps Link <span class="text-studio-cream/40 normal-case">(optional — button hidden if empty)</span></label>
+              <input type="url" data-ev-field="mapUrl" data-idx="${idx}" value="${escapeAttr(ev.mapUrl)}" class="field-input" placeholder="https://maps.google.com/..." />
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderFamilyEditor() {
+      const container = document.getElementById("family-list");
+      if (state.family.length === 0) {
+        container.innerHTML = `<p class="text-xs italic text-studio-cream/60 text-center py-4 border border-dashed border-studio-gold/25 rounded-xl">No family groups yet. Click "+ Add Group" to add one.</p>`;
+        return;
+      }
+      container.innerHTML = state.family.map((f, idx) => `
+        <div class="rounded-xl bg-studio-input/55 border border-studio-gold/25 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-heading text-xs uppercase tracking-widest text-studio-gold">Group ${idx + 1}</span>
+            <button type="button" data-action="fam-del" data-idx="${idx}" class="text-xs px-2 py-0.5 rounded border border-red-400/40 text-red-300 hover:bg-red-900/40 cursor-pointer">Remove</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-5">
+              <label class="field-label">Role / Group Title</label>
+              <input type="text" data-fam-field="role" data-idx="${idx}" value="${escapeAttr(f.role)}" class="field-input" placeholder="e.g., Parents of the Groom" />
+            </div>
+            <div class="sm:col-span-7">
+              <label class="field-label">Member Names (one per line)</label>
+              <textarea rows="2" data-fam-field="names" data-idx="${idx}" class="field-input resize-y" placeholder="Member Name 1&#10;Member Name 2">${escapeAttr(f.names)}</textarea>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderMantrasEditor() {
+      const container = document.getElementById("mantras-list");
+      if (state.mantras.length === 0) {
+        container.innerHTML = `<p class="text-xs italic text-studio-cream/60 text-center py-3 border border-dashed border-studio-gold/25 rounded-xl">Click "+ Add Mantra" to add a custom shloka or blessing.</p>`;
+        return;
+      }
+      container.innerHTML = state.mantras.map((m, idx) => `
+        <div class="rounded-xl bg-studio-input/55 border border-studio-gold/25 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-heading text-xs uppercase tracking-widest text-studio-gold">Mantra ${idx + 1}</span>
+            <button type="button" data-action="man-del" data-idx="${idx}" class="text-xs px-2 py-0.5 rounded border border-red-400/40 text-red-300 hover:bg-red-900/40 cursor-pointer">Remove</button>
+          </div>
+          <div>
+            <label class="field-label">Sanskrit / Verse</label>
+            <textarea rows="2" data-man-field="sanskrit" data-idx="${idx}" class="field-input font-devanagari resize-y">${escapeAttr(m.sanskrit)}</textarea>
+          </div>
+          <div>
+            <label class="field-label">Translation / Meaning <span class="text-studio-cream/40 normal-case">(optional)</span></label>
+            <textarea rows="2" data-man-field="meaning" data-idx="${idx}" class="field-input resize-y">${escapeAttr(m.meaning)}</textarea>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderContactsEditor() {
+      const container = document.getElementById("contacts-list");
+      if (state.contacts.length === 0) {
+        container.innerHTML = `<p class="text-xs italic text-studio-cream/60 text-center py-3 border border-dashed border-studio-gold/25 rounded-xl">No contacts yet. Click "+ Add Contact" to add a phone, email, or WhatsApp link.</p>`;
+        return;
+      }
+      container.innerHTML = state.contacts.map((c, idx) => `
+        <div class="rounded-xl bg-studio-input/55 border border-studio-gold/25 p-3 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+          <div class="sm:col-span-4">
+            <label class="field-label">Name / Label</label>
+            <input type="text" data-con-field="name" data-idx="${idx}" value="${escapeAttr(c.name)}" class="field-input" placeholder="e.g., Host Name" />
+          </div>
+          <div class="sm:col-span-5">
+            <label class="field-label">Phone, Email, or URL</label>
+            <input type="text" data-con-field="value" data-idx="${idx}" value="${escapeAttr(c.value)}" class="field-input" placeholder="+91 00000 00000 or email" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="field-label">Icon</label>
+            <input type="text" data-con-field="icon" data-idx="${idx}" value="${escapeAttr(c.icon)}" class="field-input text-center" placeholder="Auto" />
+          </div>
+          <div class="sm:col-span-1 flex justify-end">
+            <button type="button" data-action="con-del" data-idx="${idx}" class="text-xs px-2.5 py-2 rounded-lg border border-red-400/40 text-red-300 hover:bg-red-900/40 cursor-pointer" title="Remove">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderWishesEditor() {
+      const container = document.getElementById("wishes-list");
+      if (state.wishes.length === 0) {
+        container.innerHTML = `<p class="text-xs italic text-studio-cream/55">No pre-loaded wishes (guests will see a welcoming prompt to leave the first blessing).</p>`;
+        return;
+      }
+      container.innerHTML = state.wishes.map((w, idx) => `
+        <div class="rounded-xl bg-studio-input/55 border border-studio-gold/25 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-heading text-xs uppercase tracking-widest text-studio-gold">Wish ${idx + 1}</span>
+            <button type="button" data-action="wish-del" data-idx="${idx}" class="text-xs px-2 py-0.5 rounded border border-red-400/40 text-red-300 hover:bg-red-900/40 cursor-pointer">Remove</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <div class="sm:col-span-5">
+              <label class="field-label">Guest Name</label>
+              <input type="text" data-wish-field="name" data-idx="${idx}" value="${escapeAttr(w.name)}" class="field-input" placeholder="Guest Name & Family" />
+            </div>
+            <div class="sm:col-span-4">
+              <label class="field-label">Status</label>
+              <input type="text" data-wish-field="status" data-idx="${idx}" value="${escapeAttr(w.status)}" class="field-input" placeholder="Joyfully Accepts" />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="field-label">Guests</label>
+              <input type="number" min="1" max="20" data-wish-field="guests" data-idx="${idx}" value="${escapeAttr(w.guests)}" class="field-input" />
+            </div>
+            <div class="sm:col-span-12">
+              <label class="field-label">Blessing Message</label>
+              <input type="text" data-wish-field="message" data-idx="${idx}" value="${escapeAttr(w.message)}" class="field-input" placeholder="Wishing you eternal happiness!" />
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // ==================== SYNC SECTION ENABLED/DISABLED VISUALS ====================
+    function syncSectionVisuals() {
+      const pairs = [
+        ["t-couple", "body-couple"],
+        ["t-events", "body-events"],
+        ["t-family", "body-family"],
+        ["t-mantras", "body-mantras"],
+        ["t-rsvp", "body-rsvp"],
+        ["t-footer", "body-footer"]
+      ];
+      pairs.forEach(([toggleId, bodyId]) => {
+        const checked = document.getElementById(toggleId).checked;
+        document.getElementById(bodyId).classList.toggle("section-disabled", !checked);
+      });
+
+      const showParents = document.getElementById("t-parents").checked;
+      document.getElementById("wrap-groomParents").classList.toggle("opacity-45", !showParents);
+      document.getElementById("wrap-brideParents").classList.toggle("opacity-45", !showParents);
+
+      const showContacts = document.getElementById("t-contacts").checked;
+      document.getElementById("contacts-list").classList.toggle("section-disabled", !showContacts);
+
+      const customMantras = document.getElementById("t-customMantras").checked;
+      document.getElementById("mantras-default-note").classList.toggle("hidden", customMantras);
+      document.getElementById("mantras-list").classList.toggle("hidden", !customMantras);
+      document.getElementById("btn-add-mantra").classList.toggle("hidden", !customMantras);
+
+      document.getElementById("f-city").disabled = !document.getElementById("t-city").checked;
+      document.getElementById("f-city").classList.toggle("opacity-45", !document.getElementById("t-city").checked);
+      document.getElementById("f-hashtag").disabled = !document.getElementById("t-hashtag").checked;
+      document.getElementById("f-hashtag").classList.toggle("opacity-45", !document.getElementById("t-hashtag").checked);
+
+      document.querySelectorAll(".theme-card").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.theme === state.theme);
+      });
+    }
+
+    // ==================== COLLECT FORM DATA & BUILD URL ====================
+    function collectConfig() {
+      const val = (id) => (document.getElementById(id)?.value || "").trim();
+      const vis = {};
+      TOGGLE_MAP.forEach(t => { vis[t.key] = document.getElementById(t.id).checked; });
+
+      const texts = {};
+      TEXT_OVERRIDE_IDS.forEach(k => {
+        const v = val(`f-${k}`);
+        if (v) texts[k] = v;
+      });
+
+      const rawDt = val("f-date");
+      const isoDate = rawDt ? (rawDt.length === 16 ? `${rawDt}:00+05:30` : rawDt) : "";
+
+      const validEvents = state.events
+        .map(e => ({
+          name: (e.name || "").trim(),
+          date: (e.date || "").trim(),
+          time: (e.time || "").trim(),
+          dressCode: (e.dressCode || "").trim(),
+          venue: (e.venue || "").trim(),
+          address: (e.address || "").trim(),
+          mapUrl: (e.mapUrl || "").trim(),
+          icon: (e.icon ?? "").trim()
+        }))
+        .filter(e => e.name);
+
+      const validFamily = state.family
+        .map(f => ({
+          role: (f.role || "").trim(),
+          names: String(f.names || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean)
+        }))
+        .filter(f => f.role && f.names.length > 0);
+
+      const validContacts = state.contacts
+        .map(c => ({
+          name: (c.name || "").trim(),
+          value: (c.value || "").trim(),
+          icon: (c.icon || "").trim()
+        }))
+        .filter(c => c.name || c.value);
+
+      const customMantrasEnabled = document.getElementById("t-customMantras").checked;
+      const validMantras = customMantrasEnabled
+        ? state.mantras
+            .map(m => ({
+              sanskrit: (m.sanskrit || "").trim(),
+              meaning: (m.meaning || "").trim()
+            }))
+            .filter(m => m.sanskrit || m.meaning)
+        : [];
+
+      const validWishes = state.wishes
+        .map(w => ({
+          name: (w.name || "").trim(),
+          status: (w.status || "Joyfully Accepts").trim(),
+          guests: parseInt(w.guests, 10) || 1,
+          message: (w.message || "").trim()
+        }))
+        .filter(w => w.name && w.message);
+
+      return {
+        theme: state.theme,
+        groom: val("f-groom"),
+        bride: val("f-bride"),
+        groomFirst: val("f-groomFirst"),
+        brideFirst: val("f-brideFirst"),
+        date: isoDate,
+        displayDate: val("f-displayDate"),
+        city: val("f-city"),
+        hashtag: val("f-hashtag"),
+        groomParents: val("f-groomParents"),
+        groomBio: val("f-groomBio"),
+        groomPhoto: val("f-groomPhoto"),
+        brideParents: val("f-brideParents"),
+        brideBio: val("f-brideBio"),
+        bridePhoto: val("f-bridePhoto"),
+        audioUrl: val("f-audioUrl"),
+        visibility: vis,
+        events: validEvents,
+        family: validFamily,
+        contacts: validContacts,
+        mantras: validMantras,
+        wishes: validWishes,
+        texts
+      };
+    }
+
+    function validateConfig(cfg) {
+      const errors = [];
+      const v = cfg.visibility;
+      if (!cfg.groom) errors.push("Groom's Full Name");
+      if (!cfg.bride) errors.push("Bride's Full Name");
+      if (v.couple && v.parents && !cfg.groomParents) errors.push("Groom's Parents (or uncheck 'Show Parents')");
+      if (v.couple && v.parents && !cfg.brideParents) errors.push("Bride's Parents (or uncheck 'Show Parents')");
+      if (v.countdown && !cfg.date) errors.push("Wedding Date & Time (or disable Countdown)");
+      else if (v.showDate && !cfg.date && !cfg.displayDate) errors.push("Wedding Date or Custom Display Date");
+      if (v.city && !cfg.city) errors.push("Wedding City / Location (or uncheck Show)");
+      if (v.events && cfg.events.length === 0) errors.push("At least 1 Event (or toggle Events off)");
+      if (v.family && cfg.family.length === 0) errors.push("At least 1 Family Group (or toggle Family off)");
+      if (v.footer && v.contacts && cfg.contacts.length === 0) errors.push("At least 1 Contact (or uncheck Show Contacts)");
+      return errors;
+    }
+
+    function getShareBaseUrl(forceLocal = false) {
+      if (forceLocal) return INVITATION_BASE_URL;
+      const custom = (document.getElementById("f-hostedBaseUrl")?.value || "").trim();
+      if (custom) {
+        try {
+          const parsed = new URL(custom);
+          if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+            return `${parsed.origin}${parsed.pathname}`;
+          }
+        } catch (e) {
+          // Ignore invalid partial URL while typing
+        }
+      }
+      return INVITATION_BASE_URL;
+    }
+
+    function buildInvitationUrl(cfg, opts = {}) {
+      const mode = opts.forceMode || document.getElementById("f-urlMode").value;
+      const baseUrl = getShareBaseUrl(Boolean(opts.forceLocal));
+      const v = { ...cfg.visibility };
+      if (opts.skipCurtain) v.curtain = false;
+
+      if (mode === "base64") {
+        const payload = {
+          theme: cfg.theme,
+          couple: {
+            groomFull: cfg.groom,
+            brideFull: cfg.bride
+          },
+          weddingDateISO: cfg.date || undefined,
+          displayDate: cfg.displayDate || undefined,
+          city: v.city ? (cfg.city || undefined) : undefined,
+          audioUrl: cfg.audioUrl || undefined
+        };
+        if (cfg.groomFirst) payload.couple.groomFirst = cfg.groomFirst;
+        if (cfg.brideFirst) payload.couple.brideFirst = cfg.brideFirst;
+        if (v.couple && v.parents) {
+          payload.couple.groomParents = cfg.groomParents;
+          payload.couple.brideParents = cfg.brideParents;
+        }
+        if (cfg.groomBio) payload.couple.groomBio = cfg.groomBio;
+        if (cfg.brideBio) payload.couple.brideBio = cfg.brideBio;
+        if (cfg.groomPhoto) payload.couple.groomPhotoUrl = cfg.groomPhoto;
+        if (cfg.bridePhoto) payload.couple.bridePhotoUrl = cfg.bridePhoto;
+        if (v.hashtag && cfg.hashtag) payload.couple.hashtag = cfg.hashtag;
+
+        if (v.events && cfg.events.length > 0) payload.events = cfg.events;
+        if (v.family && cfg.family.length > 0) payload.family = cfg.family;
+        if (v.footer && v.contacts && cfg.contacts.length > 0) payload.contacts = cfg.contacts;
+        if (v.mantras && cfg.mantras.length > 0) payload.mantras = cfg.mantras;
+        if (v.rsvp && v.wishes && cfg.wishes.length > 0) payload.initialWishes = cfg.wishes;
+
+        // Only serialize false flags to keep Base64 compact
+        TOGGLE_MAP.forEach(t => {
+          if (!v[t.key]) payload[t.param] = false;
+        });
+
+        if (Object.keys(cfg.texts).length > 0) {
+          payload.texts = {};
+          for (const [k, val] of Object.entries(cfg.texts)) {
+            payload.texts[k] = val.toLowerCase() === "false" ? false : val;
+          }
+        }
+
+        const params = new URLSearchParams();
+        params.set("data", toUrlSafeBase64(payload));
+        return `${baseUrl}?${params.toString()}`;
+      }
+
+      // Readable Query Params mode (only emits non-default flags & non-empty fields)
+      const params = new URLSearchParams();
+      if (cfg.theme && cfg.theme !== "burgundy") params.set("theme", cfg.theme);
+      if (cfg.groom) params.set("groom", cfg.groom);
+      if (cfg.groomFirst) params.set("groomFirst", cfg.groomFirst);
+      if (cfg.bride) params.set("bride", cfg.bride);
+      if (cfg.brideFirst) params.set("brideFirst", cfg.brideFirst);
+
+      if (v.couple && v.parents) {
+        if (cfg.groomParents) params.set("groomParents", cfg.groomParents);
+        if (cfg.brideParents) params.set("brideParents", cfg.brideParents);
+      }
+      if (v.couple) {
+        if (cfg.groomBio) params.set("groomBio", cfg.groomBio);
+        if (cfg.brideBio) params.set("brideBio", cfg.brideBio);
+        if (cfg.groomPhoto) params.set("groomPhoto", cfg.groomPhoto);
+        if (cfg.bridePhoto) params.set("bridePhoto", cfg.bridePhoto);
+      }
+
+      if (v.hashtag && cfg.hashtag) params.set("hashtag", cfg.hashtag);
+      if (cfg.date) params.set("date", cfg.date);
+      if (cfg.displayDate) params.set("displayDate", cfg.displayDate);
+      if (v.city && cfg.city) params.set("city", cfg.city);
+      if (cfg.audioUrl) params.set("audioUrl", cfg.audioUrl);
+
+      // Visibility toggles (only emit when false!)
+      TOGGLE_MAP.forEach(t => {
+        if (!v[t.key]) params.set(t.param, "false");
+      });
+
+      // Events
+      if (v.events) {
+        cfg.events.forEach(ev => {
+          const parts = [
+            ev.name, ev.date, ev.time, ev.dressCode,
+            ev.venue, ev.address, ev.mapUrl, ev.icon
+          ];
+          params.append("event", parts.join("|"));
+        });
+      }
+
+      // Family
+      if (v.family) {
+        cfg.family.forEach(f => {
+          params.append("family", `${f.role}:${f.names.join("|")}`);
+        });
+      }
+
+      // Mantras (only if customized)
+      if (v.mantras && cfg.mantras.length > 0) {
+        cfg.mantras.forEach(m => {
+          const s = m.sanskrit.replace(/\r?\n/g, "\\n");
+          const mean = m.meaning ? m.meaning.replace(/\r?\n/g, "\\n") : "false";
+          params.append("mantra", `${s}|${mean}`);
+        });
+      }
+
+      // Contacts
+      if (v.footer && v.contacts) {
+        cfg.contacts.forEach(c => {
+          const line = c.icon ? `${c.name}|${c.value}|${c.icon}` : `${c.name}|${c.value}`;
+          params.append("contact", line);
+        });
+      }
+
+      // Preloaded Wishes
+      if (v.rsvp && v.wishes) {
+        cfg.wishes.forEach(w => {
+          params.append("wish", `${w.name}|${w.status}|${w.guests}|${w.message}`);
+        });
+      }
+
+      // Text Overrides
+      for (const [k, textVal] of Object.entries(cfg.texts)) {
+        params.set(k, textVal);
+      }
+
+      return `${baseUrl}?${params.toString()}`;
+    }
+
+    let previewTimer = null;
+    let lastPreviewUrl = "";
+    let currentShortUrl = "";
+
+    function clearShortUrlState() {
+      currentShortUrl = "";
+      const box = document.getElementById("short-url-box");
+      const out = document.getElementById("short-url-output");
+      const status = document.getElementById("shorten-status");
+      if (box) box.classList.add("hidden");
+      if (out) out.value = "";
+      if (status) status.classList.add("hidden");
+    }
+
+    function setShortenStatus(msg, isError = false) {
+      const status = document.getElementById("shorten-status");
+      status.textContent = msg;
+      status.className = isError
+        ? "text-[11px] leading-snug rounded-lg px-3 py-2 bg-amber-950/70 border border-amber-400/40 text-amber-200"
+        : "text-[11px] leading-snug rounded-lg px-3 py-2 bg-studio-bg/80 border border-studio-gold/30 text-studio-lightgold";
+      status.classList.remove("hidden");
+    }
+
+    function isPublicHttpUrl(urlStr) {
+      try {
+        const u = new URL(urlStr);
+        if (u.protocol !== "http:" && u.protocol !== "https:") return false;
+        const h = u.hostname.toLowerCase();
+        return h !== "localhost" && h !== "127.0.0.1" && h !== "::1" && !h.endsWith(".local");
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function shortenWithJsonp(endpoint, longUrl) {
+      return new Promise((resolve, reject) => {
+        const cbName = `__invShorten_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
+        const script = document.createElement("script");
+        const timer = setTimeout(() => {
+          cleanup();
+          reject(new Error("Shortener request timed out."));
+        }, 10000);
+
+        function cleanup() {
+          clearTimeout(timer);
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = (data) => {
+          cleanup();
+          if (data && data.shorturl) resolve(data.shorturl);
+          else reject(new Error((data && data.errormessage) || "Shortener rejected the URL."));
+        };
+
+        script.onerror = () => {
+          cleanup();
+          reject(new Error("Could not reach shortener service."));
+        };
+
+        script.src = `${endpoint}?format=json&callback=${encodeURIComponent(cbName)}&url=${encodeURIComponent(longUrl)}`;
+        document.head.appendChild(script);
+      });
+    }
+
+    async function shortenWithTinyUrl(longUrl) {
+      const res = await fetch(`https://tinyurl.com/api-create.php?url=${encodeURIComponent(longUrl)}`);
+      if (!res.ok) throw new Error(`TinyURL returned HTTP ${res.status}`);
+      const shortUrl = (await res.text()).trim();
+      if (!/^https?:\/\//i.test(shortUrl)) throw new Error("Unexpected response from TinyURL.");
+      return shortUrl;
+    }
+
+    async function shortenCurrentUrl() {
+      const cfg = collectConfig();
+      const longUrl = buildInvitationUrl(cfg);
+      const btn = document.getElementById("btn-shorten");
+
+      if (!isPublicHttpUrl(longUrl)) {
+        setShortenStatus(
+          "Public URL shorteners require a live https:// link (local file:// or localhost links cannot be shortened). Host these files (e.g. GitHub Pages, Netlify, or Vercel) and paste your hosted invitation URL above.",
+          true
+        );
+        document.getElementById("f-hostedBaseUrl").focus();
+        return;
+      }
+
+      if (longUrl.length > 4800) {
+        setShortenStatus(
+          "This URL is over 4,800 characters. Try switching Share Link Format to Readable or trimming long text before shortening.",
+          true
+        );
+        return;
+      }
+
+      const preferred = document.getElementById("f-shortener").value;
+      const providers = {
+        isgd: () => shortenWithJsonp("https://is.gd/create.php", longUrl),
+        vgd: () => shortenWithJsonp("https://v.gd/create.php", longUrl),
+        tinyurl: () => shortenWithTinyUrl(longUrl)
+      };
+      const order = [preferred, ...Object.keys(providers).filter(k => k !== preferred)];
+
+      btn.disabled = true;
+      btn.textContent = "Shortening...";
+      document.getElementById("short-url-box").classList.add("hidden");
+      setShortenStatus("Contacting URL shortener...", false);
+
+      let lastErr = null;
+      for (const key of order) {
+        try {
+          const shortUrl = await providers[key]();
+          currentShortUrl = shortUrl;
+          document.getElementById("short-url-output").value = shortUrl;
+          document.getElementById("short-url-box").classList.remove("hidden");
+          document.getElementById("shorten-status").classList.add("hidden");
+
+          const waMsg = `You are cordially invited to the wedding celebration of ${cfg.groom || "the couple"} & ${cfg.bride || ""}! View your invitation here:\n${shortUrl}`;
+          document.getElementById("btn-whatsapp").href = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
+
+          btn.disabled = false;
+          btn.textContent = "⚡ Shorten URL";
+          showToast("Short URL created!");
+          return;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+
+      btn.disabled = false;
+      btn.textContent = "⚡ Shorten URL";
+      setShortenStatus(`Could not shorten URL (${lastErr ? lastErr.message : "network error"}). You can still share the full link above.`, true);
+    }
+
+    function updateOutputs(immediatePreview = false) {
+      syncSectionVisuals();
+      clearShortUrlState();
+      const cfg = collectConfig();
+      const errors = validateConfig(cfg);
+      const url = buildInvitationUrl(cfg);
+
+      const banner = document.getElementById("validation-banner");
+      if (errors.length > 0) {
+        banner.innerHTML = `<strong>Missing required fields:</strong> ${errors.map(escapeAttr).join(", ")}`;
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+
+      document.getElementById("generated-url").value = url;
+      document.getElementById("url-length-badge").textContent = `${url.length} chars`;
+      document.getElementById("btn-open-main").href = buildInvitationUrl(cfg, { forceLocal: true });
+
+      const waMsg = `You are cordially invited to the wedding celebration of ${cfg.groom || "the couple"} & ${cfg.bride || ""}! View your invitation here:\n${url}`;
+      document.getElementById("btn-whatsapp").href = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
+
+      const skipCurtain = document.getElementById("t-previewSkipCurtain").checked;
+      const previewUrl = buildInvitationUrl(cfg, { skipCurtain, forceLocal: true });
+
+      clearTimeout(previewTimer);
+      const applyPreview = () => {
+        if (previewUrl !== lastPreviewUrl || immediatePreview) {
+          lastPreviewUrl = previewUrl;
+          document.getElementById("preview-frame").src = previewUrl;
+        }
+      };
+
+      if (immediatePreview) applyPreview();
+      else previewTimer = setTimeout(applyPreview, 550);
+    }
+
+    // ==================== LOAD PRESET INTO FORM ====================
+    function applyPreset(presetKey) {
+      const p = JSON.parse(JSON.stringify(PRESETS[presetKey] || PRESETS.royal));
+      state.theme = p.theme;
+      state.events = p.events;
+      state.family = p.family;
+      state.mantras = p.mantras;
+      state.contacts = p.contacts;
+      state.wishes = p.wishes;
+
+      const simpleFields = [
+        "groom", "bride", "groomFirst", "brideFirst", "date", "displayDate",
+        "city", "hashtag", "groomParents", "groomBio", "groomPhoto",
+        "brideParents", "brideBio", "bridePhoto", "audioUrl"
+      ];
+      simpleFields.forEach(k => {
+        const el = document.getElementById(`f-${k}`);
+        if (el) el.value = p[k] || "";
+      });
+
+      TOGGLE_MAP.forEach(t => {
+        const el = document.getElementById(t.id);
+        if (el) el.checked = p.visibility[t.key] !== false;
+      });
+
+      document.getElementById("t-customMantras").checked = Boolean(p.customMantras);
+
+      TEXT_OVERRIDE_IDS.forEach(k => {
+        const el = document.getElementById(`f-${k}`);
+        if (el) el.value = (p.texts && p.texts[k]) || "";
+      });
+
+      renderEventsEditor();
+      renderFamilyEditor();
+      renderMantrasEditor();
+      renderContactsEditor();
+      renderWishesEditor();
+      updateOutputs(true);
+    }
+
+    // ==================== IMPORT EXISTING URL ====================
+    function importFromUrlString(rawUrl) {
+      try {
+        const parsed = new URL(rawUrl.trim());
+        const params = parsed.searchParams;
+
+        // Decode optional Base64/JSON data payload
+        let dataObj = {};
+        const rawData = params.get("data");
+        if (rawData) {
+          const trimmed = rawData.trim();
+          if (trimmed.startsWith("{")) {
+            dataObj = JSON.parse(trimmed);
+          } else {
+            const b64 = trimmed.replace(/-/g, "+").replace(/_/g, "/");
+            const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+            dataObj = JSON.parse(new TextDecoder().decode(bytes));
+          }
+        }
+        const couple = dataObj.couple || {};
+        const isFalse = (v) => ["false", "0", "no", "off", "hide", "none"].includes(String(v ?? "").trim().toLowerCase());
+        const isBool = (v) => isFalse(v) || ["true", "1", "yes", "on", "show"].includes(String(v ?? "").trim().toLowerCase());
+
+        const getScalar = (...keys) => {
+          for (const k of keys) {
+            const v = params.get(k);
+            if (v && v.trim() && !isBool(v)) return v.trim();
+          }
+          return "";
+        };
+
+        // Reset defaults cleanly before populating
+        applyPreset("royal");
+        state.theme = getScalar("theme") || dataObj.theme || "burgundy";
+
+        document.getElementById("f-groom").value = getScalar("groom", "groomFull") || couple.groomFull || "";
+        document.getElementById("f-bride").value = getScalar("bride", "brideFull") || couple.brideFull || "";
+        document.getElementById("f-groomFirst").value = getScalar("groomFirst") || couple.groomFirst || "";
+        document.getElementById("f-brideFirst").value = getScalar("brideFirst") || couple.brideFirst || "";
+        document.getElementById("f-groomParents").value = getScalar("groomParents") || couple.groomParents || "";
+        document.getElementById("f-brideParents").value = getScalar("brideParents") || couple.brideParents || "";
+        document.getElementById("f-groomBio").value = getScalar("groomBio") || couple.groomBio || "";
+        document.getElementById("f-brideBio").value = getScalar("brideBio") || couple.brideBio || "";
+        document.getElementById("f-groomPhoto").value = getScalar("groomPhoto", "groomPhotoUrl") || couple.groomPhotoUrl || "";
+        document.getElementById("f-bridePhoto").value = getScalar("bridePhoto", "bridePhotoUrl") || couple.bridePhotoUrl || "";
+        document.getElementById("f-hashtag").value = getScalar("hashtag") || couple.hashtag || "";
+        document.getElementById("f-city").value = getScalar("city", "location") || dataObj.city || dataObj.location || "";
+        document.getElementById("f-displayDate").value = getScalar("displayDate") || dataObj.displayDate || "";
+        document.getElementById("f-audioUrl").value = getScalar("audioUrl", "musicUrl") || dataObj.audioUrl || "";
+
+        const rawDate = getScalar("date", "weddingDate", "weddingDateISO") || dataObj.weddingDateISO || "";
+        document.getElementById("f-date").value = rawDate ? rawDate.slice(0, 16) : "";
+
+        // Toggles
+        TOGGLE_MAP.forEach(t => {
+          let enabled = true;
+          const candidates = t.aliases || [t.param, t.key];
+          for (const k of candidates) {
+            if (params.has(k) && isBool(params.get(k))) {
+              enabled = !isFalse(params.get(k));
+              break;
+            }
+            if (typeof dataObj[k] === "boolean") {
+              enabled = dataObj[k];
+              break;
+            }
+          }
+          document.getElementById(t.id).checked = enabled;
+        });
+
+        // Events
+        const evPipe = params.getAll("event").filter(x => x && !isBool(x));
+        if (evPipe.length > 0) {
+          state.events = evPipe.map(item => {
+            const p = item.split("|").map(s => s.trim());
+            return {
+              name: p[0] || "", date: p[1] || "", time: p[2] || "",
+              dressCode: p[3] || "", venue: p[4] || "", address: p[5] || "",
+              mapUrl: isFalse(p[6]) ? "" : (p[6] || ""), icon: p[7] !== undefined ? p[7] : "✨"
+            };
+          });
+        } else if (Array.isArray(dataObj.events)) {
+          state.events = dataObj.events.map(e => ({
+            name: e.name || "", date: e.date || "", time: e.time || "",
+            dressCode: e.dressCode || "", venue: e.venue || "", address: e.address || "",
+            mapUrl: e.mapUrl || "", icon: e.icon || "✨"
+          }));
+        } else if (!document.getElementById("t-events").checked) {
+          state.events = [];
+        }
+
+        // Family
+        const famItems = params.getAll("family").filter(x => x && !isBool(x));
+        if (famItems.length > 0) {
+          state.family = famItems.map(item => {
+            const idx = item.indexOf(":");
+            if (idx === -1) return null;
+            return {
+              role: item.slice(0, idx).trim(),
+              names: item.slice(idx + 1).split("|").map(s => s.trim()).filter(Boolean).join("\n")
+            };
+          }).filter(Boolean);
+        } else if (Array.isArray(dataObj.family)) {
+          state.family = dataObj.family.map(f => ({
+            role: f.role || "",
+            names: Array.isArray(f.names) ? f.names.join("\n") : ""
+          }));
+        } else if (!document.getElementById("t-family").checked) {
+          state.family = [];
+        }
+
+        // Contacts
+        const conItems = params.getAll("contact").filter(x => x && !isBool(x));
+        if (conItems.length > 0) {
+          state.contacts = conItems.map(item => {
+            const p = item.split("|").map(s => s.trim());
+            return { name: p[0] || "", value: p[1] || "", icon: p[2] || "" };
+          });
+        } else if (Array.isArray(dataObj.contacts)) {
+          state.contacts = dataObj.contacts.map(c => ({
+            name: c.name || "", value: c.value || c.phone || "", icon: c.icon || ""
+          }));
+        } else if (!document.getElementById("t-contacts").checked) {
+          state.contacts = [];
+        }
+
+        // Custom Mantras
+        const manItems = params.getAll("mantra").filter(x => x && !isBool(x));
+        if (manItems.length > 0) {
+          document.getElementById("t-customMantras").checked = true;
+          state.mantras = manItems.map(item => {
+            const p = item.split("|").map(s => s.trim());
+            return {
+              sanskrit: (p[0] || "").replace(/\\n/g, "\n"),
+              meaning: isFalse(p[1]) ? "" : (p[1] || "").replace(/\\n/g, "\n")
+            };
+          });
+        } else if (Array.isArray(dataObj.mantras) && dataObj.mantras.length > 0) {
+          document.getElementById("t-customMantras").checked = true;
+          state.mantras = dataObj.mantras;
+        } else {
+          document.getElementById("t-customMantras").checked = false;
+        }
+
+        // Wishes
+        const wishItems = params.getAll("wish").filter(x => x && !isBool(x));
+        if (wishItems.length > 0) {
+          state.wishes = wishItems.map(item => {
+            const p = item.split("|").map(s => s.trim());
+            return { name: p[0] || "", status: p[1] || "Joyfully Accepts", guests: parseInt(p[2], 10) || 1, message: p[3] || "" };
+          });
+        } else if (Array.isArray(dataObj.initialWishes)) {
+          state.wishes = dataObj.initialWishes;
+        } else {
+          state.wishes = [];
+        }
+
+        // Text Overrides
+        const dataTexts = dataObj.texts || {};
+        TEXT_OVERRIDE_IDS.forEach(k => {
+          const el = document.getElementById(`f-${k}`);
+          if (!el) return;
+          if (params.has(k)) el.value = params.get(k);
+          else if (k in dataTexts) el.value = dataTexts[k] === false ? "false" : String(dataTexts[k] || "");
+          else if (k in dataObj && typeof dataObj[k] !== "object") el.value = dataObj[k] === false ? "false" : String(dataObj[k] || "");
+          else el.value = "";
+        });
+
+        renderEventsEditor();
+        renderFamilyEditor();
+        renderMantrasEditor();
+        renderContactsEditor();
+        renderWishesEditor();
+        updateOutputs(true);
+        showToast("Invitation loaded into form!");
+        return true;
+      } catch (err) {
+        showToast("Invalid invitation URL — could not import.");
+        return false;
+      }
+    }
+
+    // ==================== EVENT WIRING ====================
+    document.addEventListener("DOMContentLoaded", () => {
+      // Load default Royal Wedding preset
+      applyPreset("royal");
+
+      // Preset buttons
+      document.querySelectorAll("[data-preset]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          applyPreset(btn.dataset.preset);
+          showToast(`Loaded "${btn.textContent.trim()}" preset`);
+        });
+      });
+
+      // Theme buttons
+      document.getElementById("theme-picker").addEventListener("click", (e) => {
+        const card = e.target.closest(".theme-card");
+        if (!card) return;
+        state.theme = card.dataset.theme;
+        updateOutputs(true);
+      });
+
+      // Advanced accordion toggle
+      document.getElementById("btn-toggle-advanced").addEventListener("click", () => {
+        const body = document.getElementById("body-advanced");
+        const chev = document.getElementById("advanced-chevron");
+        body.classList.toggle("hidden");
+        chev.classList.toggle("rotate-180");
+      });
+
+      // Add buttons
+      document.getElementById("btn-add-event").addEventListener("click", () => {
+        state.events.push({ name: "", date: "", time: "", dressCode: "", venue: "", address: "", mapUrl: "", icon: "✨" });
+        renderEventsEditor();
+        updateOutputs();
+      });
+
+      document.getElementById("btn-add-family").addEventListener("click", () => {
+        state.family.push({ role: "", names: "" });
+        renderFamilyEditor();
+        updateOutputs();
+      });
+
+      document.getElementById("btn-add-mantra").addEventListener("click", () => {
+        state.mantras.push({ sanskrit: "", meaning: "" });
+        renderMantrasEditor();
+        updateOutputs();
+      });
+
+      document.getElementById("btn-add-contact").addEventListener("click", () => {
+        state.contacts.push({ name: "", value: "", icon: "" });
+        renderContactsEditor();
+        updateOutputs();
+      });
+
+      document.getElementById("btn-add-wish").addEventListener("click", () => {
+        state.wishes.push({ name: "", status: "Joyfully Accepts", guests: 2, message: "" });
+        renderWishesEditor();
+        updateOutputs();
+      });
+
+      // Delegated form inputs & dynamic list actions
+      const formRoot = document.getElementById("builder-form");
+      formRoot.addEventListener("input", (e) => {
+        const t = e.target;
+        const idx = parseInt(t.dataset.idx, 10);
+        if (t.dataset.evField) state.events[idx][t.dataset.evField] = t.value;
+        else if (t.dataset.famField) state.family[idx][t.dataset.famField] = t.value;
+        else if (t.dataset.manField) state.mantras[idx][t.dataset.manField] = t.value;
+        else if (t.dataset.conField) state.contacts[idx][t.dataset.conField] = t.value;
+        else if (t.dataset.wishField) state.wishes[idx][t.dataset.wishField] = t.value;
+        updateOutputs(false);
+      });
+
+      formRoot.addEventListener("change", (e) => {
+        if (e.target.type === "checkbox" || e.target.tagName === "SELECT") {
+          updateOutputs(true);
+        }
+      });
+
+      formRoot.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        const idx = parseInt(btn.dataset.idx, 10);
+        const action = btn.dataset.action;
+
+        if (action === "ev-del") { state.events.splice(idx, 1); renderEventsEditor(); }
+        else if (action === "ev-up" && idx > 0) {
+          [state.events[idx - 1], state.events[idx]] = [state.events[idx], state.events[idx - 1]];
+          renderEventsEditor();
+        } else if (action === "ev-down" && idx < state.events.length - 1) {
+          [state.events[idx + 1], state.events[idx]] = [state.events[idx], state.events[idx + 1]];
+          renderEventsEditor();
+        } else if (action === "fam-del") { state.family.splice(idx, 1); renderFamilyEditor(); }
+        else if (action === "man-del") { state.mantras.splice(idx, 1); renderMantrasEditor(); }
+        else if (action === "con-del") { state.contacts.splice(idx, 1); renderContactsEditor(); }
+        else if (action === "wish-del") { state.wishes.splice(idx, 1); renderWishesEditor(); }
+
+        updateOutputs(true);
+      });
+
+      // Preview controls
+      document.getElementById("t-previewSkipCurtain").addEventListener("change", () => updateOutputs(true));
+      document.getElementById("btn-refresh-preview").addEventListener("click", () => updateOutputs(true));
+
+      // Hide Hosted Base URL input automatically when already running on a public https:// host
+      if (isPublicHttpUrl(INVITATION_BASE_URL)) {
+        document.getElementById("hosted-base-wrap").classList.add("hidden");
+      }
+
+      // Shortener controls
+      document.getElementById("f-hostedBaseUrl").addEventListener("input", () => updateOutputs(false));
+      document.getElementById("btn-shorten").addEventListener("click", shortenCurrentUrl);
+      document.getElementById("btn-copy-short").addEventListener("click", async () => {
+        if (!currentShortUrl) return;
+        try {
+          await navigator.clipboard.writeText(currentShortUrl);
+          showToast("Short Link Copied!");
+        } catch (err) {
+          const box = document.getElementById("short-url-output");
+          box.select();
+          document.execCommand("copy");
+          showToast("Short Link Copied!");
+        }
+      });
+
+      // Copy & Open buttons
+      const copyUrl = async () => {
+        const url = currentShortUrl || document.getElementById("generated-url").value;
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast(currentShortUrl ? "Short Link Copied!" : "Share Link Copied!");
+        } catch (err) {
+          const box = document.getElementById(currentShortUrl ? "short-url-output" : "generated-url");
+          box.select();
+          document.execCommand("copy");
+          showToast(currentShortUrl ? "Short Link Copied!" : "Share Link Copied!");
+        }
+      };
+
+      document.getElementById("btn-copy-top").addEventListener("click", copyUrl);
+      document.getElementById("btn-copy-main").addEventListener("click", copyUrl);
+      document.getElementById("btn-open-preview-top").addEventListener("click", () => {
+        window.open(document.getElementById("btn-open-main").href, "_blank", "noopener,noreferrer");
+      });
+
+      // Import modal controls
+      const modal = document.getElementById("import-modal");
+      const closeImport = () => modal.classList.add("hidden");
+      document.getElementById("btn-import-open").addEventListener("click", () => {
+        document.getElementById("import-url-input").value = "";
+        modal.classList.remove("hidden");
+        document.getElementById("import-url-input").focus();
+      });
+      document.getElementById("btn-import-close").addEventListener("click", closeImport);
+      document.getElementById("btn-import-cancel").addEventListener("click", closeImport);
+      document.getElementById("btn-import-apply").addEventListener("click", () => {
+        if (importFromUrlString(document.getElementById("import-url-input").value)) {
+          closeImport();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
