@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Royal Indian Wedding Invitation</title>
+  <title>Wedding Invitation</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -547,7 +547,7 @@
         </svg>
       </div>
       <p id="curtain-invocation" class="font-devanagari text-royal-lightgold text-sm sm:text-base tracking-wide mb-2">॥ श्री गणेशाय नमः ॥</p>
-      <p id="curtain-subtitle" class="font-heading text-xs sm:text-sm uppercase tracking-[0.3em] text-royal-gold/90 mb-3">Royal Wedding Invitation</p>
+      <p id="curtain-subtitle" class="font-heading text-xs sm:text-sm uppercase tracking-[0.3em] text-royal-gold/90 mb-3">Wedding Invitation</p>
       <h2 id="curtain-names" class="font-script text-4xl sm:text-6xl text-gold-gradient mb-3"></h2>
       <p id="curtain-date" class="font-body italic text-royal-cream/90 text-base sm:text-lg mb-8"></p>
 
@@ -768,7 +768,7 @@
     <div class="max-w-5xl mx-auto">
       <div class="text-center mb-14 reveal">
         <p id="couple-eyebrow" class="font-heading text-xs uppercase tracking-[0.3em] text-royal-gold mb-2">Two Souls, One Destiny</p>
-        <h2 id="couple-title" class="font-display text-3xl sm:text-5xl text-gold-gradient">The Royal Couple</h2>
+        <h2 id="couple-title" class="font-display text-3xl sm:text-5xl text-gold-gradient">The Couple</h2>
         <div class="flex items-center justify-center gap-3 mt-4">
           <span class="h-[1px] w-16 bg-gradient-to-r from-transparent to-royal-gold"></span>
           <span class="text-royal-gold text-sm">❖</span>
@@ -1699,8 +1699,8 @@
       const audioUrl = sanitizeUrl(pick("audioUrl", "musicUrl") || dataObj.audioUrl || dataObj.musicUrl || "");
 
       const defaultTitle = groomFirst && brideFirst
-        ? `Royal Indian Wedding Invitation | ${groomFirst} & ${brideFirst}`
-        : "Royal Indian Wedding Invitation";
+        ? `Wedding Invitation | ${groomFirst} & ${brideFirst}`
+        : "Wedding Invitation";
       const defaultFooterNote = hashtag
         ? `Made with Love for ${hashtag}`
         : (groomFirst && brideFirst ? `Made with Love for ${groomFirst} & ${brideFirst}` : "");
@@ -1708,7 +1708,7 @@
       const texts = {
         pageTitle: pickTextOverride(params, dataObj, "pageTitle", defaultTitle),
         curtainInvocation: pickTextOverride(params, dataObj, "curtainInvocation", "॥ श्री गणेशाय नमः ॥"),
-        curtainSubtitle: pickTextOverride(params, dataObj, "curtainSubtitle", "Royal Wedding Invitation"),
+        curtainSubtitle: pickTextOverride(params, dataObj, "curtainSubtitle", "Wedding Invitation"),
         curtainButton: pickTextOverride(params, dataObj, "curtainButton", "Open Invitation"),
         navBrand: pickTextOverride(params, dataObj, "navBrand", `${groomFirst[0] || ""} & ${brideFirst[0] || ""}`),
         navMantras: pickTextOverride(params, dataObj, "navMantras", "Blessings"),
@@ -1730,7 +1730,7 @@
         mantrasTitle: pickTextOverride(params, dataObj, "mantrasTitle", "Sacred Mantras"),
         mantraSymbol: pickTextOverride(params, dataObj, "mantraSymbol", "ॐ"),
         coupleEyebrow: pickTextOverride(params, dataObj, "coupleEyebrow", "Two Souls, One Destiny"),
-        coupleTitle: pickTextOverride(params, dataObj, "coupleTitle", "The Royal Couple"),
+        coupleTitle: pickTextOverride(params, dataObj, "coupleTitle", "The Couple"),
         groomLabel: pickTextOverride(params, dataObj, "groomLabel", "The Groom"),
         brideLabel: pickTextOverride(params, dataObj, "brideLabel", "The Bride"),
         eventsEyebrow: pickTextOverride(params, dataObj, "eventsEyebrow", "Celebrate With Us"),
@@ -1886,7 +1886,7 @@
       sessionWishes = [...WEDDING_CONFIG.initialWishes];
 
       // Show Invitation App & Update Title
-      document.title = t.pageTitle || "Royal Indian Wedding Invitation";
+      document.title = t.pageTitle || "Wedding Invitation";
       document.getElementById("not-found-view").classList.add("hidden");
       document.getElementById("invitation-app").classList.remove("hidden");
 

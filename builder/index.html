@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Royal Indian Wedding Invitation Builder</title>
+  <title>Wedding Invitation Builder</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -198,7 +198,7 @@
           <span class="font-devanagari text-xl text-gold-gradient font-bold">ॐ</span>
         </div>
         <div>
-          <h1 class="font-display text-lg sm:text-xl text-gold-gradient leading-tight">Royal Invitation Builder</h1>
+          <h1 class="font-display text-lg sm:text-xl text-gold-gradient leading-tight">Invitation Builder</h1>
           <p class="text-[11px] text-studio-cream/70">Customize sections, themes &amp; effects — share via a single URL</p>
         </div>
       </div>
@@ -222,7 +222,7 @@
     <div class="gold-card rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2 flex-wrap">
         <span class="text-xs font-heading uppercase tracking-widest text-studio-gold mr-1">Quick Presets:</span>
-        <button type="button" data-preset="royal" class="btn-outline text-xs px-3 py-1 rounded-full cursor-pointer">👑 Full Royal Wedding</button>
+        <button type="button" data-preset="royal" class="btn-outline text-xs px-3 py-1 rounded-full cursor-pointer">💍 Full Wedding</button>
         <button type="button" data-preset="haldi" class="btn-outline text-xs px-3 py-1 rounded-full cursor-pointer">🌼 Haldi &amp; Mehendi</button>
         <button type="button" data-preset="minimal" class="btn-outline text-xs px-3 py-1 rounded-full cursor-pointer">✨ Minimal Save-the-Date</button>
       </div>
@@ -305,20 +305,31 @@
         </div>
       </section>
 
-      <!-- 2. THE ROYAL COUPLE CARDS -->
+      <!-- 2. THE COUPLE CARDS -->
       <section class="gold-card rounded-2xl overflow-hidden">
         <div class="px-5 py-4 border-b border-studio-gold/25 flex items-center justify-between gap-3 bg-[#310408]/80">
           <div>
             <p class="font-heading text-[10px] uppercase tracking-[0.22em] text-studio-gold">Step 2 · Couple Cards</p>
-            <h2 class="font-heading text-base sm:text-lg text-studio-lightgold">The Royal Couple Section</h2>
+            <h2 class="font-heading text-base sm:text-lg text-studio-lightgold">The Couple Section</h2>
           </div>
-          <label class="switch" title="Show or hide The Royal Couple section">
+          <label class="switch" title="Show or hide The Couple section">
             <input id="t-couple" type="checkbox" checked />
             <span class="switch-track"><span class="switch-thumb"></span></span>
           </label>
         </div>
 
         <div id="body-couple" class="p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-3 border-b border-studio-gold/15">
+            <div>
+              <label class="field-label" for="f-coupleEyebrow">Section Eyebrow <span class="text-studio-cream/40 normal-case">(optional)</span></label>
+              <input id="f-coupleEyebrow" type="text" class="field-input" placeholder="Two Souls, One Destiny" />
+            </div>
+            <div>
+              <label class="field-label" for="f-coupleTitle">Section Heading <span class="text-studio-cream/40 normal-case">(optional)</span></label>
+              <input id="f-coupleTitle" type="text" class="field-input" placeholder="The Couple" />
+            </div>
+          </div>
+
           <div class="flex flex-wrap items-center gap-5 text-xs text-studio-cream/85 pb-2 border-b border-studio-gold/15">
             <label class="inline-flex items-center gap-2 cursor-pointer">
               <input id="t-parents" type="checkbox" checked class="accent-[#D4AF37]" /> Show Parents Lines
@@ -378,6 +389,17 @@
         </div>
 
         <div id="body-events" class="p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-3 border-b border-studio-gold/15">
+            <div>
+              <label class="field-label" for="f-eventsEyebrow">Section Eyebrow <span class="text-studio-cream/40 normal-case">(optional)</span></label>
+              <input id="f-eventsEyebrow" type="text" class="field-input" placeholder="Celebrate With Us" />
+            </div>
+            <div>
+              <label class="field-label" for="f-eventsTitle">Section Heading <span class="text-studio-cream/40 normal-case">(optional)</span></label>
+              <input id="f-eventsTitle" type="text" class="field-input" placeholder="Wedding Itinerary" />
+            </div>
+          </div>
+
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-studio-gold/15">
             <label class="inline-flex items-center gap-2 text-xs text-studio-cream/85 cursor-pointer">
               <input id="t-eventMaps" type="checkbox" checked class="accent-[#D4AF37]" /> Show Map Buttons (when a Map URL is provided)
@@ -405,6 +427,17 @@
         </div>
 
         <div id="body-family" class="p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-3 border-b border-studio-gold/15">
+            <div>
+              <label class="field-label" for="f-familyEyebrow">Section Eyebrow <span class="text-studio-cream/40 normal-case">(optional)</span></label>
+              <input id="f-familyEyebrow" type="text" class="field-input font-devanagari" placeholder="दर्शनाभिलाषी एवं विनीत" />
+            </div>
+            <div>
+              <label class="field-label" for="f-familyTitle">Section Heading <span class="text-studio-cream/40 normal-case">(optional)</span></label>
+              <input id="f-familyTitle" type="text" class="field-input" placeholder="With Best Compliments From" />
+            </div>
+          </div>
+
           <div class="flex items-center justify-between gap-2 pb-2 border-b border-studio-gold/15">
             <p class="text-xs text-studio-cream/70">Group family members by role. Put each member/line on a new line.</p>
             <button id="btn-add-family" type="button" class="btn-outline text-xs px-3 py-1.5 rounded-full cursor-pointer shrink-0">
@@ -429,6 +462,17 @@
         </div>
 
         <div id="body-mantras" class="p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-3 border-b border-studio-gold/15">
+            <div>
+              <label class="field-label" for="f-mantrasEyebrow">Section Eyebrow <span class="text-studio-cream/40 normal-case">(optional)</span></label>
+              <input id="f-mantrasEyebrow" type="text" class="field-input" placeholder="Vedic Blessings" />
+            </div>
+            <div>
+              <label class="field-label" for="f-mantrasTitle">Section Heading <span class="text-studio-cream/40 normal-case">(optional)</span></label>
+              <input id="f-mantrasTitle" type="text" class="field-input" placeholder="Sacred Mantras" />
+            </div>
+          </div>
+
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-studio-gold/15">
             <label class="inline-flex items-center gap-2 text-xs text-studio-cream/85 cursor-pointer">
               <input id="t-customMantras" type="checkbox" class="accent-[#D4AF37]" /> Customize mantras <span class="text-studio-cream/50">(unchecked = built-in Vedic defaults)</span>
@@ -458,6 +502,29 @@
         </div>
 
         <div id="body-rsvp" class="p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-3 border-b border-studio-gold/15">
+            <div>
+              <label class="field-label" for="f-rsvpEyebrow">RSVP Eyebrow <span class="text-studio-cream/40 normal-case">(optional)</span></label>
+              <input id="f-rsvpEyebrow" type="text" class="field-input" placeholder="Kindly Respond" />
+            </div>
+            <div>
+              <label class="field-label" for="f-rsvpTitle">RSVP Heading <span class="text-studio-cream/40 normal-case">(optional)</span></label>
+              <input id="f-rsvpTitle" type="text" class="field-input" placeholder="RSVP & Blessings" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="field-label" for="f-rsvpSubtitle">RSVP Subtitle <span class="text-studio-cream/40 normal-case">(optional)</span></label>
+              <input id="f-rsvpSubtitle" type="text" class="field-input" placeholder="Your presence and blessings mean the world to us." />
+            </div>
+            <div>
+              <label class="field-label" for="f-wishesEyebrow">Wishes Wall Eyebrow <span class="text-studio-cream/40 normal-case">(optional)</span></label>
+              <input id="f-wishesEyebrow" type="text" class="field-input" placeholder="From Loved Ones" />
+            </div>
+            <div>
+              <label class="field-label" for="f-wishesTitle">Wishes Wall Heading <span class="text-studio-cream/40 normal-case">(optional)</span></label>
+              <input id="f-wishesTitle" type="text" class="field-input" placeholder="Wishes & Blessings Wall" />
+            </div>
+          </div>
+
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-studio-gold/15">
             <label class="inline-flex items-center gap-2 text-xs text-studio-cream/85 cursor-pointer">
               <input id="t-wishes" type="checkbox" checked class="accent-[#D4AF37]" /> Show Wishes &amp; Blessings Wall
@@ -502,7 +569,7 @@
             </div>
             <div class="sm:col-span-2">
               <label class="field-label" for="f-footerMessage">Footer Closing Message</label>
-              <input id="f-footerMessage" type="text" class="field-input" placeholder="Default royal blessing message (or 'false' to hide)" />
+              <input id="f-footerMessage" type="text" class="field-input" placeholder="Default blessing message (or 'false' to hide)" />
             </div>
             <div class="sm:col-span-2">
               <label class="field-label" for="f-footerNote">Footer Bottom Note</label>
@@ -533,7 +600,7 @@
                   <span class="w-4 h-4 rounded-full bg-[#D4AF37]"></span>
                 </div>
                 <p class="text-xs font-semibold text-[#FFFDF7]">Burgundy</p>
-                <p class="text-[10px] text-[#F3E5AB]/80">Classic Royal</p>
+                <p class="text-[10px] text-[#F3E5AB]/80">Classic Burgundy</p>
               </button>
               <button type="button" data-theme="emerald" class="theme-card rounded-xl p-2.5 border border-studio-gold/30 bg-[#05241B] text-left cursor-pointer transition-all">
                 <div class="flex gap-1 mb-2">
@@ -541,7 +608,7 @@
                   <span class="w-4 h-4 rounded-full bg-[#D4AF37]"></span>
                 </div>
                 <p class="text-xs font-semibold text-[#F8FBF7]">Emerald</p>
-                <p class="text-[10px] text-[#F5E6B8]/80">Royal Palace</p>
+                <p class="text-[10px] text-[#F5E6B8]/80">Emerald &amp; Gold</p>
               </button>
               <button type="button" data-theme="sapphire" class="theme-card rounded-xl p-2.5 border border-studio-gold/30 bg-[#08132B] text-left cursor-pointer transition-all">
                 <div class="flex gap-1 mb-2">
@@ -639,11 +706,11 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label class="field-label" for="f-pageTitle">Browser Tab Title</label>
-                  <input id="f-pageTitle" type="text" class="field-input" placeholder="Royal Indian Wedding Invitation | ..." />
+                  <input id="f-pageTitle" type="text" class="field-input" placeholder="Wedding Invitation | ..." />
                 </div>
                 <div>
                   <label class="field-label" for="f-curtainSubtitle">Curtain Subtitle</label>
-                  <input id="f-curtainSubtitle" type="text" class="field-input" placeholder="Royal Wedding Invitation" />
+                  <input id="f-curtainSubtitle" type="text" class="field-input" placeholder="Wedding Invitation" />
                 </div>
                 <div>
                   <label class="field-label" for="f-curtainInvocation">Curtain Invocation</label>
@@ -670,14 +737,6 @@
                   <input id="f-heroMantraMeaning" type="text" class="field-input" placeholder="O Lord Ganesha of curved trunk..." />
                 </div>
                 <div>
-                  <label class="field-label" for="f-mantrasTitle">Mantras Section Title</label>
-                  <input id="f-mantrasTitle" type="text" class="field-input" placeholder="Sacred Mantras" />
-                </div>
-                <div>
-                  <label class="field-label" for="f-coupleTitle">Couple Section Title</label>
-                  <input id="f-coupleTitle" type="text" class="field-input" placeholder="The Royal Couple" />
-                </div>
-                <div>
                   <label class="field-label" for="f-groomLabel">Groom Card Label</label>
                   <input id="f-groomLabel" type="text" class="field-input" placeholder="The Groom" />
                 </div>
@@ -686,32 +745,12 @@
                   <input id="f-brideLabel" type="text" class="field-input" placeholder="The Bride" />
                 </div>
                 <div>
-                  <label class="field-label" for="f-eventsTitle">Events Section Title</label>
-                  <input id="f-eventsTitle" type="text" class="field-input" placeholder="Wedding Itinerary" />
-                </div>
-                <div>
                   <label class="field-label" for="f-eventMapLabel">Event Map Button Label</label>
                   <input id="f-eventMapLabel" type="text" class="field-input" placeholder="View Location on Map" />
                 </div>
                 <div>
-                  <label class="field-label" for="f-familyEyebrow">Family Section Eyebrow</label>
-                  <input id="f-familyEyebrow" type="text" class="field-input font-devanagari" placeholder="दर्शनाभिलाषी एवं विनीत" />
-                </div>
-                <div>
-                  <label class="field-label" for="f-familyTitle">Family Section Title</label>
-                  <input id="f-familyTitle" type="text" class="field-input" placeholder="With Best Compliments From" />
-                </div>
-                <div>
-                  <label class="field-label" for="f-rsvpTitle">RSVP Section Title</label>
-                  <input id="f-rsvpTitle" type="text" class="field-input" placeholder="RSVP & Blessings" />
-                </div>
-                <div>
                   <label class="field-label" for="f-rsvpButton">RSVP Submit Button</label>
                   <input id="f-rsvpButton" type="text" class="field-input" placeholder="Send RSVP & Blessing" />
-                </div>
-                <div>
-                  <label class="field-label" for="f-wishesTitle">Wishes Wall Title</label>
-                  <input id="f-wishesTitle" type="text" class="field-input" placeholder="Wishes & Blessings Wall" />
                 </div>
                 <div>
                   <label class="field-label" for="f-navBrand">Navbar Monogram</label>
@@ -754,8 +793,8 @@
           <div class="flex items-center justify-between gap-2">
             <span class="font-heading text-[10px] uppercase tracking-[0.2em] text-studio-gold">Shorten Share Link</span>
             <select id="f-shortener" class="bg-studio-bg border border-studio-gold/30 rounded-md px-2 py-0.5 text-[11px] text-studio-lightgold focus:outline-none focus:border-studio-gold">
-              <option value="dagd">da.gd (Direct, Free)</option>
-              <option value="clckru">clck.ru (Direct, Free)</option>
+              <option value="clckru" selected>clck.ru (Direct, Free)</option>
+              <option value="dagd">da.gd (Free)</option>
               <option value="vgd">v.gd (Preview Page, Free)</option>
             </select>
           </div>
@@ -882,7 +921,7 @@
             name: "Sangeet Night",
             date: "Saturday, 20th November 2027",
             time: "7:30 PM Onwards",
-            dressCode: "Royal Indo-Western & Shimmer",
+            dressCode: "Indo-Western & Shimmer",
             venue: "Grand Ballroom, Venue Name",
             address: "Venue Address, City, State",
             mapUrl: "",
@@ -892,7 +931,7 @@
             name: "Baraat & Pheras",
             date: "Sunday, 21st November 2027",
             time: "5:00 PM Baraat • 7:30 PM Pheras",
-            dressCode: "Traditional Royal Ethnic Attire",
+            dressCode: "Traditional Ethnic Attire",
             venue: "Main Mandap Gardens, Venue Name",
             address: "Venue Address, City, State",
             mapUrl: "",
@@ -1029,9 +1068,9 @@
     const TEXT_OVERRIDE_IDS = [
       "pageTitle", "curtainInvocation", "curtainSubtitle", "curtainButton",
       "navBrand", "heroInvocation", "heroMantra", "heroMantraMeaning", "heroEyebrow",
-      "mantrasTitle", "coupleTitle", "groomLabel", "brideLabel",
-      "eventsTitle", "eventMapLabel", "familyEyebrow", "familyTitle",
-      "rsvpTitle", "rsvpButton", "wishesTitle",
+      "mantrasEyebrow", "mantrasTitle", "coupleEyebrow", "coupleTitle", "groomLabel", "brideLabel",
+      "eventsEyebrow", "eventsTitle", "eventMapLabel", "familyEyebrow", "familyTitle",
+      "rsvpEyebrow", "rsvpTitle", "rsvpSubtitle", "rsvpButton", "wishesEyebrow", "wishesTitle",
       "footerHeading", "footerMessage", "footerNote"
     ];
 
@@ -1134,7 +1173,7 @@
             </div>
             <div class="sm:col-span-6">
               <label class="field-label">Dress Code <span class="text-studio-cream/40 normal-case">(optional)</span></label>
-              <input type="text" data-ev-field="dressCode" data-idx="${idx}" value="${escapeAttr(ev.dressCode)}" class="field-input" placeholder="Royal Ethnic" />
+              <input type="text" data-ev-field="dressCode" data-idx="${idx}" value="${escapeAttr(ev.dressCode)}" class="field-input" placeholder="Traditional Ethnic" />
             </div>
             <div class="sm:col-span-6">
               <label class="field-label">Venue</label>
@@ -1818,7 +1857,7 @@
           run: () => shortenWithJsonp("https://v.gd/create.php", longUrl)
         }
       };
-      const provider = providers[selected] || providers.dagd;
+      const provider = providers[selected] || providers.clckru;
 
       btn.disabled = true;
       btn.textContent = "Shortening...";
