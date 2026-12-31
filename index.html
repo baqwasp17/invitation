@@ -548,7 +548,11 @@
       </div>
       <p id="curtain-invocation" class="font-devanagari text-royal-lightgold text-sm sm:text-base tracking-wide mb-2">॥ श्री गणेशाय नमः ॥</p>
       <p id="curtain-subtitle" class="font-heading text-xs sm:text-sm uppercase tracking-[0.3em] text-royal-gold/90 mb-3">Wedding Invitation</p>
-      <h2 id="curtain-names" class="font-script text-4xl sm:text-6xl text-gold-gradient mb-3"></h2>
+      <h2 id="curtain-names" class="flex flex-col items-center justify-center mb-3">
+        <span id="curtain-groom" class="font-script text-4xl sm:text-5xl text-gold-gradient"></span>
+        <span class="font-display text-xl sm:text-2xl text-royal-gold/90 -my-1">&amp;</span>
+        <span id="curtain-bride" class="font-script text-4xl sm:text-5xl text-gold-gradient"></span>
+      </h2>
       <p id="curtain-date" class="font-body italic text-royal-cream/90 text-base sm:text-lg mb-8"></p>
 
       <button id="open-invitation-btn" class="btn-royal font-heading text-xs sm:text-sm font-bold uppercase tracking-[0.2em] px-8 py-3.5 rounded-full shadow-xl cursor-pointer">
@@ -1898,7 +1902,8 @@
         setVisible(document.getElementById("curtain-ganesh"), v.ganesh);
         setOptionalText(document.getElementById("curtain-invocation"), t.curtainInvocation);
         setOptionalText(document.getElementById("curtain-subtitle"), t.curtainSubtitle);
-        document.getElementById("curtain-names").textContent = `${WEDDING_CONFIG.couple.groomFirst} & ${WEDDING_CONFIG.couple.brideFirst}`;
+        document.getElementById("curtain-groom").textContent = WEDDING_CONFIG.couple.groomFirst;
+        document.getElementById("curtain-bride").textContent = WEDDING_CONFIG.couple.brideFirst;
         const curtainDateParts = [];
         if (v.date && WEDDING_CONFIG.displayDate) curtainDateParts.push(WEDDING_CONFIG.displayDate);
         if (v.city && WEDDING_CONFIG.city) curtainDateParts.push(WEDDING_CONFIG.city);
